@@ -34,6 +34,10 @@
 #include "API/UE/Containers/StringConv.h"
 #include "Logger/Logger.h"
 #include "fmt/format.h"
+#pragma push_macro("check")
+#undef check
+#include <fmt/xchar.h>
+#pragma pop_macro("check")
 
 struct FStringFormatArg;
 template<typename InKeyType,typename InValueType,typename SetAllocator ,typename KeyFuncs > class TMap;
@@ -99,7 +103,7 @@ public:
 		if constexpr (!TIsCharType<T>::Value)
 			static_assert(TIsCharType<T>::Value, "format must be a char or wchar_t");
 
-		auto formatted_msg = fmt::format(format, std::forward<Args>(args)...);
+		auto formatted_msg = fmt::format(fmt::runtime(format), std::forward<Args>(args)...);
 
 		return FString(formatted_msg.c_str());
 	}

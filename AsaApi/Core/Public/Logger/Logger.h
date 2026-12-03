@@ -3,7 +3,7 @@
 #include "../API/Base.h"
 #include "Logger/spdlog/spdlog.h"
 
-ARK_API std::vector<spdlog::sink_ptr>& APIENTRY GetLogSinks();
+ARK_API std::vector<spdlog::sink_ptr>& APIENTRY GetLogSinksV2();
 
 class Log
 {
@@ -26,11 +26,10 @@ public:
 
 	void Init(const std::string& plugin_name)
 	{
-		auto& sinks = GetLogSinks();
+		auto& sinks = GetLogSinksV2();
 
 		logger_ = std::make_shared<spdlog::logger>(plugin_name, begin(sinks), end(sinks));
 
-		logger_->set_pattern("%D %R [%n][%l] %v");
 		logger_->flush_on(spdlog::level::info);
 	}
 
