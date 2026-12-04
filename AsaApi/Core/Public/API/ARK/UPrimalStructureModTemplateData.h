@@ -12,6 +12,6 @@ public:
 	static UClass* StaticClass() { return AsaApi::ResolveClass("UPrimalStructureModTemplateData"); }
 	static UClass* GetPrivateStaticClass() { return AsaApi::ResolveClass("UPrimalStructureModTemplateData"); }
 
-	FString& MenuTitleField() { return *GetNativePointerField<FString*>(this, "UPrimalStructureModTemplateData.MenuTitle"); }
-	void ImportFromClipboard() { NativeCall<void>(this, "UPrimalStructureModTemplateData.ImportFromClipboard()"); }
+	FString& MenuTitleField() { return *GetNativePointerField<FString*>(this, ASAAPI_CACHED_FIELD("UPrimalStructureModTemplateData.MenuTitle")); }
+	void ImportFromClipboard() { NativeCall<void>(this, ASAAPI_CACHED_FUNCTION("UPrimalStructureModTemplateData.ImportFromClipboard()")); }
 };

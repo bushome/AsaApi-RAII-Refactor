@@ -12,6 +12,6 @@ public:
 	static UClass* StaticClass() { return AsaApi::ResolveClass("UPlatformEventsComponent"); }
 	static UClass* GetPrivateStaticClass() { return AsaApi::ResolveClass("UPlatformEventsComponent"); }
 
-	void OnRegister() { NativeCall<void>(this, "UPlatformEventsComponent.OnRegister()"); }
-	void OnUnregister() { NativeCall<void>(this, "UPlatformEventsComponent.OnUnregister()"); }
+	void OnRegister() { NativeCall<void>(this, ASAAPI_CACHED_FUNCTION("UPlatformEventsComponent.OnRegister()")); }
+	void OnUnregister() { NativeCall<void>(this, ASAAPI_CACHED_FUNCTION("UPlatformEventsComponent.OnUnregister()")); }
 };

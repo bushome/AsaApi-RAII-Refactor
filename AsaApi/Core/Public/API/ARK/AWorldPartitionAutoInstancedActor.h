@@ -12,6 +12,6 @@ public:
 	static UClass* StaticClass() { return AsaApi::ResolveClass("AWorldPartitionAutoInstancedActor"); }
 	static UClass* GetPrivateStaticClass() { return AsaApi::ResolveClass("AWorldPartitionAutoInstancedActor"); }
 
-	void PostInitializeComponents() { NativeCall<void>(this, "AWorldPartitionAutoInstancedActor.PostInitializeComponents()"); }
-	void ForceUpdateHack() { NativeCall<void>(this, "AWorldPartitionAutoInstancedActor.ForceUpdateHack()"); }
+	void PostInitializeComponents() { NativeCall<void>(this, ASAAPI_CACHED_FUNCTION("AWorldPartitionAutoInstancedActor.PostInitializeComponents()")); }
+	void ForceUpdateHack() { NativeCall<void>(this, ASAAPI_CACHED_FUNCTION("AWorldPartitionAutoInstancedActor.ForceUpdateHack()")); }
 };

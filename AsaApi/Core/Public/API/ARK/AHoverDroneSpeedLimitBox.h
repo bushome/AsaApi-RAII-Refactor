@@ -12,5 +12,5 @@ public:
 	static UClass* StaticClass() { return AsaApi::ResolveClass("AHoverDroneSpeedLimitBox"); }
 	static UClass* GetPrivateStaticClass() { return AsaApi::ResolveClass("AHoverDroneSpeedLimitBox"); }
 
-	int& MaxAllowedSpeedIndexField() { return *GetNativePointerField<int*>(this, "AHoverDroneSpeedLimitBox.MaxAllowedSpeedIndex"); }
+	int& MaxAllowedSpeedIndexField() { return *GetNativePointerField<int*>(this, ASAAPI_CACHED_FIELD("AHoverDroneSpeedLimitBox.MaxAllowedSpeedIndex")); }
 };

@@ -12,11 +12,11 @@ public:
 	UNavCollisionBase& operator=(const UNavCollisionBase&) = delete;
 	static UClass* StaticClass() { return AsaApi::ResolveClass("UNavCollisionBase"); }
 	static UClass* GetPrivateStaticClass() { return AsaApi::ResolveClass("UNavCollisionBase"); }
-	FNavCollisionConvex& TriMeshCollisionField() { return *GetNativePointerField<FNavCollisionConvex*>(this, "UNavCollisionBase.TriMeshCollision"); }
-	FNavCollisionConvex& ConvexCollisionField() { return *GetNativePointerField<FNavCollisionConvex*>(this, "UNavCollisionBase.ConvexCollision"); }
-	BitFieldValue<bool, unsigned __int32> bIsDynamicObstacle() { return { this, "UNavCollisionBase.bIsDynamicObstacle"}; }
-	BitFieldValue<bool, unsigned __int32> bUseSurfaceArea() { return { this, "UNavCollisionBase.bUseSurfaceArea"}; }
-	BitFieldValue<bool, unsigned __int32> bHasConvexGeometry() { return { this, "UNavCollisionBase.bHasConvexGeometry"}; }
-	bool HasSurfaceAreaClass() { return NativeCall<bool>(this, "UNavCollisionBase.HasSurfaceAreaClass()"); }
-	void Setup(UBodySetup* BodySetup) { NativeCall<void, UBodySetup*>(this, "UNavCollisionBase.Setup(UBodySetup*)", BodySetup); }
+	FNavCollisionConvex& TriMeshCollisionField() { return *GetNativePointerField<FNavCollisionConvex*>(this, ASAAPI_CACHED_FIELD("UNavCollisionBase.TriMeshCollision")); }
+	FNavCollisionConvex& ConvexCollisionField() { return *GetNativePointerField<FNavCollisionConvex*>(this, ASAAPI_CACHED_FIELD("UNavCollisionBase.ConvexCollision")); }
+	BitFieldValue<bool, unsigned __int32> bIsDynamicObstacle() { return { this, ASAAPI_CACHED_BITFIELD("UNavCollisionBase.bIsDynamicObstacle")}; }
+	BitFieldValue<bool, unsigned __int32> bUseSurfaceArea() { return { this, ASAAPI_CACHED_BITFIELD("UNavCollisionBase.bUseSurfaceArea")}; }
+	BitFieldValue<bool, unsigned __int32> bHasConvexGeometry() { return { this, ASAAPI_CACHED_BITFIELD("UNavCollisionBase.bHasConvexGeometry")}; }
+	bool HasSurfaceAreaClass() { return NativeCall<bool>(this, ASAAPI_CACHED_FUNCTION("UNavCollisionBase.HasSurfaceAreaClass()")); }
+	void Setup(UBodySetup* BodySetup) { NativeCall<void, UBodySetup*>(this, ASAAPI_CACHED_FUNCTION("UNavCollisionBase.Setup(UBodySetup*)"), BodySetup); }
 };

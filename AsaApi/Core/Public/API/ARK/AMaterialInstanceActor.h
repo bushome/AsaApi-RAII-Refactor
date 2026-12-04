@@ -12,5 +12,5 @@ public:
 	static UClass* StaticClass() { return AsaApi::ResolveClass("AMaterialInstanceActor"); }
 	static UClass* GetPrivateStaticClass() { return AsaApi::ResolveClass("AMaterialInstanceActor"); }
 
-	void PostLoad() { NativeCall<void>(this, "AMaterialInstanceActor.PostLoad()"); }
+	void PostLoad() { NativeCall<void>(this, ASAAPI_CACHED_FUNCTION("AMaterialInstanceActor.PostLoad()")); }
 };

@@ -12,8 +12,8 @@ public:
 	static UClass* StaticClass() { return AsaApi::ResolveClass("USkeletalMeshComponentWithSoftRef"); }
 	static UClass* GetPrivateStaticClass() { return AsaApi::ResolveClass("USkeletalMeshComponentWithSoftRef"); }
 
-	int& SoftRefMaterialCountField() { return *GetNativePointerField<int*>(this, "USkeletalMeshComponentWithSoftRef.SoftRefMaterialCount"); }
-	BitFieldValue<bool, unsigned char> bAllowHardRef() { return { this, "USkeletalMeshComponentWithSoftRef.bAllowHardRef"}; }
-	void ResolveSynchronous() { NativeCall<void>(this, "USkeletalMeshComponentWithSoftRef.ResolveSynchronous()"); }
-	int GetNumMaterials() { return NativeCall<int>(this, "USkeletalMeshComponentWithSoftRef.GetNumMaterials()"); }
+	int& SoftRefMaterialCountField() { return *GetNativePointerField<int*>(this, ASAAPI_CACHED_FIELD("USkeletalMeshComponentWithSoftRef.SoftRefMaterialCount")); }
+	BitFieldValue<bool, unsigned char> bAllowHardRef() { return { this, ASAAPI_CACHED_BITFIELD("USkeletalMeshComponentWithSoftRef.bAllowHardRef")}; }
+	void ResolveSynchronous() { NativeCall<void>(this, ASAAPI_CACHED_FUNCTION("USkeletalMeshComponentWithSoftRef.ResolveSynchronous()")); }
+	int GetNumMaterials() { return NativeCall<int>(this, ASAAPI_CACHED_FUNCTION("USkeletalMeshComponentWithSoftRef.GetNumMaterials()")); }
 };

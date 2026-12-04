@@ -12,10 +12,10 @@ public:
 	UNavLinkDefinition& operator=(const UNavLinkDefinition&) = delete;
 	static UClass* StaticClass() { return AsaApi::ResolveClass("UNavLinkDefinition"); }
 	static UClass* GetPrivateStaticClass() { return AsaApi::ResolveClass("UNavLinkDefinition"); }
-	BitFieldValue<bool, unsigned __int32> bHasInitializedAreaClasses() { return { this, "UNavLinkDefinition.bHasInitializedAreaClasses"}; }
-	BitFieldValue<bool, unsigned __int32> bHasDeterminedMetaAreaClass() { return { this, "UNavLinkDefinition.bHasDeterminedMetaAreaClass"}; }
-	BitFieldValue<bool, unsigned __int32> bHasMetaAreaClass() { return { this, "UNavLinkDefinition.bHasMetaAreaClass"}; }
-	BitFieldValue<bool, unsigned __int32> bHasDeterminedAdjustableLinks() { return { this, "UNavLinkDefinition.bHasDeterminedAdjustableLinks"}; }
-	BitFieldValue<bool, unsigned __int32> bHasAdjustableLinks() { return { this, "UNavLinkDefinition.bHasAdjustableLinks"}; }
-	void InitializeAreaClass() { NativeCall<void>(this, "UNavLinkDefinition.InitializeAreaClass()"); }
+	BitFieldValue<bool, unsigned __int32> bHasInitializedAreaClasses() { return { this, ASAAPI_CACHED_BITFIELD("UNavLinkDefinition.bHasInitializedAreaClasses")}; }
+	BitFieldValue<bool, unsigned __int32> bHasDeterminedMetaAreaClass() { return { this, ASAAPI_CACHED_BITFIELD("UNavLinkDefinition.bHasDeterminedMetaAreaClass")}; }
+	BitFieldValue<bool, unsigned __int32> bHasMetaAreaClass() { return { this, ASAAPI_CACHED_BITFIELD("UNavLinkDefinition.bHasMetaAreaClass")}; }
+	BitFieldValue<bool, unsigned __int32> bHasDeterminedAdjustableLinks() { return { this, ASAAPI_CACHED_BITFIELD("UNavLinkDefinition.bHasDeterminedAdjustableLinks")}; }
+	BitFieldValue<bool, unsigned __int32> bHasAdjustableLinks() { return { this, ASAAPI_CACHED_BITFIELD("UNavLinkDefinition.bHasAdjustableLinks")}; }
+	void InitializeAreaClass() { NativeCall<void>(this, ASAAPI_CACHED_FUNCTION("UNavLinkDefinition.InitializeAreaClass()")); }
 };

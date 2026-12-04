@@ -12,16 +12,16 @@ public:
 	static UClass* StaticClass() { return AsaApi::ResolveClass("UMassAgentComponent"); }
 	static UClass* GetPrivateStaticClass() { return AsaApi::ResolveClass("UMassAgentComponent"); }
 
-	FMassArchetypeCompositionDescriptor& PuppetSpecificAdditionField() { return *GetNativePointerField<FMassArchetypeCompositionDescriptor*>(this, "UMassAgentComponent.PuppetSpecificAddition"); }
-	FMassEntityConfig& EntityConfigField() { return *GetNativePointerField<FMassEntityConfig*>(this, "UMassAgentComponent.EntityConfig"); }
-	FMassEntityHandle& AgentHandleField() { return *GetNativePointerField<FMassEntityHandle*>(this, "UMassAgentComponent.AgentHandle"); }
-	FMassEntityTemplateID& TemplateIDField() { return *GetNativePointerField<FMassEntityTemplateID*>(this, "UMassAgentComponent.TemplateID"); }
-	FMassNetworkID& NetIDField() { return *GetNativePointerField<FMassNetworkID*>(this, "UMassAgentComponent.NetID"); }
-	void ClearEntityHandleInternal() { NativeCall<void>(this, "UMassAgentComponent.ClearEntityHandleInternal()"); }
-	void OnUnregister() { NativeCall<void>(this, "UMassAgentComponent.OnUnregister()"); }
-	void RegisterWithAgentSubsystem() { NativeCall<void>(this, "UMassAgentComponent.RegisterWithAgentSubsystem()"); }
-	void OnRegister() { NativeCall<void>(this, "UMassAgentComponent.OnRegister()"); }
-	void KillEntity(bool bDestroyActor) { NativeCall<void, bool>(this, "UMassAgentComponent.KillEntity(bool)", bDestroyActor); }
-	void UnregisterWithAgentSubsystem() { NativeCall<void>(this, "UMassAgentComponent.UnregisterWithAgentSubsystem()"); }
-	void OnRep_NetID() { NativeCall<void>(this, "UMassAgentComponent.OnRep_NetID()"); }
+	FMassArchetypeCompositionDescriptor& PuppetSpecificAdditionField() { return *GetNativePointerField<FMassArchetypeCompositionDescriptor*>(this, ASAAPI_CACHED_FIELD("UMassAgentComponent.PuppetSpecificAddition")); }
+	FMassEntityConfig& EntityConfigField() { return *GetNativePointerField<FMassEntityConfig*>(this, ASAAPI_CACHED_FIELD("UMassAgentComponent.EntityConfig")); }
+	FMassEntityHandle& AgentHandleField() { return *GetNativePointerField<FMassEntityHandle*>(this, ASAAPI_CACHED_FIELD("UMassAgentComponent.AgentHandle")); }
+	FMassEntityTemplateID& TemplateIDField() { return *GetNativePointerField<FMassEntityTemplateID*>(this, ASAAPI_CACHED_FIELD("UMassAgentComponent.TemplateID")); }
+	FMassNetworkID& NetIDField() { return *GetNativePointerField<FMassNetworkID*>(this, ASAAPI_CACHED_FIELD("UMassAgentComponent.NetID")); }
+	void ClearEntityHandleInternal() { NativeCall<void>(this, ASAAPI_CACHED_FUNCTION("UMassAgentComponent.ClearEntityHandleInternal()")); }
+	void OnUnregister() { NativeCall<void>(this, ASAAPI_CACHED_FUNCTION("UMassAgentComponent.OnUnregister()")); }
+	void RegisterWithAgentSubsystem() { NativeCall<void>(this, ASAAPI_CACHED_FUNCTION("UMassAgentComponent.RegisterWithAgentSubsystem()")); }
+	void OnRegister() { NativeCall<void>(this, ASAAPI_CACHED_FUNCTION("UMassAgentComponent.OnRegister()")); }
+	void KillEntity(bool bDestroyActor) { NativeCall<void, bool>(this, ASAAPI_CACHED_FUNCTION("UMassAgentComponent.KillEntity(bool)"), bDestroyActor); }
+	void UnregisterWithAgentSubsystem() { NativeCall<void>(this, ASAAPI_CACHED_FUNCTION("UMassAgentComponent.UnregisterWithAgentSubsystem()")); }
+	void OnRep_NetID() { NativeCall<void>(this, ASAAPI_CACHED_FUNCTION("UMassAgentComponent.OnRep_NetID()")); }
 };

@@ -12,5 +12,5 @@ public:
 	UAnimBoneCompressionSettings& operator=(const UAnimBoneCompressionSettings&) = delete;
 	static UClass* StaticClass() { return AsaApi::ResolveClass("UAnimBoneCompressionSettings"); }
 	static UClass* GetPrivateStaticClass() { return AsaApi::ResolveClass("UAnimBoneCompressionSettings"); }
-	void PostLoadSubobjects(FObjectInstancingGraph* OuterInstanceGraph) { NativeCall<void, FObjectInstancingGraph*>(this, "UAnimBoneCompressionSettings.PostLoadSubobjects(FObjectInstancingGraph*)", OuterInstanceGraph); }
+	void PostLoadSubobjects(FObjectInstancingGraph* OuterInstanceGraph) { NativeCall<void, FObjectInstancingGraph*>(this, ASAAPI_CACHED_FUNCTION("UAnimBoneCompressionSettings.PostLoadSubobjects(FObjectInstancingGraph*)"), OuterInstanceGraph); }
 };

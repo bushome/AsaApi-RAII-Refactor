@@ -5,7 +5,7 @@ struct ATriggerBase : AActor
 {
 	// Fields
 
-	TObjectPtr<UShapeComponent>& CollisionComponentField() { return *GetNativePointerField<TObjectPtr<UShapeComponent>*>(this, "ATriggerBase.CollisionComponent"); }
+	TObjectPtr<UShapeComponent>& CollisionComponentField() { return *GetNativePointerField<TObjectPtr<UShapeComponent>*>(this, ASAAPI_CACHED_FIELD("ATriggerBase.CollisionComponent")); }
 
 	// Bitfields
 

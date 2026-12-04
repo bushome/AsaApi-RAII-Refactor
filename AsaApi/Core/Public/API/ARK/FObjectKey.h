@@ -9,15 +9,15 @@ struct FObjectKey
 public:
     int ObjectIndex;
     int ObjectSerialNumber;
-    FObjectKey(const UObject* Object) { NativeCall<void, const UObject *>(this, "FObjectKey.FObjectKey(UObject*)", Object); }
+    FObjectKey(const UObject* Object) { NativeCall<void, const UObject *>(this, ASAAPI_CACHED_FUNCTION("FObjectKey.FObjectKey(UObject*)"), Object); }
     FObjectKey() : FObjectKey(static_cast<const UObject*>(nullptr)) {}
     FObjectKey(int32 Index, int32 Serial)
 		: ObjectIndex(Index)
 		, ObjectSerialNumber(Serial)
 	{
 	}
-    int& ObjectIndexField() { return *GetNativePointerField<int*>(this, "FObjectKey.ObjectIndex"); }
-    int& ObjectSerialNumberField() { return *GetNativePointerField<int*>(this, "FObjectKey.ObjectSerialNumber"); }
+    int& ObjectIndexField() { return *GetNativePointerField<int*>(this, ASAAPI_CACHED_FIELD("FObjectKey.ObjectIndex")); }
+    int& ObjectSerialNumberField() { return *GetNativePointerField<int*>(this, ASAAPI_CACHED_FIELD("FObjectKey.ObjectSerialNumber")); }
 };
 static_assert(sizeof(FObjectKey) == 8);
 static_assert(offsetof(FObjectKey, ObjectIndex) == 0);

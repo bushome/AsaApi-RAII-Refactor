@@ -13,6 +13,6 @@ public:
 
 
 
-	bool IsLocallyControlledByPlayer() { return NativeCall<bool>(this, "APrimalPlayerState.IsLocallyControlledByPlayer()"); }
+	bool IsLocallyControlledByPlayer() { return NativeCall<bool>(this, ASAAPI_CACHED_FUNCTION("APrimalPlayerState.IsLocallyControlledByPlayer()")); }
 	static UClass* StaticClass() { return AsaApi::ResolveClass("APrimalPlayerState"); }
 };

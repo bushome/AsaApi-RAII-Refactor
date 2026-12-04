@@ -12,12 +12,12 @@ public:
 	static UClass* StaticClass() { return AsaApi::ResolveClass("UContextMenu_InventorySort"); }
 	static UClass* GetPrivateStaticClass() { return AsaApi::ResolveClass("UContextMenu_InventorySort"); }
 
-	void HandleActionSpoilTimer(UContextMenuItem* Item) { NativeCall<void, UContextMenuItem*>(this, "UContextMenu_InventorySort.HandleActionSpoilTimer(UContextMenuItem*)", Item); }
-	void CloseMenu(bool CloseParents) { NativeCall<void, bool>(this, "UContextMenu_InventorySort.CloseMenu(bool)", CloseParents); }
-	void HandleActionUnsort(UContextMenuItem* Item) { NativeCall<void, UContextMenuItem*>(this, "UContextMenu_InventorySort.HandleActionUnsort(UContextMenuItem*)", Item); }
-	void PopulateRootMenu(UContextMenu* ContextMenu) { NativeCall<void, UContextMenu*>(this, "UContextMenu_InventorySort.PopulateRootMenu(UContextMenu*)", ContextMenu); }
-	void InitializeMe(UContextMenu* WithParentContextMenu, UMenuAnchor* WithParentMenuAnchor, UWidget* WithParentContextWidget) { NativeCall<void, UContextMenu*, UMenuAnchor*, UWidget*>(this, "UContextMenu_InventorySort.InitializeMe(UContextMenu*,UMenuAnchor*,UWidget*)", WithParentContextMenu, WithParentMenuAnchor, WithParentContextWidget); }
-	void HandleActionAlphabetical(UContextMenuItem* Item) { NativeCall<void, UContextMenuItem*>(this, "UContextMenu_InventorySort.HandleActionAlphabetical(UContextMenuItem*)", Item); }
-	void HandleActionType(UContextMenuItem* Item) { NativeCall<void, UContextMenuItem*>(this, "UContextMenu_InventorySort.HandleActionType(UContextMenuItem*)", Item); }
-	void HandleActionWeight(UContextMenuItem* Item) { NativeCall<void, UContextMenuItem*>(this, "UContextMenu_InventorySort.HandleActionWeight(UContextMenuItem*)", Item); }
+	void HandleActionSpoilTimer(UContextMenuItem* Item) { NativeCall<void, UContextMenuItem*>(this, ASAAPI_CACHED_FUNCTION("UContextMenu_InventorySort.HandleActionSpoilTimer(UContextMenuItem*)"), Item); }
+	void CloseMenu(bool CloseParents) { NativeCall<void, bool>(this, ASAAPI_CACHED_FUNCTION("UContextMenu_InventorySort.CloseMenu(bool)"), CloseParents); }
+	void HandleActionUnsort(UContextMenuItem* Item) { NativeCall<void, UContextMenuItem*>(this, ASAAPI_CACHED_FUNCTION("UContextMenu_InventorySort.HandleActionUnsort(UContextMenuItem*)"), Item); }
+	void PopulateRootMenu(UContextMenu* ContextMenu) { NativeCall<void, UContextMenu*>(this, ASAAPI_CACHED_FUNCTION("UContextMenu_InventorySort.PopulateRootMenu(UContextMenu*)"), ContextMenu); }
+	void InitializeMe(UContextMenu* WithParentContextMenu, UMenuAnchor* WithParentMenuAnchor, UWidget* WithParentContextWidget) { NativeCall<void, UContextMenu*, UMenuAnchor*, UWidget*>(this, ASAAPI_CACHED_FUNCTION("UContextMenu_InventorySort.InitializeMe(UContextMenu*,UMenuAnchor*,UWidget*)"), WithParentContextMenu, WithParentMenuAnchor, WithParentContextWidget); }
+	void HandleActionAlphabetical(UContextMenuItem* Item) { NativeCall<void, UContextMenuItem*>(this, ASAAPI_CACHED_FUNCTION("UContextMenu_InventorySort.HandleActionAlphabetical(UContextMenuItem*)"), Item); }
+	void HandleActionType(UContextMenuItem* Item) { NativeCall<void, UContextMenuItem*>(this, ASAAPI_CACHED_FUNCTION("UContextMenu_InventorySort.HandleActionType(UContextMenuItem*)"), Item); }
+	void HandleActionWeight(UContextMenuItem* Item) { NativeCall<void, UContextMenuItem*>(this, ASAAPI_CACHED_FUNCTION("UContextMenu_InventorySort.HandleActionWeight(UContextMenuItem*)"), Item); }
 };

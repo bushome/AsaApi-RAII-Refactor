@@ -12,5 +12,5 @@ public:
 	static UClass* GetPrivateStaticClass() { return AsaApi::ResolveClass("UShooterGraphNode_AlwaysRelevantBase"); }
 
 	static UClass* StaticClass() { return AsaApi::ResolveClass("UShooterGraphNode_AlwaysRelevantBase"); }
-	void PrepareForReplication() { NativeCall<void>(this, "UShooterGraphNode_AlwaysRelevantBase.PrepareForReplication()"); }
+	void PrepareForReplication() { NativeCall<void>(this, ASAAPI_CACHED_FUNCTION("UShooterGraphNode_AlwaysRelevantBase.PrepareForReplication()")); }
 };

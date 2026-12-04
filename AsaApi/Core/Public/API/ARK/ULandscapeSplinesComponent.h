@@ -11,10 +11,10 @@ public:
 	ULandscapeSplinesComponent& operator=(const ULandscapeSplinesComponent&) = delete;
 	static UClass* GetPrivateStaticClass() { return AsaApi::ResolveClass("ULandscapeSplinesComponent"); }
 
-	void OnRegister() { NativeCall<void>(this, "ULandscapeSplinesComponent.OnRegister()"); }
+	void OnRegister() { NativeCall<void>(this, ASAAPI_CACHED_FUNCTION("ULandscapeSplinesComponent.OnRegister()")); }
 	static UClass* StaticClass() { return AsaApi::ResolveClass("ULandscapeSplinesComponent"); }
-	TArray<USplineMeshComponent*, TSizedDefaultAllocator<32> >* GetSplineMeshComponents(TArray<USplineMeshComponent*, TSizedDefaultAllocator<32> >* result) { return NativeCall<TArray<USplineMeshComponent*, TSizedDefaultAllocator<32> >*, TArray<USplineMeshComponent*, TSizedDefaultAllocator<32> >*>(this, "ULandscapeSplinesComponent.GetSplineMeshComponents()", result); }
-	void CheckSplinesValid() { NativeCall<void>(this, "ULandscapeSplinesComponent.CheckSplinesValid()"); }
-	void PostLoad() { NativeCall<void>(this, "ULandscapeSplinesComponent.PostLoad()"); }
-	void Serialize(FArchive& Ar) { NativeCall<void, FArchive&>(this, "ULandscapeSplinesComponent.Serialize(FArchive&)", Ar); }
+	TArray<USplineMeshComponent*, TSizedDefaultAllocator<32> >* GetSplineMeshComponents(TArray<USplineMeshComponent*, TSizedDefaultAllocator<32> >* result) { return NativeCall<TArray<USplineMeshComponent*, TSizedDefaultAllocator<32> >*, TArray<USplineMeshComponent*, TSizedDefaultAllocator<32> >*>(this, ASAAPI_CACHED_FUNCTION("ULandscapeSplinesComponent.GetSplineMeshComponents()"), result); }
+	void CheckSplinesValid() { NativeCall<void>(this, ASAAPI_CACHED_FUNCTION("ULandscapeSplinesComponent.CheckSplinesValid()")); }
+	void PostLoad() { NativeCall<void>(this, ASAAPI_CACHED_FUNCTION("ULandscapeSplinesComponent.PostLoad()")); }
+	void Serialize(FArchive& Ar) { NativeCall<void, FArchive&>(this, ASAAPI_CACHED_FUNCTION("ULandscapeSplinesComponent.Serialize(FArchive&)"), Ar); }
 };

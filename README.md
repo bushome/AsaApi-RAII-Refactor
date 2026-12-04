@@ -34,7 +34,7 @@ Offered upstream together in [#104](https://github.com/ArkServerApi/AsaApi/pull/
 - `config.json` is read once at startup, and a missing or broken config no longer stops the server from starting.
 - The offsets cache is parsed once, in a single pass, and each offset or bitfield access is a single hash lookup (faster startup and lookups).
 - Async recurring timers stop when their plugin unloads, and a plugin is never freed while one of its timers is running ([#100](https://github.com/ArkServerApi/AsaApi/issues/100)).
-- OpenSSL 4.1.0 (the 3.6 line went out of support on 1 Nov 2026), updated POCO, minizip, fmt and zlib, and nlohmann/json 3.12.0.
+- OpenSSL 4.1.1 (the 3.6 line went out of support on 1 Nov 2026), updated POCO, minizip, fmt and zlib, and nlohmann/json 3.12.0.
 - Build warning clean-up, including the C4005 `_CRT_SECURE_NO_WARNINGS` warning in every plugin build.
 
 Offered upstream in [#106](https://github.com/ArkServerApi/AsaApi/pull/106):
@@ -55,7 +55,7 @@ How this fork is tested: the test procedure, the game and API builds, every plug
 
 ### Building
 
-Visual Studio 2026 (v145 toolset) with vcpkg in manifest mode. OpenSSL 4.1.0 comes from the overlay port in `AsaApi/vcpkg_overlay_ports/openssl`. The release's OpenSSL DLLs are built from the same port by `packaging/openssl-dll` (`vcpkg install --triplet x64-windows` in that folder).
+Visual Studio 2026 (v145 toolset) with vcpkg in manifest mode. OpenSSL 4.1.1 comes from the overlay port in `AsaApi/vcpkg_overlay_ports/openssl`. The release's OpenSSL DLLs are built from the same port by `packaging/openssl-dll` (`vcpkg install --triplet x64-windows` in that folder).
 
 ## Notes:
 - The API generates two types of logs, regular and crash logs, these logs are located in the denoted locations respectively.

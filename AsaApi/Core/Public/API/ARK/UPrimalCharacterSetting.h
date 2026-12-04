@@ -12,5 +12,5 @@ public:
 	static UClass* StaticClass() { return AsaApi::ResolveClass("UPrimalCharacterSetting"); }
 	static UClass* GetPrivateStaticClass() { return AsaApi::ResolveClass("UPrimalCharacterSetting"); }
 
-	FCharacterPreset& CharacterSettingField() { return *GetNativePointerField<FCharacterPreset*>(this, "UPrimalCharacterSetting.CharacterSetting"); }
+	FCharacterPreset& CharacterSettingField() { return *GetNativePointerField<FCharacterPreset*>(this, ASAAPI_CACHED_FIELD("UPrimalCharacterSetting.CharacterSetting")); }
 };

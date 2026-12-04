@@ -13,11 +13,11 @@ public:
 	static UClass* StaticClass() { return AsaApi::ResolveClass("UPrimalBuffPersistentData_MissionData"); }
 	static UClass* GetPrivateStaticClass() { return AsaApi::ResolveClass("UPrimalBuffPersistentData_MissionData"); }
 
-	int& ActiveMissionIndexField() { return *GetNativePointerField<int*>(this, "UPrimalBuffPersistentData_MissionData.ActiveMissionIndex"); }
+	int& ActiveMissionIndexField() { return *GetNativePointerField<int*>(this, ASAAPI_CACHED_FIELD("UPrimalBuffPersistentData_MissionData.ActiveMissionIndex")); }
 
 
 
-	AMissionType*& ActiveMissionField() { return *GetNativePointerField<AMissionType**>(this, "UPrimalBuffPersistentData_MissionData.ActiveMission"); }
+	AMissionType*& ActiveMissionField() { return *GetNativePointerField<AMissionType**>(this, ASAAPI_CACHED_FIELD("UPrimalBuffPersistentData_MissionData.ActiveMission")); }
 
-	TArray<UObject*, TSizedDefaultAllocator<32> >* GetObjectsToSkipDuringSeralization_Implementation(TArray<UObject*, TSizedDefaultAllocator<32> >* result) { return NativeCall<TArray<UObject*, TSizedDefaultAllocator<32> >*, TArray<UObject*, TSizedDefaultAllocator<32> >*>(this, "UPrimalBuffPersistentData_MissionData.GetObjectsToSkipDuringSeralization_Implementation()", result); }
+	TArray<UObject*, TSizedDefaultAllocator<32> >* GetObjectsToSkipDuringSeralization_Implementation(TArray<UObject*, TSizedDefaultAllocator<32> >* result) { return NativeCall<TArray<UObject*, TSizedDefaultAllocator<32> >*, TArray<UObject*, TSizedDefaultAllocator<32> >*>(this, ASAAPI_CACHED_FUNCTION("UPrimalBuffPersistentData_MissionData.GetObjectsToSkipDuringSeralization_Implementation()"), result); }
 };

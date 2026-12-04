@@ -12,7 +12,7 @@ public:
 	: bAllowMaskedMaterials(true)
 	{
 	}
-    bool& bAllowMaskedMaterialsField() { return *GetNativePointerField<bool*>(this, "FNaniteSettings.bAllowMaskedMaterials"); }
+    bool& bAllowMaskedMaterialsField() { return *GetNativePointerField<bool*>(this, ASAAPI_CACHED_FIELD("FNaniteSettings.bAllowMaskedMaterials")); }
 };
 static_assert(sizeof(FNaniteSettings) == 1);
 static_assert(offsetof(FNaniteSettings, bAllowMaskedMaterials) == 0);

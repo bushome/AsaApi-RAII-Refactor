@@ -12,6 +12,6 @@ public:
 	static UClass* StaticClass() { return AsaApi::ResolveClass("ADynamicMeshActor"); }
 	static UClass* GetPrivateStaticClass() { return AsaApi::ResolveClass("ADynamicMeshActor"); }
 
-	bool& bEnableComputeMeshPoolField() { return *GetNativePointerField<bool*>(this, "ADynamicMeshActor.bEnableComputeMeshPool"); }
-	UDynamicMeshPool* GetComputeMeshPool() { return NativeCall<UDynamicMeshPool*>(this, "ADynamicMeshActor.GetComputeMeshPool()"); }
+	bool& bEnableComputeMeshPoolField() { return *GetNativePointerField<bool*>(this, ASAAPI_CACHED_FIELD("ADynamicMeshActor.bEnableComputeMeshPool")); }
+	UDynamicMeshPool* GetComputeMeshPool() { return NativeCall<UDynamicMeshPool*>(this, ASAAPI_CACHED_FUNCTION("ADynamicMeshActor.GetComputeMeshPool()")); }
 };

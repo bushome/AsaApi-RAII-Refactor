@@ -12,7 +12,7 @@ public:
 	static UClass* StaticClass() { return AsaApi::ResolveClass("UStaticMeshComponentWithSoftRef"); }
 	static UClass* GetPrivateStaticClass() { return AsaApi::ResolveClass("UStaticMeshComponentWithSoftRef"); }
 
-	int& SoftRefMaterialCountField() { return *GetNativePointerField<int*>(this, "UStaticMeshComponentWithSoftRef.SoftRefMaterialCount"); }
-	int GetNumMaterials() { return NativeCall<int>(this, "UStaticMeshComponentWithSoftRef.GetNumMaterials()"); }
-	void ResolveSynchronous() { NativeCall<void>(this, "UStaticMeshComponentWithSoftRef.ResolveSynchronous()"); }
+	int& SoftRefMaterialCountField() { return *GetNativePointerField<int*>(this, ASAAPI_CACHED_FIELD("UStaticMeshComponentWithSoftRef.SoftRefMaterialCount")); }
+	int GetNumMaterials() { return NativeCall<int>(this, ASAAPI_CACHED_FUNCTION("UStaticMeshComponentWithSoftRef.GetNumMaterials()")); }
+	void ResolveSynchronous() { NativeCall<void>(this, ASAAPI_CACHED_FUNCTION("UStaticMeshComponentWithSoftRef.ResolveSynchronous()")); }
 };

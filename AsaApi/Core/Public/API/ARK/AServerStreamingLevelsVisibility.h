@@ -12,7 +12,7 @@ public:
 	static UClass* StaticClass() { return AsaApi::ResolveClass("AServerStreamingLevelsVisibility"); }
 	static UClass* GetPrivateStaticClass() { return AsaApi::ResolveClass("AServerStreamingLevelsVisibility"); }
 
-	void SetIsVisible(ULevelStreaming* InStreamingLevel, bool bInIsVisible) { NativeCall<void, ULevelStreaming*, bool>(this, "AServerStreamingLevelsVisibility.SetIsVisible(ULevelStreaming*,bool)", InStreamingLevel, bInIsVisible); }
-	static AServerStreamingLevelsVisibility* SpawnServerActor(UWorld* InWorld) { return NativeCall<AServerStreamingLevelsVisibility*, UWorld*>(nullptr, "AServerStreamingLevelsVisibility.SpawnServerActor(UWorld*)", InWorld); }
-	ULevelStreaming* GetVisibleStreamingLevel(const FName& InPackageName) { return NativeCall<ULevelStreaming*, const FName&>(this, "AServerStreamingLevelsVisibility.GetVisibleStreamingLevel(FName&)", InPackageName); }
+	void SetIsVisible(ULevelStreaming* InStreamingLevel, bool bInIsVisible) { NativeCall<void, ULevelStreaming*, bool>(this, ASAAPI_CACHED_FUNCTION("AServerStreamingLevelsVisibility.SetIsVisible(ULevelStreaming*,bool)"), InStreamingLevel, bInIsVisible); }
+	static AServerStreamingLevelsVisibility* SpawnServerActor(UWorld* InWorld) { return NativeCall<AServerStreamingLevelsVisibility*, UWorld*>(nullptr, ASAAPI_CACHED_FUNCTION("AServerStreamingLevelsVisibility.SpawnServerActor(UWorld*)"), InWorld); }
+	ULevelStreaming* GetVisibleStreamingLevel(const FName& InPackageName) { return NativeCall<ULevelStreaming*, const FName&>(this, ASAAPI_CACHED_FUNCTION("AServerStreamingLevelsVisibility.GetVisibleStreamingLevel(FName&)"), InPackageName); }
 };

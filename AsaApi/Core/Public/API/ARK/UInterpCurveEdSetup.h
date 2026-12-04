@@ -12,6 +12,6 @@ public:
 	UInterpCurveEdSetup& operator=(const UInterpCurveEdSetup&) = delete;
 	static UClass* StaticClass() { return AsaApi::ResolveClass("UInterpCurveEdSetup"); }
 	static UClass* GetPrivateStaticClass() { return AsaApi::ResolveClass("UInterpCurveEdSetup"); }
-	int& ActiveTabField() { return *GetNativePointerField<int*>(this, "UInterpCurveEdSetup.ActiveTab"); }
-	void PostLoad() { NativeCall<void>(this, "UInterpCurveEdSetup.PostLoad()"); }
+	int& ActiveTabField() { return *GetNativePointerField<int*>(this, ASAAPI_CACHED_FIELD("UInterpCurveEdSetup.ActiveTab")); }
+	void PostLoad() { NativeCall<void>(this, ASAAPI_CACHED_FUNCTION("UInterpCurveEdSetup.PostLoad()")); }
 };

@@ -12,5 +12,5 @@ public:
 	static UClass* StaticClass() { return AsaApi::ResolveClass("UProgressionTreeGraph_Skills"); }
 	static UClass* GetPrivateStaticClass() { return AsaApi::ResolveClass("UProgressionTreeGraph_Skills"); }
 
-	bool ArePrerequisitesMetForController_Implementation(FName NodeID, APlayerController* ForPC, UObject* ForSkillProviderObject) { return NativeCall<bool, FName, APlayerController*, UObject*>(this, "UProgressionTreeGraph_Skills.ArePrerequisitesMetForController_Implementation(FName,APlayerController*,UObject*)", NodeID, ForPC, ForSkillProviderObject); }
+	bool ArePrerequisitesMetForController_Implementation(FName NodeID, APlayerController* ForPC, UObject* ForSkillProviderObject) { return NativeCall<bool, FName, APlayerController*, UObject*>(this, ASAAPI_CACHED_FUNCTION("UProgressionTreeGraph_Skills.ArePrerequisitesMetForController_Implementation(FName,APlayerController*,UObject*)"), NodeID, ForPC, ForSkillProviderObject); }
 };

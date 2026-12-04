@@ -12,7 +12,7 @@ public:
 	static UClass* StaticClass() { return AsaApi::ResolveClass("AAbilitySystemTestPawn"); }
 	static UClass* GetPrivateStaticClass() { return AsaApi::ResolveClass("AAbilitySystemTestPawn"); }
 
-	void PostInitializeComponents() { NativeCall<void>(this, "AAbilitySystemTestPawn.PostInitializeComponents()"); }
-	UAbilitySystemComponent* GetAbilitySystemComponent() { return NativeCall<UAbilitySystemComponent*>(this, "AAbilitySystemTestPawn.GetAbilitySystemComponent()"); }
-	UObject* _getUObject() { return NativeCall<UObject*>(this, "AAbilitySystemTestPawn._getUObject()"); }
+	void PostInitializeComponents() { NativeCall<void>(this, ASAAPI_CACHED_FUNCTION("AAbilitySystemTestPawn.PostInitializeComponents()")); }
+	UAbilitySystemComponent* GetAbilitySystemComponent() { return NativeCall<UAbilitySystemComponent*>(this, ASAAPI_CACHED_FUNCTION("AAbilitySystemTestPawn.GetAbilitySystemComponent()")); }
+	UObject* _getUObject() { return NativeCall<UObject*>(this, ASAAPI_CACHED_FUNCTION("AAbilitySystemTestPawn._getUObject()")); }
 };

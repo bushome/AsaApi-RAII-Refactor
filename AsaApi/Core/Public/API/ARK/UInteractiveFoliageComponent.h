@@ -12,7 +12,7 @@ public:
 	static UClass* StaticClass() { return AsaApi::ResolveClass("UInteractiveFoliageComponent"); }
 	static UClass* GetPrivateStaticClass() { return AsaApi::ResolveClass("UInteractiveFoliageComponent"); }
 
-	FInteractiveFoliageSceneProxy*& FoliageSceneProxyField() { return *GetNativePointerField<FInteractiveFoliageSceneProxy**>(this, "UInteractiveFoliageComponent.FoliageSceneProxy"); }
-	void DestroyRenderState_Concurrent() { NativeCall<void>(this, "UInteractiveFoliageComponent.DestroyRenderState_Concurrent()"); }
-	FPrimitiveSceneProxy* CreateSceneProxy() { return NativeCall<FPrimitiveSceneProxy*>(this, "UInteractiveFoliageComponent.CreateSceneProxy()"); }
+	FInteractiveFoliageSceneProxy*& FoliageSceneProxyField() { return *GetNativePointerField<FInteractiveFoliageSceneProxy**>(this, ASAAPI_CACHED_FIELD("UInteractiveFoliageComponent.FoliageSceneProxy")); }
+	void DestroyRenderState_Concurrent() { NativeCall<void>(this, ASAAPI_CACHED_FUNCTION("UInteractiveFoliageComponent.DestroyRenderState_Concurrent()")); }
+	FPrimitiveSceneProxy* CreateSceneProxy() { return NativeCall<FPrimitiveSceneProxy*>(this, ASAAPI_CACHED_FUNCTION("UInteractiveFoliageComponent.CreateSceneProxy()")); }
 };

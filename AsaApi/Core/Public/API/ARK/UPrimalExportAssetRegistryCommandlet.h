@@ -12,5 +12,5 @@ public:
 	static UClass* StaticClass() { return AsaApi::ResolveClass("UPrimalExportAssetRegistryCommandlet"); }
 	static UClass* GetPrivateStaticClass() { return AsaApi::ResolveClass("UPrimalExportAssetRegistryCommandlet"); }
 
-	int Main(const FString& CmdLineParams) { return NativeCall<int, const FString&>(this, "UPrimalExportAssetRegistryCommandlet.Main(FString&)", CmdLineParams); }
+	int Main(const FString& CmdLineParams) { return NativeCall<int, const FString&>(this, ASAAPI_CACHED_FUNCTION("UPrimalExportAssetRegistryCommandlet.Main(FString&)"), CmdLineParams); }
 };

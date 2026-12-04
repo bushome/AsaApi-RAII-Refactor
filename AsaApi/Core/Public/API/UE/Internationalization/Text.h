@@ -476,7 +476,7 @@ public:
 
 	const FString& ToString() const
 	{
-		return NativeCall<FString&>(this, "FText.ToString()");
+		return NativeCall<FString&>(this, ASAAPI_CACHED_FUNCTION("FText.ToString()"));
 	}
 
 	/** Deep build of the source string for this FText, climbing the history hierarchy */

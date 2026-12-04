@@ -12,10 +12,10 @@ public:
 	USoundSubmixWithParentBase& operator=(const USoundSubmixWithParentBase&) = delete;
 	static UClass* StaticClass() { return AsaApi::ResolveClass("USoundSubmixWithParentBase"); }
 	static UClass* GetPrivateStaticClass() { return AsaApi::ResolveClass("USoundSubmixWithParentBase"); }
-	BitFieldValue<bool, unsigned char> bIsDynamic() { return { this, "USoundSubmixWithParentBase.bIsDynamic"}; }
-	bool IsDynamic(bool bIncludeAncestors) { return NativeCall<bool, bool>(this, "USoundSubmixWithParentBase.IsDynamic(bool)", bIncludeAncestors); }
-	USoundSubmixBase* FindDynamicAncestor() { return NativeCall<USoundSubmixBase*>(this, "USoundSubmixWithParentBase.FindDynamicAncestor()"); }
-	void SetParentSubmix(USoundSubmixBase* InParentSubmix, bool bModifyAssets) { NativeCall<void, USoundSubmixBase*, bool>(this, "USoundSubmixWithParentBase.SetParentSubmix(USoundSubmixBase*,bool)", InParentSubmix, bModifyAssets); }
-	bool DynamicConnect(const UObject* WorldContextObject, USoundSubmixBase* InParent) { return NativeCall<bool, const UObject*, USoundSubmixBase*>(this, "USoundSubmixWithParentBase.DynamicConnect(UObject*,USoundSubmixBase*)", WorldContextObject, InParent); }
-	bool DynamicDisconnect(const UObject* WorldContextObject) { return NativeCall<bool, const UObject*>(this, "USoundSubmixWithParentBase.DynamicDisconnect(UObject*)", WorldContextObject); }
+	BitFieldValue<bool, unsigned char> bIsDynamic() { return { this, ASAAPI_CACHED_BITFIELD("USoundSubmixWithParentBase.bIsDynamic")}; }
+	bool IsDynamic(bool bIncludeAncestors) { return NativeCall<bool, bool>(this, ASAAPI_CACHED_FUNCTION("USoundSubmixWithParentBase.IsDynamic(bool)"), bIncludeAncestors); }
+	USoundSubmixBase* FindDynamicAncestor() { return NativeCall<USoundSubmixBase*>(this, ASAAPI_CACHED_FUNCTION("USoundSubmixWithParentBase.FindDynamicAncestor()")); }
+	void SetParentSubmix(USoundSubmixBase* InParentSubmix, bool bModifyAssets) { NativeCall<void, USoundSubmixBase*, bool>(this, ASAAPI_CACHED_FUNCTION("USoundSubmixWithParentBase.SetParentSubmix(USoundSubmixBase*,bool)"), InParentSubmix, bModifyAssets); }
+	bool DynamicConnect(const UObject* WorldContextObject, USoundSubmixBase* InParent) { return NativeCall<bool, const UObject*, USoundSubmixBase*>(this, ASAAPI_CACHED_FUNCTION("USoundSubmixWithParentBase.DynamicConnect(UObject*,USoundSubmixBase*)"), WorldContextObject, InParent); }
+	bool DynamicDisconnect(const UObject* WorldContextObject) { return NativeCall<bool, const UObject*>(this, ASAAPI_CACHED_FUNCTION("USoundSubmixWithParentBase.DynamicDisconnect(UObject*)"), WorldContextObject); }
 };

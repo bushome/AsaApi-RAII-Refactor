@@ -12,5 +12,5 @@ public:
 	static UClass* StaticClass() { return AsaApi::ResolveClass("AHoudiniAssetActor"); }
 	static UClass* GetPrivateStaticClass() { return AsaApi::ResolveClass("AHoudiniAssetActor"); }
 
-	UHoudiniCookable* GetHoudiniCookable() { return NativeCall<UHoudiniCookable*>(this, "AHoudiniAssetActor.GetHoudiniCookable()"); }
+	UHoudiniCookable* GetHoudiniCookable() { return NativeCall<UHoudiniCookable*>(this, ASAAPI_CACHED_FUNCTION("AHoudiniAssetActor.GetHoudiniCookable()")); }
 };

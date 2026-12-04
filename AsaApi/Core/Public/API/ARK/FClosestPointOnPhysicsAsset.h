@@ -18,10 +18,10 @@ public:
 		, Distance(-1.f)
 	{
 	}
-    UE::Math::TVector<double>& ClosestWorldPositionField() { return *GetNativePointerField<UE::Math::TVector<double>*>(this, "FClosestPointOnPhysicsAsset.ClosestWorldPosition"); }
-    UE::Math::TVector<double>& NormalField() { return *GetNativePointerField<UE::Math::TVector<double>*>(this, "FClosestPointOnPhysicsAsset.Normal"); }
-    FName& BoneNameField() { return *GetNativePointerField<FName*>(this, "FClosestPointOnPhysicsAsset.BoneName"); }
-    float& DistanceField() { return *GetNativePointerField<float*>(this, "FClosestPointOnPhysicsAsset.Distance"); }
+    UE::Math::TVector<double>& ClosestWorldPositionField() { return *GetNativePointerField<UE::Math::TVector<double>*>(this, ASAAPI_CACHED_FIELD("FClosestPointOnPhysicsAsset.ClosestWorldPosition")); }
+    UE::Math::TVector<double>& NormalField() { return *GetNativePointerField<UE::Math::TVector<double>*>(this, ASAAPI_CACHED_FIELD("FClosestPointOnPhysicsAsset.Normal")); }
+    FName& BoneNameField() { return *GetNativePointerField<FName*>(this, ASAAPI_CACHED_FIELD("FClosestPointOnPhysicsAsset.BoneName")); }
+    float& DistanceField() { return *GetNativePointerField<float*>(this, ASAAPI_CACHED_FIELD("FClosestPointOnPhysicsAsset.Distance")); }
 };
 static_assert(sizeof(FClosestPointOnPhysicsAsset) == 64);
 static_assert(offsetof(FClosestPointOnPhysicsAsset, ClosestWorldPosition) == 0);

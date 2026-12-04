@@ -1051,7 +1051,7 @@ inline int32 TCString<WIDECHAR>::SnprintfImpl(CharType* Dest, int32 DestSize, co
 template <> 
 FORCEINLINE bool TCString<WIDECHAR>::ToBool(const WIDECHAR* Str)
 {
-	return NativeCall<bool, const WIDECHAR*>(nullptr, "FToBoolHelper.FromCStringWide(wchar_t*)", Str);
+	return NativeCall<bool, const WIDECHAR*>(nullptr, ASAAPI_CACHED_FUNCTION("FToBoolHelper.FromCStringWide(wchar_t*)"), Str);
 	//return FToBoolHelper::FromCStringWide(Str);
 }
 

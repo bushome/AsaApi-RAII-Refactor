@@ -13,6 +13,6 @@ public:
 
 
 
-	void SetActiveRepGraphBehaviorFor(AActor* pActor) { NativeCall<void, AActor*>(this, "UPrimalReplicationDriver.SetActiveRepGraphBehaviorFor(AActor*)", pActor); }
+	void SetActiveRepGraphBehaviorFor(AActor* pActor) { NativeCall<void, AActor*>(this, ASAAPI_CACHED_FUNCTION("UPrimalReplicationDriver.SetActiveRepGraphBehaviorFor(AActor*)"), pActor); }
 	static UClass* StaticClass() { return AsaApi::ResolveClass("UPrimalReplicationDriver"); }
 };

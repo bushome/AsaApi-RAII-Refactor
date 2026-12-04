@@ -5,9 +5,9 @@ struct FPrimalCharacterStatusValueDefinition
 {
 	// Fields
 
-	UTexture2D*& StatusValueIconField() { return *GetNativePointerField<UTexture2D**>(this, "FPrimalCharacterStatusValueDefinition.StatusValueIcon"); }
-	FString& StatusValueNameField() { return *GetNativePointerField<FString*>(this, "FPrimalCharacterStatusValueDefinition.StatusValueName"); }
-	bool& bDisplayHideCurrentValueField() { return *GetNativePointerField<bool*>(this, "FPrimalCharacterStatusValueDefinition.bDisplayHideCurrentValue"); }
+	UTexture2D*& StatusValueIconField() { return *GetNativePointerField<UTexture2D**>(this, ASAAPI_CACHED_FIELD("FPrimalCharacterStatusValueDefinition.StatusValueIcon")); }
+	FString& StatusValueNameField() { return *GetNativePointerField<FString*>(this, ASAAPI_CACHED_FIELD("FPrimalCharacterStatusValueDefinition.StatusValueName")); }
+	bool& bDisplayHideCurrentValueField() { return *GetNativePointerField<bool*>(this, ASAAPI_CACHED_FIELD("FPrimalCharacterStatusValueDefinition.bDisplayHideCurrentValue")); }
 
 	// Bitfields
 

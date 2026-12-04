@@ -12,7 +12,7 @@ public:
 	static UClass* StaticClass() { return AsaApi::ResolveClass("AExponentialHeightFog"); }
 	static UClass* GetPrivateStaticClass() { return AsaApi::ResolveClass("AExponentialHeightFog"); }
 
-	BitFieldValue<bool, unsigned __int32> bEnabled() { return { this, "AExponentialHeightFog.bEnabled"}; }
-	void OnRep_bEnabled() { NativeCall<void>(this, "AExponentialHeightFog.OnRep_bEnabled()"); }
-	void PostInitializeComponents() { NativeCall<void>(this, "AExponentialHeightFog.PostInitializeComponents()"); }
+	BitFieldValue<bool, unsigned __int32> bEnabled() { return { this, ASAAPI_CACHED_BITFIELD("AExponentialHeightFog.bEnabled")}; }
+	void OnRep_bEnabled() { NativeCall<void>(this, ASAAPI_CACHED_FUNCTION("AExponentialHeightFog.OnRep_bEnabled()")); }
+	void PostInitializeComponents() { NativeCall<void>(this, ASAAPI_CACHED_FUNCTION("AExponentialHeightFog.PostInitializeComponents()")); }
 };

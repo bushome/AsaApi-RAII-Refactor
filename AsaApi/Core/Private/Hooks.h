@@ -46,7 +46,7 @@ namespace API
 		bool SetHookInternalImpl(const std::string& func_name, LPVOID detour,
 			LPVOID* original, HMODULE hOwnerOverride);
 
-		// Called only during chain rebuild — skips the rebuilding_ guard
+		// Called only during chain rebuild â€” skips the rebuilding_ guard
 		bool SetHookInternalImplNoWait(const std::string& func_name, LPVOID detour,
 			LPVOID* original, HMODULE hOwner);
 

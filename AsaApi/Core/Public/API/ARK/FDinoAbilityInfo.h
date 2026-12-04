@@ -5,9 +5,9 @@ struct FDinoAbilityInfo
 {
 	// Fields
 
-	FName& InputActionField() { return *GetNativePointerField<FName*>(this, "FDinoAbilityInfo.InputAction"); }
-	FString& AbilityNameField() { return *GetNativePointerField<FString*>(this, "FDinoAbilityInfo.AbilityName"); }
-	FString& AbilityDescriptionField() { return *GetNativePointerField<FString*>(this, "FDinoAbilityInfo.AbilityDescription"); }
+	FName& InputActionField() { return *GetNativePointerField<FName*>(this, ASAAPI_CACHED_FIELD("FDinoAbilityInfo.InputAction")); }
+	FString& AbilityNameField() { return *GetNativePointerField<FString*>(this, ASAAPI_CACHED_FIELD("FDinoAbilityInfo.AbilityName")); }
+	FString& AbilityDescriptionField() { return *GetNativePointerField<FString*>(this, ASAAPI_CACHED_FIELD("FDinoAbilityInfo.AbilityDescription")); }
 
 	// Bitfields
 

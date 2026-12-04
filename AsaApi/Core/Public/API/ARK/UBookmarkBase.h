@@ -12,5 +12,5 @@ public:
 	UBookmarkBase& operator=(const UBookmarkBase&) = delete;
 	static UClass* StaticClass() { return AsaApi::ResolveClass("UBookmarkBase"); }
 	static UClass* GetPrivateStaticClass() { return AsaApi::ResolveClass("UBookmarkBase"); }
-	void OnCleared() { NativeCall<void>(this, "UBookmarkBase.OnCleared()"); }
+	void OnCleared() { NativeCall<void>(this, ASAAPI_CACHED_FUNCTION("UBookmarkBase.OnCleared()")); }
 };

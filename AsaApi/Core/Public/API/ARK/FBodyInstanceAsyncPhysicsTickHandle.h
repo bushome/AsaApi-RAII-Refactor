@@ -9,7 +9,7 @@ struct FBodyInstanceAsyncPhysicsTickHandle
 public:
     Chaos :: FSingleParticlePhysicsProxy * Proxy = nullptr;
     FBodyInstanceAsyncPhysicsTickHandle() = default;
-    bool IsValid() { return NativeCall<bool>(this, "FBodyInstanceAsyncPhysicsTickHandle.IsValid()"); }
+    bool IsValid() { return NativeCall<bool>(this, ASAAPI_CACHED_FUNCTION("FBodyInstanceAsyncPhysicsTickHandle.IsValid()")); }
 };
 static_assert(sizeof(FBodyInstanceAsyncPhysicsTickHandle) == 8);
 static_assert(offsetof(FBodyInstanceAsyncPhysicsTickHandle, Proxy) == 0);

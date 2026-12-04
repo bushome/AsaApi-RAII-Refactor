@@ -12,6 +12,6 @@ public:
 	UForceFeedbackEffect& operator=(const UForceFeedbackEffect&) = delete;
 	static UClass* StaticClass() { return AsaApi::ResolveClass("UForceFeedbackEffect"); }
 	static UClass* GetPrivateStaticClass() { return AsaApi::ResolveClass("UForceFeedbackEffect"); }
-	float& DurationField() { return *GetNativePointerField<float*>(this, "UForceFeedbackEffect.Duration"); }
-	float GetDuration() { return NativeCall<float>(this, "UForceFeedbackEffect.GetDuration()"); }
+	float& DurationField() { return *GetNativePointerField<float*>(this, ASAAPI_CACHED_FIELD("UForceFeedbackEffect.Duration")); }
+	float GetDuration() { return NativeCall<float>(this, ASAAPI_CACHED_FUNCTION("UForceFeedbackEffect.GetDuration()")); }
 };

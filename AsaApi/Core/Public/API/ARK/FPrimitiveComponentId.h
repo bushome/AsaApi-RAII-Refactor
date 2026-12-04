@@ -10,7 +10,7 @@ public:
     unsigned int PrimIDValue;
     FPrimitiveComponentId() : PrimIDValue(0)
 	{}
-    unsigned int& PrimIDValueField() { return *GetNativePointerField<unsigned int*>(this, "FPrimitiveComponentId.PrimIDValue"); }
+    unsigned int& PrimIDValueField() { return *GetNativePointerField<unsigned int*>(this, ASAAPI_CACHED_FIELD("FPrimitiveComponentId.PrimIDValue")); }
 };
 static_assert(sizeof(FPrimitiveComponentId) == 4);
 static_assert(offsetof(FPrimitiveComponentId, PrimIDValue) == 0);

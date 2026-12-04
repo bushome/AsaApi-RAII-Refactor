@@ -11,6 +11,6 @@ public:
 	ASplineActor& operator=(const ASplineActor&) = delete;
 	static UClass* GetPrivateStaticClass() { return AsaApi::ResolveClass("ASplineActor"); }
 
-	USplineComponent*& SplineComponentField() { return *GetNativePointerField<USplineComponent**>(this, "ASplineActor.SplineComponent"); }
+	USplineComponent*& SplineComponentField() { return *GetNativePointerField<USplineComponent**>(this, ASAAPI_CACHED_FIELD("ASplineActor.SplineComponent")); }
 	static UClass* StaticClass() { return AsaApi::ResolveClass("ASplineActor"); }
 };

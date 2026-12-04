@@ -12,12 +12,12 @@ public:
 	static UClass* StaticClass() { return AsaApi::ResolveClass("UPCGExPropertyCollectionComponent"); }
 	static UClass* GetPrivateStaticClass() { return AsaApi::ResolveClass("UPCGExPropertyCollectionComponent"); }
 
-	FPCGExPropertySchemaCollection& PropertiesField() { return *GetNativePointerField<FPCGExPropertySchemaCollection*>(this, "UPCGExPropertyCollectionComponent.Properties"); }
-	static UPCGExPropertyCollectionComponent* FindOnActor(const AActor* Actor) { return NativeCall<UPCGExPropertyCollectionComponent*, const AActor*>(nullptr, "UPCGExPropertyCollectionComponent.FindOnActor(AActor*)", Actor); }
-	void PreparePropertyValues() { NativeCall<void>(this, "UPCGExPropertyCollectionComponent.PreparePropertyValues()"); }
-	void PostLoad() { NativeCall<void>(this, "UPCGExPropertyCollectionComponent.PostLoad()"); }
-	void PreparePropertyValues_Implementation() { NativeCall<void>(this, "UPCGExPropertyCollectionComponent.PreparePropertyValues_Implementation()"); }
-	void OnRegister() { NativeCall<void>(this, "UPCGExPropertyCollectionComponent.OnRegister()"); }
-	void OnComponentCreated() { NativeCall<void>(this, "UPCGExPropertyCollectionComponent.OnComponentCreated()"); }
-	void Serialize(FArchive& Ar) { NativeCall<void, FArchive&>(this, "UPCGExPropertyCollectionComponent.Serialize(FArchive&)", Ar); }
+	FPCGExPropertySchemaCollection& PropertiesField() { return *GetNativePointerField<FPCGExPropertySchemaCollection*>(this, ASAAPI_CACHED_FIELD("UPCGExPropertyCollectionComponent.Properties")); }
+	static UPCGExPropertyCollectionComponent* FindOnActor(const AActor* Actor) { return NativeCall<UPCGExPropertyCollectionComponent*, const AActor*>(nullptr, ASAAPI_CACHED_FUNCTION("UPCGExPropertyCollectionComponent.FindOnActor(AActor*)"), Actor); }
+	void PreparePropertyValues() { NativeCall<void>(this, ASAAPI_CACHED_FUNCTION("UPCGExPropertyCollectionComponent.PreparePropertyValues()")); }
+	void PostLoad() { NativeCall<void>(this, ASAAPI_CACHED_FUNCTION("UPCGExPropertyCollectionComponent.PostLoad()")); }
+	void PreparePropertyValues_Implementation() { NativeCall<void>(this, ASAAPI_CACHED_FUNCTION("UPCGExPropertyCollectionComponent.PreparePropertyValues_Implementation()")); }
+	void OnRegister() { NativeCall<void>(this, ASAAPI_CACHED_FUNCTION("UPCGExPropertyCollectionComponent.OnRegister()")); }
+	void OnComponentCreated() { NativeCall<void>(this, ASAAPI_CACHED_FUNCTION("UPCGExPropertyCollectionComponent.OnComponentCreated()")); }
+	void Serialize(FArchive& Ar) { NativeCall<void, FArchive&>(this, ASAAPI_CACHED_FUNCTION("UPCGExPropertyCollectionComponent.Serialize(FArchive&)"), Ar); }
 };

@@ -12,6 +12,6 @@ public:
 	static UClass* StaticClass() { return AsaApi::ResolveClass("AInstancedPlacementPartitionActor"); }
 	static UClass* GetPrivateStaticClass() { return AsaApi::ResolveClass("AInstancedPlacementPartitionActor"); }
 
-	void Serialize(FArchive& Ar) { NativeCall<void, FArchive&>(this, "AInstancedPlacementPartitionActor.Serialize(FArchive&)", Ar); }
-	void PostLoad() { NativeCall<void>(this, "AInstancedPlacementPartitionActor.PostLoad()"); }
+	void Serialize(FArchive& Ar) { NativeCall<void, FArchive&>(this, ASAAPI_CACHED_FUNCTION("AInstancedPlacementPartitionActor.Serialize(FArchive&)"), Ar); }
+	void PostLoad() { NativeCall<void>(this, ASAAPI_CACHED_FUNCTION("AInstancedPlacementPartitionActor.PostLoad()")); }
 };

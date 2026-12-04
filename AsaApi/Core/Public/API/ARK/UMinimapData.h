@@ -5,8 +5,8 @@ struct UMinimapData : UObject
 {
 	// Fields
 
-	TArray<FMapData>& MinimapDataField() { return *GetNativePointerField<TArray<FMapData, TSizedDefaultAllocator<32> >*>(this, "UMinimapData.MinimapData"); }
-	FString& GeneralMapNameField() { return *GetNativePointerField<FString*>(this, "UMinimapData.GeneralMapName"); }
+	TArray<FMapData>& MinimapDataField() { return *GetNativePointerField<TArray<FMapData, TSizedDefaultAllocator<32> >*>(this, ASAAPI_CACHED_FIELD("UMinimapData.MinimapData")); }
+	FString& GeneralMapNameField() { return *GetNativePointerField<FString*>(this, ASAAPI_CACHED_FIELD("UMinimapData.GeneralMapName")); }
 
 	// Bitfields
 

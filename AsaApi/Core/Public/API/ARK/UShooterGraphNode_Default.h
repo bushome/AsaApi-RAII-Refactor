@@ -12,5 +12,5 @@ public:
 	static UClass* StaticClass() { return AsaApi::ResolveClass("UShooterGraphNode_Default"); }
 	static UClass* GetPrivateStaticClass() { return AsaApi::ResolveClass("UShooterGraphNode_Default"); }
 
-	void GatherActorListsForConnection(const FConnectionGatherActorListParameters& Params) { NativeCall<void, const FConnectionGatherActorListParameters&>(this, "UShooterGraphNode_Default.GatherActorListsForConnection(FConnectionGatherActorListParameters&)", Params); }
+	void GatherActorListsForConnection(const FConnectionGatherActorListParameters& Params) { NativeCall<void, const FConnectionGatherActorListParameters&>(this, ASAAPI_CACHED_FUNCTION("UShooterGraphNode_Default.GatherActorListsForConnection(FConnectionGatherActorListParameters&)"), Params); }
 };

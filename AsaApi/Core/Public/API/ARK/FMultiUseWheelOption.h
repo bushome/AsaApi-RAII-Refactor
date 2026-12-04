@@ -5,8 +5,8 @@ struct FMultiUseWheelOption
 {
 	// Fields
 
-	FString& ActionStringField() { return *GetNativePointerField<FString*>(this, "FMultiUseWheelOption.ActionString"); }
-	TObjectPtr<UTexture2D>& IconField() { return *GetNativePointerField<TObjectPtr<UTexture2D>*>(this, "FMultiUseWheelOption.Icon"); }
+	FString& ActionStringField() { return *GetNativePointerField<FString*>(this, ASAAPI_CACHED_FIELD("FMultiUseWheelOption.ActionString")); }
+	TObjectPtr<UTexture2D>& IconField() { return *GetNativePointerField<TObjectPtr<UTexture2D>*>(this, ASAAPI_CACHED_FIELD("FMultiUseWheelOption.Icon")); }
 
 	// Bitfields
 

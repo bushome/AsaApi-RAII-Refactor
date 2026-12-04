@@ -12,5 +12,5 @@ public:
 	static UClass* StaticClass() { return AsaApi::ResolveClass("ASplineMeshActor"); }
 	static UClass* GetPrivateStaticClass() { return AsaApi::ResolveClass("ASplineMeshActor"); }
 
-	FString* GetDetailedInfoInternal(FString* result) { return NativeCall<FString*, FString*>(this, "ASplineMeshActor.GetDetailedInfoInternal()", result); }
+	FString* GetDetailedInfoInternal(FString* result) { return NativeCall<FString*, FString*>(this, ASAAPI_CACHED_FUNCTION("ASplineMeshActor.GetDetailedInfoInternal()"), result); }
 };

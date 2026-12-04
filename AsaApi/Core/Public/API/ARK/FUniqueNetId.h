@@ -11,6 +11,6 @@ struct FUniqueNetId
 
 	// Functions
 
-	unsigned int GetTypeHash() { return NativeCall<unsigned int>(this, "FUniqueNetId.GetTypeHash()"); }
-	bool Compare(const FUniqueNetId* Other) { return NativeCall<bool, const FUniqueNetId*>(this, "FUniqueNetId.Compare(FUniqueNetId&)", Other); }
+	unsigned int GetTypeHash() { return NativeCall<unsigned int>(this, ASAAPI_CACHED_FUNCTION("FUniqueNetId.GetTypeHash()")); }
+	bool Compare(const FUniqueNetId* Other) { return NativeCall<bool, const FUniqueNetId*>(this, ASAAPI_CACHED_FUNCTION("FUniqueNetId.Compare(FUniqueNetId&)"), Other); }
 };

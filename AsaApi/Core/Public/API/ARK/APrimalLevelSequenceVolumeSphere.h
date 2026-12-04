@@ -12,6 +12,6 @@ public:
 	static UClass* StaticClass() { return AsaApi::ResolveClass("APrimalLevelSequenceVolumeSphere"); }
 	static UClass* GetPrivateStaticClass() { return AsaApi::ResolveClass("APrimalLevelSequenceVolumeSphere"); }
 
-	USphereComponent*& SphereComponentField() { return *GetNativePointerField<USphereComponent**>(this, "APrimalLevelSequenceVolumeSphere.SphereComponent"); }
-	float CalculateWeight(UE::Math::TVector<double>& Point) { return NativeCall<float, UE::Math::TVector<double>&>(this, "APrimalLevelSequenceVolumeSphere.CalculateWeight(UE::Math::TVector<double>&)", Point); }
+	USphereComponent*& SphereComponentField() { return *GetNativePointerField<USphereComponent**>(this, ASAAPI_CACHED_FIELD("APrimalLevelSequenceVolumeSphere.SphereComponent")); }
+	float CalculateWeight(UE::Math::TVector<double>& Point) { return NativeCall<float, UE::Math::TVector<double>&>(this, ASAAPI_CACHED_FUNCTION("APrimalLevelSequenceVolumeSphere.CalculateWeight(UE::Math::TVector<double>&)"), Point); }
 };

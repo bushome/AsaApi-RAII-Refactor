@@ -12,5 +12,5 @@ public:
 	static UClass* StaticClass() { return AsaApi::ResolveClass("AAutoRTFMTestAnotherActor"); }
 	static UClass* GetPrivateStaticClass() { return AsaApi::ResolveClass("AAutoRTFMTestAnotherActor"); }
 
-	int& ValueField() { return *GetNativePointerField<int*>(this, "AAutoRTFMTestAnotherActor.Value"); }
+	int& ValueField() { return *GetNativePointerField<int*>(this, ASAAPI_CACHED_FIELD("AAutoRTFMTestAnotherActor.Value")); }
 };

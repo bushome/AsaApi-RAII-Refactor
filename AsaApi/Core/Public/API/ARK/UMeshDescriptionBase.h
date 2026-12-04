@@ -12,7 +12,7 @@ public:
 	UMeshDescriptionBase& operator=(const UMeshDescriptionBase&) = delete;
 	static UClass* StaticClass() { return AsaApi::ResolveClass("UMeshDescriptionBase"); }
 	static UClass* GetPrivateStaticClass() { return AsaApi::ResolveClass("UMeshDescriptionBase"); }
-	FMeshDescription& OwnedMeshDescriptionField() { return *GetNativePointerField<FMeshDescription*>(this, "UMeshDescriptionBase.OwnedMeshDescription"); }
-	void Serialize(FArchive& Ar) { NativeCall<void, FArchive&>(this, "UMeshDescriptionBase.Serialize(FArchive&)", Ar); }
-	void RegisterAttributes() { NativeCall<void>(this, "UMeshDescriptionBase.RegisterAttributes()"); }
+	FMeshDescription& OwnedMeshDescriptionField() { return *GetNativePointerField<FMeshDescription*>(this, ASAAPI_CACHED_FIELD("UMeshDescriptionBase.OwnedMeshDescription")); }
+	void Serialize(FArchive& Ar) { NativeCall<void, FArchive&>(this, ASAAPI_CACHED_FUNCTION("UMeshDescriptionBase.Serialize(FArchive&)"), Ar); }
+	void RegisterAttributes() { NativeCall<void>(this, ASAAPI_CACHED_FUNCTION("UMeshDescriptionBase.RegisterAttributes()")); }
 };

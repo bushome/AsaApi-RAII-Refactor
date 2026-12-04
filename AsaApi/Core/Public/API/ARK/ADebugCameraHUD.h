@@ -12,6 +12,6 @@ public:
 	static UClass* StaticClass() { return AsaApi::ResolveClass("ADebugCameraHUD"); }
 	static UClass* GetPrivateStaticClass() { return AsaApi::ResolveClass("ADebugCameraHUD"); }
 
-	void PostRender() { NativeCall<void>(this, "ADebugCameraHUD.PostRender()"); }
-	bool DisplayMaterials(float X, float& Y, float DY, UMeshComponent* MeshComp) { return NativeCall<bool, float, float&, float, UMeshComponent*>(this, "ADebugCameraHUD.DisplayMaterials(float,float&,float,UMeshComponent*)", X, Y, DY, MeshComp); }
+	void PostRender() { NativeCall<void>(this, ASAAPI_CACHED_FUNCTION("ADebugCameraHUD.PostRender()")); }
+	bool DisplayMaterials(float X, float& Y, float DY, UMeshComponent* MeshComp) { return NativeCall<bool, float, float&, float, UMeshComponent*>(this, ASAAPI_CACHED_FUNCTION("ADebugCameraHUD.DisplayMaterials(float,float&,float,UMeshComponent*)"), X, Y, DY, MeshComp); }
 };

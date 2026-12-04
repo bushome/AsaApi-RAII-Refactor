@@ -12,5 +12,5 @@ public:
 	static UClass* StaticClass() { return AsaApi::ResolveClass("ADocumentationActor"); }
 	static UClass* GetPrivateStaticClass() { return AsaApi::ResolveClass("ADocumentationActor"); }
 
-	EDocumentationActorType::Type& LinkTypeField() { return *GetNativePointerField<EDocumentationActorType::Type*>(this, "ADocumentationActor.LinkType"); }
+	EDocumentationActorType::Type& LinkTypeField() { return *GetNativePointerField<EDocumentationActorType::Type*>(this, ASAAPI_CACHED_FIELD("ADocumentationActor.LinkType")); }
 };

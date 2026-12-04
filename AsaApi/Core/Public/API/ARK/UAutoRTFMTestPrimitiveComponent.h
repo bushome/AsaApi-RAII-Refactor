@@ -12,7 +12,7 @@ public:
 	static UClass* StaticClass() { return AsaApi::ResolveClass("UAutoRTFMTestPrimitiveComponent"); }
 	static UClass* GetPrivateStaticClass() { return AsaApi::ResolveClass("UAutoRTFMTestPrimitiveComponent"); }
 
-	int& ValueField() { return *GetNativePointerField<int*>(this, "UAutoRTFMTestPrimitiveComponent.Value"); }
-	UBodySetup*& BodySetupField() { return *GetNativePointerField<UBodySetup**>(this, "UAutoRTFMTestPrimitiveComponent.BodySetup"); }
-	UBodySetup* GetBodySetup() { return NativeCall<UBodySetup*>(this, "UAutoRTFMTestPrimitiveComponent.GetBodySetup()"); }
+	int& ValueField() { return *GetNativePointerField<int*>(this, ASAAPI_CACHED_FIELD("UAutoRTFMTestPrimitiveComponent.Value")); }
+	UBodySetup*& BodySetupField() { return *GetNativePointerField<UBodySetup**>(this, ASAAPI_CACHED_FIELD("UAutoRTFMTestPrimitiveComponent.BodySetup")); }
+	UBodySetup* GetBodySetup() { return NativeCall<UBodySetup*>(this, ASAAPI_CACHED_FUNCTION("UAutoRTFMTestPrimitiveComponent.GetBodySetup()")); }
 };

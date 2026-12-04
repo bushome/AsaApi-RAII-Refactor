@@ -12,5 +12,5 @@ public:
 	UForceFeedbackAttenuation& operator=(const UForceFeedbackAttenuation&) = delete;
 	static UClass* StaticClass() { return AsaApi::ResolveClass("UForceFeedbackAttenuation"); }
 	static UClass* GetPrivateStaticClass() { return AsaApi::ResolveClass("UForceFeedbackAttenuation"); }
-	FForceFeedbackAttenuationSettings& AttenuationField() { return *GetNativePointerField<FForceFeedbackAttenuationSettings*>(this, "UForceFeedbackAttenuation.Attenuation"); }
+	FForceFeedbackAttenuationSettings& AttenuationField() { return *GetNativePointerField<FForceFeedbackAttenuationSettings*>(this, ASAAPI_CACHED_FIELD("UForceFeedbackAttenuation.Attenuation")); }
 };

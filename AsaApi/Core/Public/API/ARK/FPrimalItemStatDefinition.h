@@ -5,8 +5,8 @@ struct FPrimalItemStatDefinition
 {
 	// Fields
 
-	UTexture2D*& ItemStatIconField() { return *GetNativePointerField<UTexture2D**>(this, "FPrimalItemStatDefinition.ItemStatIcon"); }
-	FString& ItemStatNameField() { return *GetNativePointerField<FString*>(this, "FPrimalItemStatDefinition.ItemStatName"); }
+	UTexture2D*& ItemStatIconField() { return *GetNativePointerField<UTexture2D**>(this, ASAAPI_CACHED_FIELD("FPrimalItemStatDefinition.ItemStatIcon")); }
+	FString& ItemStatNameField() { return *GetNativePointerField<FString*>(this, ASAAPI_CACHED_FIELD("FPrimalItemStatDefinition.ItemStatName")); }
 
 	// Bitfields
 

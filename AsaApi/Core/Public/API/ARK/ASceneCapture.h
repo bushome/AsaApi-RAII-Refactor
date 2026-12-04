@@ -11,7 +11,7 @@ public:
 	ASceneCapture& operator=(const ASceneCapture&) = delete;
 	static UClass* GetPrivateStaticClass() { return AsaApi::ResolveClass("ASceneCapture"); }
 
-	void PostLoad() { NativeCall<void>(this, "ASceneCapture.PostLoad()"); }
+	void PostLoad() { NativeCall<void>(this, ASAAPI_CACHED_FUNCTION("ASceneCapture.PostLoad()")); }
 	static UClass* StaticClass() { return AsaApi::ResolveClass("ASceneCapture"); }
-	void Serialize(FArchive& Ar) { NativeCall<void, FArchive&>(this, "ASceneCapture.Serialize(FArchive&)", Ar); }
+	void Serialize(FArchive& Ar) { NativeCall<void, FArchive&>(this, ASAAPI_CACHED_FUNCTION("ASceneCapture.Serialize(FArchive&)"), Ar); }
 };

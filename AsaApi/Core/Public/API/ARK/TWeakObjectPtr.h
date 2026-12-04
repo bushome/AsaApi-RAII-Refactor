@@ -19,7 +19,7 @@ struct TWeakObjectPtr
 
 	T* Get(bool bEvenIfPendingKill = false)
 	{
-		return NativeCall<T*, bool>(this, "FWeakObjectPtr.Get(bool)", bEvenIfPendingKill);
+		return NativeCall<T*, bool>(this, ASAAPI_CACHED_FUNCTION("FWeakObjectPtr.Get(bool)"), bEvenIfPendingKill);
 	}
 
 	FORCEINLINE operator bool()

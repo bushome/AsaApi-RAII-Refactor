@@ -10,8 +10,8 @@ public:
     int StartInstanceIndex = 0;
     int RandomSeed = 0;
     FInstancedStaticMeshRandomSeed() = default;
-    int& StartInstanceIndexField() { return *GetNativePointerField<int*>(this, "FInstancedStaticMeshRandomSeed.StartInstanceIndex"); }
-    int& RandomSeedField() { return *GetNativePointerField<int*>(this, "FInstancedStaticMeshRandomSeed.RandomSeed"); }
+    int& StartInstanceIndexField() { return *GetNativePointerField<int*>(this, ASAAPI_CACHED_FIELD("FInstancedStaticMeshRandomSeed.StartInstanceIndex")); }
+    int& RandomSeedField() { return *GetNativePointerField<int*>(this, ASAAPI_CACHED_FIELD("FInstancedStaticMeshRandomSeed.RandomSeed")); }
 };
 static_assert(sizeof(FInstancedStaticMeshRandomSeed) == 8);
 static_assert(offsetof(FInstancedStaticMeshRandomSeed, StartInstanceIndex) == 0);

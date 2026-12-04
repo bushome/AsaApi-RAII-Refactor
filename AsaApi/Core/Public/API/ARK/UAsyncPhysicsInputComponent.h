@@ -12,7 +12,7 @@ public:
 	static UClass* StaticClass() { return AsaApi::ResolveClass("UAsyncPhysicsInputComponent"); }
 	static UClass* GetPrivateStaticClass() { return AsaApi::ResolveClass("UAsyncPhysicsInputComponent"); }
 
-	APlayerController* GetPlayerController() { return NativeCall<APlayerController*>(this, "UAsyncPhysicsInputComponent.GetPlayerController()"); }
-	void AsyncPhysicsTickComponent(float DeltaTime, float SimTime) { NativeCall<void, float, float>(this, "UAsyncPhysicsInputComponent.AsyncPhysicsTickComponent(float,float)", DeltaTime, SimTime); }
-	void ServerRPCBufferInput_Implementation(UAsyncPhysicsData* NewData) { NativeCall<void, UAsyncPhysicsData*>(this, "UAsyncPhysicsInputComponent.ServerRPCBufferInput_Implementation(UAsyncPhysicsData*)", NewData); }
+	APlayerController* GetPlayerController() { return NativeCall<APlayerController*>(this, ASAAPI_CACHED_FUNCTION("UAsyncPhysicsInputComponent.GetPlayerController()")); }
+	void AsyncPhysicsTickComponent(float DeltaTime, float SimTime) { NativeCall<void, float, float>(this, ASAAPI_CACHED_FUNCTION("UAsyncPhysicsInputComponent.AsyncPhysicsTickComponent(float,float)"), DeltaTime, SimTime); }
+	void ServerRPCBufferInput_Implementation(UAsyncPhysicsData* NewData) { NativeCall<void, UAsyncPhysicsData*>(this, ASAAPI_CACHED_FUNCTION("UAsyncPhysicsInputComponent.ServerRPCBufferInput_Implementation(UAsyncPhysicsData*)"), NewData); }
 };

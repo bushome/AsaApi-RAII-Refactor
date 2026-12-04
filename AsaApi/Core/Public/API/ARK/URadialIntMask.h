@@ -12,9 +12,9 @@ public:
 	static UClass* StaticClass() { return AsaApi::ResolveClass("URadialIntMask"); }
 	static UClass* GetPrivateStaticClass() { return AsaApi::ResolveClass("URadialIntMask"); }
 
-	float& RadiusField() { return *GetNativePointerField<float*>(this, "URadialIntMask.Radius"); }
-	UE::Math::TVector<double>& PositionField() { return *GetNativePointerField<UE::Math::TVector<double>*>(this, "URadialIntMask.Position"); }
-	int& InteriorValueField() { return *GetNativePointerField<int*>(this, "URadialIntMask.InteriorValue"); }
-	int& ExteriorValueField() { return *GetNativePointerField<int*>(this, "URadialIntMask.ExteriorValue"); }
-	FFieldNodeBase* NewEvaluationGraph(TArray<UFieldNodeBase const*, TSizedDefaultAllocator<32> >& Nodes) { return NativeCall<FFieldNodeBase*, TArray<UFieldNodeBase const*, TSizedDefaultAllocator<32> >&>(this, "URadialIntMask.NewEvaluationGraph(TArray<UFieldNodeBase*,TSizedDefaultAllocator<32>>&)", Nodes); }
+	float& RadiusField() { return *GetNativePointerField<float*>(this, ASAAPI_CACHED_FIELD("URadialIntMask.Radius")); }
+	UE::Math::TVector<double>& PositionField() { return *GetNativePointerField<UE::Math::TVector<double>*>(this, ASAAPI_CACHED_FIELD("URadialIntMask.Position")); }
+	int& InteriorValueField() { return *GetNativePointerField<int*>(this, ASAAPI_CACHED_FIELD("URadialIntMask.InteriorValue")); }
+	int& ExteriorValueField() { return *GetNativePointerField<int*>(this, ASAAPI_CACHED_FIELD("URadialIntMask.ExteriorValue")); }
+	FFieldNodeBase* NewEvaluationGraph(TArray<UFieldNodeBase const*, TSizedDefaultAllocator<32> >& Nodes) { return NativeCall<FFieldNodeBase*, TArray<UFieldNodeBase const*, TSizedDefaultAllocator<32> >&>(this, ASAAPI_CACHED_FUNCTION("URadialIntMask.NewEvaluationGraph(TArray<UFieldNodeBase*,TSizedDefaultAllocator<32>>&)"), Nodes); }
 };

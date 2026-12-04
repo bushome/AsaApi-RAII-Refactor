@@ -12,9 +12,9 @@ public:
 	UAssetUserData& operator=(const UAssetUserData&) = delete;
 	static UClass* StaticClass() { return AsaApi::ResolveClass("UAssetUserData"); }
 	static UClass* GetPrivateStaticClass() { return AsaApi::ResolveClass("UAssetUserData"); }
-	void DrawCanvas(FCanvas& Canvas, FSceneView& View) { NativeCall<void, FCanvas&, FSceneView&>(this, "UAssetUserData.DrawCanvas(FCanvas&,FSceneView&)", Canvas, View); }
-	void PostEditChangeOwner(const FPropertyChangedEvent& PropertyChangedEvent) { NativeCall<void, const FPropertyChangedEvent&>(this, "UAssetUserData.PostEditChangeOwner(FPropertyChangedEvent&)", PropertyChangedEvent); }
-	bool Merge(UAssetUserData* Other) { return NativeCall<bool, UAssetUserData*>(this, "UAssetUserData.Merge(UAssetUserData*const)", Other); }
-	void PostEditChangeOwner() { NativeCall<void>(this, "UAssetUserData.PostEditChangeOwner()"); }
-	void Draw(FPrimitiveDrawInterface* PDI, const FSceneView* View) { NativeCall<void, FPrimitiveDrawInterface*, const FSceneView*>(this, "UAssetUserData.Draw(FPrimitiveDrawInterface*,FSceneView*)", PDI, View); }
+	void DrawCanvas(FCanvas& Canvas, FSceneView& View) { NativeCall<void, FCanvas&, FSceneView&>(this, ASAAPI_CACHED_FUNCTION("UAssetUserData.DrawCanvas(FCanvas&,FSceneView&)"), Canvas, View); }
+	void PostEditChangeOwner(const FPropertyChangedEvent& PropertyChangedEvent) { NativeCall<void, const FPropertyChangedEvent&>(this, ASAAPI_CACHED_FUNCTION("UAssetUserData.PostEditChangeOwner(FPropertyChangedEvent&)"), PropertyChangedEvent); }
+	bool Merge(UAssetUserData* Other) { return NativeCall<bool, UAssetUserData*>(this, ASAAPI_CACHED_FUNCTION("UAssetUserData.Merge(UAssetUserData*const)"), Other); }
+	void PostEditChangeOwner() { NativeCall<void>(this, ASAAPI_CACHED_FUNCTION("UAssetUserData.PostEditChangeOwner()")); }
+	void Draw(FPrimitiveDrawInterface* PDI, const FSceneView* View) { NativeCall<void, FPrimitiveDrawInterface*, const FSceneView*>(this, ASAAPI_CACHED_FUNCTION("UAssetUserData.Draw(FPrimitiveDrawInterface*,FSceneView*)"), PDI, View); }
 };

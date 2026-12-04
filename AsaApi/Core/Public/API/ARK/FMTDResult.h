@@ -10,8 +10,8 @@ public:
     UE :: Math :: TVector < double > Direction;
     float Distance;
     FMTDResult() = delete;
-    UE::Math::TVector<double>& DirectionField() { return *GetNativePointerField<UE::Math::TVector<double>*>(this, "FMTDResult.Direction"); }
-    float& DistanceField() { return *GetNativePointerField<float*>(this, "FMTDResult.Distance"); }
+    UE::Math::TVector<double>& DirectionField() { return *GetNativePointerField<UE::Math::TVector<double>*>(this, ASAAPI_CACHED_FIELD("FMTDResult.Direction")); }
+    float& DistanceField() { return *GetNativePointerField<float*>(this, ASAAPI_CACHED_FIELD("FMTDResult.Distance")); }
 };
 static_assert(sizeof(FMTDResult) == 32);
 static_assert(offsetof(FMTDResult, Direction) == 0);

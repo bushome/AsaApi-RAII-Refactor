@@ -12,5 +12,5 @@ public:
 	static UClass* StaticClass() { return AsaApi::ResolveClass("AHierarchicalInstancedStaticMeshActor"); }
 	static UClass* GetPrivateStaticClass() { return AsaApi::ResolveClass("AHierarchicalInstancedStaticMeshActor"); }
 
-	UHierarchicalInstancedStaticMeshComponent*& InstancedStaticMeshComponentField() { return *GetNativePointerField<UHierarchicalInstancedStaticMeshComponent**>(this, "AHierarchicalInstancedStaticMeshActor.InstancedStaticMeshComponent"); }
+	UHierarchicalInstancedStaticMeshComponent*& InstancedStaticMeshComponentField() { return *GetNativePointerField<UHierarchicalInstancedStaticMeshComponent**>(this, ASAAPI_CACHED_FIELD("AHierarchicalInstancedStaticMeshActor.InstancedStaticMeshComponent")); }
 };

@@ -11,9 +11,9 @@ public:
     float TipValue = 0.0f;
     float Width = 1.0f;
     FTentDistribution() = default;
-    float& TipAltitudeField() { return *GetNativePointerField<float*>(this, "FTentDistribution.TipAltitude"); }
-    float& TipValueField() { return *GetNativePointerField<float*>(this, "FTentDistribution.TipValue"); }
-    float& WidthField() { return *GetNativePointerField<float*>(this, "FTentDistribution.Width"); }
+    float& TipAltitudeField() { return *GetNativePointerField<float*>(this, ASAAPI_CACHED_FIELD("FTentDistribution.TipAltitude")); }
+    float& TipValueField() { return *GetNativePointerField<float*>(this, ASAAPI_CACHED_FIELD("FTentDistribution.TipValue")); }
+    float& WidthField() { return *GetNativePointerField<float*>(this, ASAAPI_CACHED_FIELD("FTentDistribution.Width")); }
 };
 static_assert(sizeof(FTentDistribution) == 12);
 static_assert(offsetof(FTentDistribution, TipAltitude) == 0);

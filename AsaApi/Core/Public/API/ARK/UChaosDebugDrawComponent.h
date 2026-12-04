@@ -12,9 +12,9 @@ public:
 	static UClass* StaticClass() { return AsaApi::ResolveClass("UChaosDebugDrawComponent"); }
 	static UClass* GetPrivateStaticClass() { return AsaApi::ResolveClass("UChaosDebugDrawComponent"); }
 
-	bool& bInPlayField() { return *GetNativePointerField<bool*>(this, "UChaosDebugDrawComponent.bInPlay"); }
-	void BeginPlay() { NativeCall<void>(this, "UChaosDebugDrawComponent.BeginPlay()"); }
-	void BeginDestroy() { NativeCall<void>(this, "UChaosDebugDrawComponent.BeginDestroy()"); }
-	void EndPlay(EEndPlayReason::Type EndPlayReason) { NativeCall<void, EEndPlayReason::Type>(this, "UChaosDebugDrawComponent.EndPlay(EEndPlayReason::Type)", EndPlayReason); }
-	void TickComponent(float DeltaTime, ELevelTick TickType, FActorComponentTickFunction* ThisTickFunction) { NativeCall<void, float, ELevelTick, FActorComponentTickFunction*>(this, "UChaosDebugDrawComponent.TickComponent(float,ELevelTick,FActorComponentTickFunction*)", DeltaTime, TickType, ThisTickFunction); }
+	bool& bInPlayField() { return *GetNativePointerField<bool*>(this, ASAAPI_CACHED_FIELD("UChaosDebugDrawComponent.bInPlay")); }
+	void BeginPlay() { NativeCall<void>(this, ASAAPI_CACHED_FUNCTION("UChaosDebugDrawComponent.BeginPlay()")); }
+	void BeginDestroy() { NativeCall<void>(this, ASAAPI_CACHED_FUNCTION("UChaosDebugDrawComponent.BeginDestroy()")); }
+	void EndPlay(EEndPlayReason::Type EndPlayReason) { NativeCall<void, EEndPlayReason::Type>(this, ASAAPI_CACHED_FUNCTION("UChaosDebugDrawComponent.EndPlay(EEndPlayReason::Type)"), EndPlayReason); }
+	void TickComponent(float DeltaTime, ELevelTick TickType, FActorComponentTickFunction* ThisTickFunction) { NativeCall<void, float, ELevelTick, FActorComponentTickFunction*>(this, ASAAPI_CACHED_FUNCTION("UChaosDebugDrawComponent.TickComponent(float,ELevelTick,FActorComponentTickFunction*)"), DeltaTime, TickType, ThisTickFunction); }
 };

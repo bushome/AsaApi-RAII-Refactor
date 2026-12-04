@@ -15,10 +15,10 @@ public:
 
 
 
-	bool BPSupportUseOntoItem_Implementation(UPrimalItem* DestinationItem) { return NativeCall<bool, UPrimalItem*>(this, "UPrimalItem_ItemTrait.BPSupportUseOntoItem_Implementation(UPrimalItem*)", DestinationItem); }
-	void Used(UPrimalItem* DestinationItem, int AdditionalData) { NativeCall<void, UPrimalItem*, int>(this, "UPrimalItem_ItemTrait.Used(UPrimalItem*,int)", DestinationItem, AdditionalData); }
+	bool BPSupportUseOntoItem_Implementation(UPrimalItem* DestinationItem) { return NativeCall<bool, UPrimalItem*>(this, ASAAPI_CACHED_FUNCTION("UPrimalItem_ItemTrait.BPSupportUseOntoItem_Implementation(UPrimalItem*)"), DestinationItem); }
+	void Used(UPrimalItem* DestinationItem, int AdditionalData) { NativeCall<void, UPrimalItem*, int>(this, ASAAPI_CACHED_FUNCTION("UPrimalItem_ItemTrait.Used(UPrimalItem*,int)"), DestinationItem, AdditionalData); }
 
-	BitFieldValue<bool, unsigned char> bRequireActiveOwnerContainer() { return { this, "UPrimalItem_ItemTrait.bRequireActiveOwnerContainer"}; }
+	BitFieldValue<bool, unsigned char> bRequireActiveOwnerContainer() { return { this, ASAAPI_CACHED_BITFIELD("UPrimalItem_ItemTrait.bRequireActiveOwnerContainer")}; }
 
-	void OnVersionChange(bool& doDestroy, UWorld* World, AShooterGameMode* gameMode, int versionOverride) { NativeCall<void, bool&, UWorld*, AShooterGameMode*, int>(this, "UPrimalItem_ItemTrait.OnVersionChange(bool&,UWorld*,AShooterGameMode*,int)", doDestroy, World, gameMode, versionOverride); }
+	void OnVersionChange(bool& doDestroy, UWorld* World, AShooterGameMode* gameMode, int versionOverride) { NativeCall<void, bool&, UWorld*, AShooterGameMode*, int>(this, ASAAPI_CACHED_FUNCTION("UPrimalItem_ItemTrait.OnVersionChange(bool&,UWorld*,AShooterGameMode*,int)"), doDestroy, World, gameMode, versionOverride); }
 };

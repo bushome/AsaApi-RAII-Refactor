@@ -12,5 +12,5 @@ public:
 	static UClass* StaticClass() { return AsaApi::ResolveClass("ALightmassPortal"); }
 	static UClass* GetPrivateStaticClass() { return AsaApi::ResolveClass("ALightmassPortal"); }
 
-	bool IsLevelBoundsRelevant() { return NativeCall<bool>(this, "ALightmassPortal.IsLevelBoundsRelevant()"); }
+	bool IsLevelBoundsRelevant() { return NativeCall<bool>(this, ASAAPI_CACHED_FUNCTION("ALightmassPortal.IsLevelBoundsRelevant()")); }
 };

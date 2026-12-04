@@ -12,6 +12,6 @@ public:
 	static UClass* StaticClass() { return AsaApi::ResolveClass("USmartObjectRenderingComponent"); }
 	static UClass* GetPrivateStaticClass() { return AsaApi::ResolveClass("USmartObjectRenderingComponent"); }
 
-	FPrimitiveSceneProxy* CreateSceneProxy() { return NativeCall<FPrimitiveSceneProxy*>(this, "USmartObjectRenderingComponent.CreateSceneProxy()"); }
-	bool ShouldRecreateProxyOnUpdateTransform() { return NativeCall<bool>(this, "USmartObjectRenderingComponent.ShouldRecreateProxyOnUpdateTransform()"); }
+	FPrimitiveSceneProxy* CreateSceneProxy() { return NativeCall<FPrimitiveSceneProxy*>(this, ASAAPI_CACHED_FUNCTION("USmartObjectRenderingComponent.CreateSceneProxy()")); }
+	bool ShouldRecreateProxyOnUpdateTransform() { return NativeCall<bool>(this, ASAAPI_CACHED_FUNCTION("USmartObjectRenderingComponent.ShouldRecreateProxyOnUpdateTransform()")); }
 };

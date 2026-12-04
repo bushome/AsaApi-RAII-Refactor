@@ -12,10 +12,10 @@ public:
 	static UClass* StaticClass() { return AsaApi::ResolveClass("APrimalShipLootCrate"); }
 	static UClass* GetPrivateStaticClass() { return AsaApi::ResolveClass("APrimalShipLootCrate"); }
 
-	float& ShipOverlapTimerField() { return *GetNativePointerField<float*>(this, "APrimalShipLootCrate.ShipOverlapTimer"); }
-	float& CheckForShipsIntervalField() { return *GetNativePointerField<float*>(this, "APrimalShipLootCrate.CheckForShipsInterval"); }
-	float& LootAutoPickupRadiusField() { return *GetNativePointerField<float*>(this, "APrimalShipLootCrate.LootAutoPickupRadius"); }
+	float& ShipOverlapTimerField() { return *GetNativePointerField<float*>(this, ASAAPI_CACHED_FIELD("APrimalShipLootCrate.ShipOverlapTimer")); }
+	float& CheckForShipsIntervalField() { return *GetNativePointerField<float*>(this, ASAAPI_CACHED_FIELD("APrimalShipLootCrate.CheckForShipsInterval")); }
+	float& LootAutoPickupRadiusField() { return *GetNativePointerField<float*>(this, ASAAPI_CACHED_FIELD("APrimalShipLootCrate.LootAutoPickupRadius")); }
 
-	void OnLootPickedUp() { NativeCall<void>(this, "APrimalShipLootCrate.OnLootPickedUp()"); }
-	void Tick(float DeltaSeconds) { NativeCall<void, float>(this, "APrimalShipLootCrate.Tick(float)", DeltaSeconds); }
+	void OnLootPickedUp() { NativeCall<void>(this, ASAAPI_CACHED_FUNCTION("APrimalShipLootCrate.OnLootPickedUp()")); }
+	void Tick(float DeltaSeconds) { NativeCall<void, float>(this, ASAAPI_CACHED_FUNCTION("APrimalShipLootCrate.Tick(float)"), DeltaSeconds); }
 };

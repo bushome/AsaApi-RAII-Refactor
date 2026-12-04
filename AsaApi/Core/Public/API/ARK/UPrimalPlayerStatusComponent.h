@@ -14,5 +14,5 @@ public:
 
 
 
-	void InitializeComponent() { NativeCall<void>(this, "UPrimalPlayerStatusComponent.InitializeComponent()"); }
+	void InitializeComponent() { NativeCall<void>(this, ASAAPI_CACHED_FUNCTION("UPrimalPlayerStatusComponent.InitializeComponent()")); }
 };

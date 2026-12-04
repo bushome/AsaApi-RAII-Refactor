@@ -5,12 +5,12 @@ struct FDinoMapMarkerInfo
 {
 	// Fields
 
-	APrimalDinoCharacter*& DinoField() { return *GetNativePointerField<APrimalDinoCharacter**>(this, "FDinoMapMarkerInfo.Dino"); }
-	UStaticMeshComponent*& MarkerComponentField() { return *GetNativePointerField<UStaticMeshComponent**>(this, "FDinoMapMarkerInfo.MarkerComponent"); }
-	UE::Math::TVector<double>& DinoLocationField() { return *GetNativePointerField<UE::Math::TVector<double>*>(this, "FDinoMapMarkerInfo.DinoLocation"); }
-	int& PreviousLatitudeNumberField() { return *GetNativePointerField<int*>(this, "FDinoMapMarkerInfo.PreviousLatitudeNumber"); }
-	int& PreviousLongitudeNumberField() { return *GetNativePointerField<int*>(this, "FDinoMapMarkerInfo.PreviousLongitudeNumber"); }
-	FColor& MarkerColorField() { return *GetNativePointerField<FColor*>(this, "FDinoMapMarkerInfo.MarkerColor"); }
+	APrimalDinoCharacter*& DinoField() { return *GetNativePointerField<APrimalDinoCharacter**>(this, ASAAPI_CACHED_FIELD("FDinoMapMarkerInfo.Dino")); }
+	UStaticMeshComponent*& MarkerComponentField() { return *GetNativePointerField<UStaticMeshComponent**>(this, ASAAPI_CACHED_FIELD("FDinoMapMarkerInfo.MarkerComponent")); }
+	UE::Math::TVector<double>& DinoLocationField() { return *GetNativePointerField<UE::Math::TVector<double>*>(this, ASAAPI_CACHED_FIELD("FDinoMapMarkerInfo.DinoLocation")); }
+	int& PreviousLatitudeNumberField() { return *GetNativePointerField<int*>(this, ASAAPI_CACHED_FIELD("FDinoMapMarkerInfo.PreviousLatitudeNumber")); }
+	int& PreviousLongitudeNumberField() { return *GetNativePointerField<int*>(this, ASAAPI_CACHED_FIELD("FDinoMapMarkerInfo.PreviousLongitudeNumber")); }
+	FColor& MarkerColorField() { return *GetNativePointerField<FColor*>(this, ASAAPI_CACHED_FIELD("FDinoMapMarkerInfo.MarkerColor")); }
 
 	// Bitfields
 

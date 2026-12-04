@@ -12,5 +12,5 @@ public:
 	static UClass* StaticClass() { return AsaApi::ResolveClass("ALandscapeStreamingProxy"); }
 	static UClass* GetPrivateStaticClass() { return AsaApi::ResolveClass("ALandscapeStreamingProxy"); }
 
-	UMaterialInterface* GetLandscapeHoleMaterial() { return NativeCall<UMaterialInterface*>(this, "ALandscapeStreamingProxy.GetLandscapeHoleMaterial()"); }
+	UMaterialInterface* GetLandscapeHoleMaterial() { return NativeCall<UMaterialInterface*>(this, ASAAPI_CACHED_FUNCTION("ALandscapeStreamingProxy.GetLandscapeHoleMaterial()")); }
 };

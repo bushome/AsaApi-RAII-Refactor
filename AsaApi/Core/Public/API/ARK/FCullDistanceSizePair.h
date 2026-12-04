@@ -17,8 +17,8 @@ public:
 		: Size(InSize)
 		, CullDistance(InCullDistance)
 	{ }
-    float& SizeField() { return *GetNativePointerField<float*>(this, "FCullDistanceSizePair.Size"); }
-    float& CullDistanceField() { return *GetNativePointerField<float*>(this, "FCullDistanceSizePair.CullDistance"); }
+    float& SizeField() { return *GetNativePointerField<float*>(this, ASAAPI_CACHED_FIELD("FCullDistanceSizePair.Size")); }
+    float& CullDistanceField() { return *GetNativePointerField<float*>(this, ASAAPI_CACHED_FIELD("FCullDistanceSizePair.CullDistance")); }
 };
 static_assert(sizeof(FCullDistanceSizePair) == 8);
 static_assert(offsetof(FCullDistanceSizePair, Size) == 0);

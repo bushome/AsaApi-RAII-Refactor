@@ -12,21 +12,21 @@ public:
 	static UClass* StaticClass() { return AsaApi::ResolveClass("UPrimalStructureToolTipWidget"); }
 	static UClass* GetPrivateStaticClass() { return AsaApi::ResolveClass("UPrimalStructureToolTipWidget"); }
 
-	AShooterPlayerController*& ForPCField() { return *GetNativePointerField<AShooterPlayerController**>(this, "UPrimalStructureToolTipWidget.ForPC"); }
-	UTextBlock*& StructureNameLabelField() { return *GetNativePointerField<UTextBlock**>(this, "UPrimalStructureToolTipWidget.StructureNameLabel"); }
-	UTextBlock*& HealthLabelField() { return *GetNativePointerField<UTextBlock**>(this, "UPrimalStructureToolTipWidget.HealthLabel"); }
-	UTextBlock*& ContainterItemsLabelField() { return *GetNativePointerField<UTextBlock**>(this, "UPrimalStructureToolTipWidget.ContainterItemsLabel"); }
-	UProgressBar*& HealthBarField() { return *GetNativePointerField<UProgressBar**>(this, "UPrimalStructureToolTipWidget.HealthBar"); }
-	UPrimalRichTextBlock*& RequirementsLabelField() { return *GetNativePointerField<UPrimalRichTextBlock**>(this, "UPrimalStructureToolTipWidget.RequirementsLabel"); }
-	UPanelWidget*& RepairPanelField() { return *GetNativePointerField<UPanelWidget**>(this, "UPrimalStructureToolTipWidget.RepairPanel"); }
-	UPanelWidget*& HealthPanelField() { return *GetNativePointerField<UPanelWidget**>(this, "UPrimalStructureToolTipWidget.HealthPanel"); }
-	UPanelWidget*& InfoPanelField() { return *GetNativePointerField<UPanelWidget**>(this, "UPrimalStructureToolTipWidget.InfoPanel"); }
-	UPanelWidget*& ContainerBoxField() { return *GetNativePointerField<UPanelWidget**>(this, "UPrimalStructureToolTipWidget.ContainerBox"); }
-	UVerticalBox*& ModulePanelField() { return *GetNativePointerField<UVerticalBox**>(this, "UPrimalStructureToolTipWidget.ModulePanel"); }
-	UWidget*& InfoBorderField() { return *GetNativePointerField<UWidget**>(this, "UPrimalStructureToolTipWidget.InfoBorder"); }
-	UMultiUseActionWidget*& MultiUseActionWidget_UIField() { return *GetNativePointerField<UMultiUseActionWidget**>(this, "UPrimalStructureToolTipWidget.MultiUseActionWidget_UI"); }
-	TWeakObjectPtr<APrimalStructure, FWeakObjectPtr>& MyStructureField() { return *GetNativePointerField<TWeakObjectPtr<APrimalStructure, FWeakObjectPtr>*>(this, "UPrimalStructureToolTipWidget.MyStructure"); }
-	TArray<UTextBlock*, TSizedDefaultAllocator<32> >& TextInfoArrayField() { return *GetNativePointerField<TArray<UTextBlock*, TSizedDefaultAllocator<32> >*>(this, "UPrimalStructureToolTipWidget.TextInfoArray"); }
-	void UpdateToolTip(float DeltaSeconds) { NativeCall<void, float>(this, "UPrimalStructureToolTipWidget.UpdateToolTip(float)", DeltaSeconds); }
-	void InitToolTip(AShooterPlayerController* HUDOwner, const FString& ToolTipString, IDataListEntryInterface* DataListEntry) { NativeCall<void, AShooterPlayerController*, const FString&, IDataListEntryInterface*>(this, "UPrimalStructureToolTipWidget.InitToolTip(AShooterPlayerController*,FString&,IDataListEntryInterface*)", HUDOwner, ToolTipString, DataListEntry); }
+	AShooterPlayerController*& ForPCField() { return *GetNativePointerField<AShooterPlayerController**>(this, ASAAPI_CACHED_FIELD("UPrimalStructureToolTipWidget.ForPC")); }
+	UTextBlock*& StructureNameLabelField() { return *GetNativePointerField<UTextBlock**>(this, ASAAPI_CACHED_FIELD("UPrimalStructureToolTipWidget.StructureNameLabel")); }
+	UTextBlock*& HealthLabelField() { return *GetNativePointerField<UTextBlock**>(this, ASAAPI_CACHED_FIELD("UPrimalStructureToolTipWidget.HealthLabel")); }
+	UTextBlock*& ContainterItemsLabelField() { return *GetNativePointerField<UTextBlock**>(this, ASAAPI_CACHED_FIELD("UPrimalStructureToolTipWidget.ContainterItemsLabel")); }
+	UProgressBar*& HealthBarField() { return *GetNativePointerField<UProgressBar**>(this, ASAAPI_CACHED_FIELD("UPrimalStructureToolTipWidget.HealthBar")); }
+	UPrimalRichTextBlock*& RequirementsLabelField() { return *GetNativePointerField<UPrimalRichTextBlock**>(this, ASAAPI_CACHED_FIELD("UPrimalStructureToolTipWidget.RequirementsLabel")); }
+	UPanelWidget*& RepairPanelField() { return *GetNativePointerField<UPanelWidget**>(this, ASAAPI_CACHED_FIELD("UPrimalStructureToolTipWidget.RepairPanel")); }
+	UPanelWidget*& HealthPanelField() { return *GetNativePointerField<UPanelWidget**>(this, ASAAPI_CACHED_FIELD("UPrimalStructureToolTipWidget.HealthPanel")); }
+	UPanelWidget*& InfoPanelField() { return *GetNativePointerField<UPanelWidget**>(this, ASAAPI_CACHED_FIELD("UPrimalStructureToolTipWidget.InfoPanel")); }
+	UPanelWidget*& ContainerBoxField() { return *GetNativePointerField<UPanelWidget**>(this, ASAAPI_CACHED_FIELD("UPrimalStructureToolTipWidget.ContainerBox")); }
+	UVerticalBox*& ModulePanelField() { return *GetNativePointerField<UVerticalBox**>(this, ASAAPI_CACHED_FIELD("UPrimalStructureToolTipWidget.ModulePanel")); }
+	UWidget*& InfoBorderField() { return *GetNativePointerField<UWidget**>(this, ASAAPI_CACHED_FIELD("UPrimalStructureToolTipWidget.InfoBorder")); }
+	UMultiUseActionWidget*& MultiUseActionWidget_UIField() { return *GetNativePointerField<UMultiUseActionWidget**>(this, ASAAPI_CACHED_FIELD("UPrimalStructureToolTipWidget.MultiUseActionWidget_UI")); }
+	TWeakObjectPtr<APrimalStructure, FWeakObjectPtr>& MyStructureField() { return *GetNativePointerField<TWeakObjectPtr<APrimalStructure, FWeakObjectPtr>*>(this, ASAAPI_CACHED_FIELD("UPrimalStructureToolTipWidget.MyStructure")); }
+	TArray<UTextBlock*, TSizedDefaultAllocator<32> >& TextInfoArrayField() { return *GetNativePointerField<TArray<UTextBlock*, TSizedDefaultAllocator<32> >*>(this, ASAAPI_CACHED_FIELD("UPrimalStructureToolTipWidget.TextInfoArray")); }
+	void UpdateToolTip(float DeltaSeconds) { NativeCall<void, float>(this, ASAAPI_CACHED_FUNCTION("UPrimalStructureToolTipWidget.UpdateToolTip(float)"), DeltaSeconds); }
+	void InitToolTip(AShooterPlayerController* HUDOwner, const FString& ToolTipString, IDataListEntryInterface* DataListEntry) { NativeCall<void, AShooterPlayerController*, const FString&, IDataListEntryInterface*>(this, ASAAPI_CACHED_FUNCTION("UPrimalStructureToolTipWidget.InitToolTip(AShooterPlayerController*,FString&,IDataListEntryInterface*)"), HUDOwner, ToolTipString, DataListEntry); }
 };

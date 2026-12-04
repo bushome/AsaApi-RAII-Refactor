@@ -139,7 +139,7 @@ private:
         }
         FObjectPtr Pointer(const_cast<UObject*>(Object));
         NativeCall<void, FObjectPtr*>(&ObjectInstance,
-            "FWeakObjectPtr.operator=(FObjectPtr)", &Pointer);
+            ASAAPI_CACHED_FUNCTION("FWeakObjectPtr.operator=(FObjectPtr)"), &Pointer);
     }
 
     void AssignObject(UObjectType* Object)
@@ -149,7 +149,7 @@ private:
         auto* Class = InterfaceClass();
         if (!Class) return;
         auto* Interface = static_cast<T*>(NativeCall<void*, UClass*>(Object,
-            "UObjectBaseUtility.GetNativeInterfaceAddress(UClass*)", Class));
+            ASAAPI_CACHED_FUNCTION("UObjectBaseUtility.GetNativeInterfaceAddress(UClass*)"), Class));
         if (!Interface) return;
         AssignWeakObject(Object);
         InterfaceInstance = Interface;

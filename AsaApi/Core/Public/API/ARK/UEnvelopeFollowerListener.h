@@ -12,8 +12,8 @@ public:
 	static UClass* StaticClass() { return AsaApi::ResolveClass("UEnvelopeFollowerListener"); }
 	static UClass* GetPrivateStaticClass() { return AsaApi::ResolveClass("UEnvelopeFollowerListener"); }
 
-	FOnEnvelopeFollowerUpdate& OnEnvelopeFollowerUpdateField() { return *GetNativePointerField<FOnEnvelopeFollowerUpdate*>(this, "UEnvelopeFollowerListener.OnEnvelopeFollowerUpdate"); }
-	bool& bRegisteredField() { return *GetNativePointerField<bool*>(this, "UEnvelopeFollowerListener.bRegistered"); }
-	unsigned int& PresetUniqueIdField() { return *GetNativePointerField<unsigned int*>(this, "UEnvelopeFollowerListener.PresetUniqueId"); }
-	IEnvelopeFollowerNotifier*& EnvelopeFollowerNotifierField() { return *GetNativePointerField<IEnvelopeFollowerNotifier**>(this, "UEnvelopeFollowerListener.EnvelopeFollowerNotifier"); }
+	FOnEnvelopeFollowerUpdate& OnEnvelopeFollowerUpdateField() { return *GetNativePointerField<FOnEnvelopeFollowerUpdate*>(this, ASAAPI_CACHED_FIELD("UEnvelopeFollowerListener.OnEnvelopeFollowerUpdate")); }
+	bool& bRegisteredField() { return *GetNativePointerField<bool*>(this, ASAAPI_CACHED_FIELD("UEnvelopeFollowerListener.bRegistered")); }
+	unsigned int& PresetUniqueIdField() { return *GetNativePointerField<unsigned int*>(this, ASAAPI_CACHED_FIELD("UEnvelopeFollowerListener.PresetUniqueId")); }
+	IEnvelopeFollowerNotifier*& EnvelopeFollowerNotifierField() { return *GetNativePointerField<IEnvelopeFollowerNotifier**>(this, ASAAPI_CACHED_FIELD("UEnvelopeFollowerListener.EnvelopeFollowerNotifier")); }
 };

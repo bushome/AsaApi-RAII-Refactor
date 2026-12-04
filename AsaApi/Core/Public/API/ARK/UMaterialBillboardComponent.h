@@ -12,9 +12,9 @@ public:
 	static UClass* StaticClass() { return AsaApi::ResolveClass("UMaterialBillboardComponent"); }
 	static UClass* GetPrivateStaticClass() { return AsaApi::ResolveClass("UMaterialBillboardComponent"); }
 
-	void SetMaterial(int ElementIndex, UMaterialInterface* Material) { NativeCall<void, int, UMaterialInterface*>(this, "UMaterialBillboardComponent.SetMaterial(int,UMaterialInterface*)", ElementIndex, Material); }
-	FPrimitiveSceneProxy* CreateSceneProxy() { return NativeCall<FPrimitiveSceneProxy*>(this, "UMaterialBillboardComponent.CreateSceneProxy()"); }
-	UMaterialInterface* GetMaterial(int Index) { return NativeCall<UMaterialInterface*, int>(this, "UMaterialBillboardComponent.GetMaterial(int)", Index); }
-	void PostLoad() { NativeCall<void>(this, "UMaterialBillboardComponent.PostLoad()"); }
-	void GetUsedMaterials(TArray<UMaterialInterface*, TSizedDefaultAllocator<32> >& OutMaterials, bool bGetDebugMaterials) { NativeCall<void, TArray<UMaterialInterface*, TSizedDefaultAllocator<32> >&, bool>(this, "UMaterialBillboardComponent.GetUsedMaterials(TArray<UMaterialInterface*,TSizedDefaultAllocator<32>>&,bool)", OutMaterials, bGetDebugMaterials); }
+	void SetMaterial(int ElementIndex, UMaterialInterface* Material) { NativeCall<void, int, UMaterialInterface*>(this, ASAAPI_CACHED_FUNCTION("UMaterialBillboardComponent.SetMaterial(int,UMaterialInterface*)"), ElementIndex, Material); }
+	FPrimitiveSceneProxy* CreateSceneProxy() { return NativeCall<FPrimitiveSceneProxy*>(this, ASAAPI_CACHED_FUNCTION("UMaterialBillboardComponent.CreateSceneProxy()")); }
+	UMaterialInterface* GetMaterial(int Index) { return NativeCall<UMaterialInterface*, int>(this, ASAAPI_CACHED_FUNCTION("UMaterialBillboardComponent.GetMaterial(int)"), Index); }
+	void PostLoad() { NativeCall<void>(this, ASAAPI_CACHED_FUNCTION("UMaterialBillboardComponent.PostLoad()")); }
+	void GetUsedMaterials(TArray<UMaterialInterface*, TSizedDefaultAllocator<32> >& OutMaterials, bool bGetDebugMaterials) { NativeCall<void, TArray<UMaterialInterface*, TSizedDefaultAllocator<32> >&, bool>(this, ASAAPI_CACHED_FUNCTION("UMaterialBillboardComponent.GetUsedMaterials(TArray<UMaterialInterface*,TSizedDefaultAllocator<32>>&,bool)"), OutMaterials, bGetDebugMaterials); }
 };

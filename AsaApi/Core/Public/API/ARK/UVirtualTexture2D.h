@@ -12,9 +12,9 @@ public:
 	UVirtualTexture2D& operator=(const UVirtualTexture2D&) = delete;
 	static UClass* StaticClass() { return AsaApi::ResolveClass("UVirtualTexture2D"); }
 	static UClass* GetPrivateStaticClass() { return AsaApi::ResolveClass("UVirtualTexture2D"); }
-	FVirtualTextureBuildSettings& SettingsField() { return *GetNativePointerField<FVirtualTextureBuildSettings*>(this, "UVirtualTexture2D.Settings"); }
-	bool& bContinuousUpdate_DEPRECATEDField() { return *GetNativePointerField<bool*>(this, "UVirtualTexture2D.bContinuousUpdate_DEPRECATED"); }
-	bool& bSinglePhysicalSpaceField() { return *GetNativePointerField<bool*>(this, "UVirtualTexture2D.bSinglePhysicalSpace"); }
-	bool IsVirtualTexturedWithSinglePhysicalSpace() { return NativeCall<bool>(this, "UVirtualTexture2D.IsVirtualTexturedWithSinglePhysicalSpace()"); }
-	void GetVirtualTextureBuildSettings(FVirtualTextureBuildSettings& OutSettings) { NativeCall<void, FVirtualTextureBuildSettings&>(this, "UVirtualTexture2D.GetVirtualTextureBuildSettings(FVirtualTextureBuildSettings&)", OutSettings); }
+	FVirtualTextureBuildSettings& SettingsField() { return *GetNativePointerField<FVirtualTextureBuildSettings*>(this, ASAAPI_CACHED_FIELD("UVirtualTexture2D.Settings")); }
+	bool& bContinuousUpdate_DEPRECATEDField() { return *GetNativePointerField<bool*>(this, ASAAPI_CACHED_FIELD("UVirtualTexture2D.bContinuousUpdate_DEPRECATED")); }
+	bool& bSinglePhysicalSpaceField() { return *GetNativePointerField<bool*>(this, ASAAPI_CACHED_FIELD("UVirtualTexture2D.bSinglePhysicalSpace")); }
+	bool IsVirtualTexturedWithSinglePhysicalSpace() { return NativeCall<bool>(this, ASAAPI_CACHED_FUNCTION("UVirtualTexture2D.IsVirtualTexturedWithSinglePhysicalSpace()")); }
+	void GetVirtualTextureBuildSettings(FVirtualTextureBuildSettings& OutSettings) { NativeCall<void, FVirtualTextureBuildSettings&>(this, ASAAPI_CACHED_FUNCTION("UVirtualTexture2D.GetVirtualTextureBuildSettings(FVirtualTextureBuildSettings&)"), OutSettings); }
 };

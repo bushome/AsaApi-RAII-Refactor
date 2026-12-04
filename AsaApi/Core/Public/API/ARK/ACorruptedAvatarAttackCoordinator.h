@@ -12,6 +12,6 @@ public:
 	static UClass* StaticClass() { return AsaApi::ResolveClass("ACorruptedAvatarAttackCoordinator"); }
 	static UClass* GetPrivateStaticClass() { return AsaApi::ResolveClass("ACorruptedAvatarAttackCoordinator"); }
 
-	float& MinAttackPriorityHeldTimeField() { return *GetNativePointerField<float*>(this, "ACorruptedAvatarAttackCoordinator.MinAttackPriorityHeldTime"); }
-	float CalculateAttackerPriorityWeight_Implementation(APrimalDinoAIController* Attacker) { return NativeCall<float, APrimalDinoAIController*>(this, "ACorruptedAvatarAttackCoordinator.CalculateAttackerPriorityWeight_Implementation(APrimalDinoAIController*)", Attacker); }
+	float& MinAttackPriorityHeldTimeField() { return *GetNativePointerField<float*>(this, ASAAPI_CACHED_FIELD("ACorruptedAvatarAttackCoordinator.MinAttackPriorityHeldTime")); }
+	float CalculateAttackerPriorityWeight_Implementation(APrimalDinoAIController* Attacker) { return NativeCall<float, APrimalDinoAIController*>(this, ASAAPI_CACHED_FUNCTION("ACorruptedAvatarAttackCoordinator.CalculateAttackerPriorityWeight_Implementation(APrimalDinoAIController*)"), Attacker); }
 };

@@ -12,7 +12,7 @@ public:
 	static UClass* StaticClass() { return AsaApi::ResolveClass("AGameplayAbilityTargetActor_ActorPlacement"); }
 	static UClass* GetPrivateStaticClass() { return AsaApi::ResolveClass("AGameplayAbilityTargetActor_ActorPlacement"); }
 
-	TWeakObjectPtr<AGameplayAbilityWorldReticle_ActorVisualization, FWeakObjectPtr>& ActorVisualizationReticleField() { return *GetNativePointerField<TWeakObjectPtr<AGameplayAbilityWorldReticle_ActorVisualization, FWeakObjectPtr>*>(this, "AGameplayAbilityTargetActor_ActorPlacement.ActorVisualizationReticle"); }
-	void EndPlay(EEndPlayReason::Type EndPlayReason) { NativeCall<void, EEndPlayReason::Type>(this, "AGameplayAbilityTargetActor_ActorPlacement.EndPlay(EEndPlayReason::Type)", EndPlayReason); }
-	void StartTargeting(UGameplayAbility* InAbility) { NativeCall<void, UGameplayAbility*>(this, "AGameplayAbilityTargetActor_ActorPlacement.StartTargeting(UGameplayAbility*)", InAbility); }
+	TWeakObjectPtr<AGameplayAbilityWorldReticle_ActorVisualization, FWeakObjectPtr>& ActorVisualizationReticleField() { return *GetNativePointerField<TWeakObjectPtr<AGameplayAbilityWorldReticle_ActorVisualization, FWeakObjectPtr>*>(this, ASAAPI_CACHED_FIELD("AGameplayAbilityTargetActor_ActorPlacement.ActorVisualizationReticle")); }
+	void EndPlay(EEndPlayReason::Type EndPlayReason) { NativeCall<void, EEndPlayReason::Type>(this, ASAAPI_CACHED_FUNCTION("AGameplayAbilityTargetActor_ActorPlacement.EndPlay(EEndPlayReason::Type)"), EndPlayReason); }
+	void StartTargeting(UGameplayAbility* InAbility) { NativeCall<void, UGameplayAbility*>(this, ASAAPI_CACHED_FUNCTION("AGameplayAbilityTargetActor_ActorPlacement.StartTargeting(UGameplayAbility*)"), InAbility); }
 };

@@ -12,5 +12,5 @@ public:
 	static UClass* StaticClass() { return AsaApi::ResolveClass("UPCGUnitTestDummyComponent"); }
 	static UClass* GetPrivateStaticClass() { return AsaApi::ResolveClass("UPCGUnitTestDummyComponent"); }
 
-	int& IntPropertyField() { return *GetNativePointerField<int*>(this, "UPCGUnitTestDummyComponent.IntProperty"); }
+	int& IntPropertyField() { return *GetNativePointerField<int*>(this, ASAAPI_CACHED_FIELD("UPCGUnitTestDummyComponent.IntProperty")); }
 };

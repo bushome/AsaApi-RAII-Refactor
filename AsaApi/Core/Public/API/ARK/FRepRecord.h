@@ -13,8 +13,8 @@ public:
     FRepRecord(FProperty* InProperty,int32 InIndex)
 	: Property(InProperty), Index(InIndex)
 	{}
-    FProperty*& PropertyField() { return *GetNativePointerField<FProperty**>(this, "FRepRecord.Property"); }
-    int& IndexField() { return *GetNativePointerField<int*>(this, "FRepRecord.Index"); }
+    FProperty*& PropertyField() { return *GetNativePointerField<FProperty**>(this, ASAAPI_CACHED_FIELD("FRepRecord.Property")); }
+    int& IndexField() { return *GetNativePointerField<int*>(this, ASAAPI_CACHED_FIELD("FRepRecord.Index")); }
 };
 static_assert(sizeof(FRepRecord) == 16);
 static_assert(offsetof(FRepRecord, Property) == 0);

@@ -12,6 +12,6 @@ public:
 	static UClass* StaticClass() { return AsaApi::ResolveClass("APrimalLevelSequenceVolumeBox"); }
 	static UClass* GetPrivateStaticClass() { return AsaApi::ResolveClass("APrimalLevelSequenceVolumeBox"); }
 
-	UBoxComponent*& BoxComponentField() { return *GetNativePointerField<UBoxComponent**>(this, "APrimalLevelSequenceVolumeBox.BoxComponent"); }
-	float CalculateWeight(UE::Math::TVector<double>& Point) { return NativeCall<float, UE::Math::TVector<double>&>(this, "APrimalLevelSequenceVolumeBox.CalculateWeight(UE::Math::TVector<double>&)", Point); }
+	UBoxComponent*& BoxComponentField() { return *GetNativePointerField<UBoxComponent**>(this, ASAAPI_CACHED_FIELD("APrimalLevelSequenceVolumeBox.BoxComponent")); }
+	float CalculateWeight(UE::Math::TVector<double>& Point) { return NativeCall<float, UE::Math::TVector<double>&>(this, ASAAPI_CACHED_FUNCTION("APrimalLevelSequenceVolumeBox.CalculateWeight(UE::Math::TVector<double>&)"), Point); }
 };

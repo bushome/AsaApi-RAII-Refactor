@@ -12,5 +12,5 @@ public:
 	static UClass* StaticClass() { return AsaApi::ResolveClass("ADatasmithSceneActor"); }
 	static UClass* GetPrivateStaticClass() { return AsaApi::ResolveClass("ADatasmithSceneActor"); }
 
-	void BeginDestroy() { NativeCall<void>(this, "ADatasmithSceneActor.BeginDestroy()"); }
+	void BeginDestroy() { NativeCall<void>(this, ASAAPI_CACHED_FUNCTION("ADatasmithSceneActor.BeginDestroy()")); }
 };

@@ -12,5 +12,5 @@ public:
 	UNavigationDataChunk& operator=(const UNavigationDataChunk&) = delete;
 	static UClass* StaticClass() { return AsaApi::ResolveClass("UNavigationDataChunk"); }
 	static UClass* GetPrivateStaticClass() { return AsaApi::ResolveClass("UNavigationDataChunk"); }
-	FName& NavigationDataNameField() { return *GetNativePointerField<FName*>(this, "UNavigationDataChunk.NavigationDataName"); }
+	FName& NavigationDataNameField() { return *GetNativePointerField<FName*>(this, ASAAPI_CACHED_FIELD("UNavigationDataChunk.NavigationDataName")); }
 };

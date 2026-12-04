@@ -11,6 +11,6 @@ public:
 	AGroundClutterLayerActor& operator=(const AGroundClutterLayerActor&) = delete;
 	static UClass* GetPrivateStaticClass() { return AsaApi::ResolveClass("AGroundClutterLayerActor"); }
 
-	bool IsLevelBoundsRelevant() { return NativeCall<bool>(this, "AGroundClutterLayerActor.IsLevelBoundsRelevant()"); }
+	bool IsLevelBoundsRelevant() { return NativeCall<bool>(this, ASAAPI_CACHED_FUNCTION("AGroundClutterLayerActor.IsLevelBoundsRelevant()")); }
 	static UClass* StaticClass() { return AsaApi::ResolveClass("AGroundClutterLayerActor"); }
 };

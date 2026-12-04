@@ -14,11 +14,11 @@ public:
 
 
 
-	bool IsStasisComponent() { return NativeCall<bool>(this, "UPrimalActorComponent.IsStasisComponent()"); }
-	UObject* _getUObject() { return NativeCall<UObject*>(this, "UPrimalActorComponent._getUObject()"); }
+	bool IsStasisComponent() { return NativeCall<bool>(this, ASAAPI_CACHED_FUNCTION("UPrimalActorComponent.IsStasisComponent()")); }
+	UObject* _getUObject() { return NativeCall<UObject*>(this, ASAAPI_CACHED_FUNCTION("UPrimalActorComponent._getUObject()")); }
 	static UClass* StaticClass() { return AsaApi::ResolveClass("UPrimalActorComponent"); }
 
-	BitFieldValue<bool, unsigned __int32> bHasMultiUseEntries() { return { this, "UPrimalActorComponent.bHasMultiUseEntries"}; }
+	BitFieldValue<bool, unsigned __int32> bHasMultiUseEntries() { return { this, ASAAPI_CACHED_BITFIELD("UPrimalActorComponent.bHasMultiUseEntries")}; }
 
-	static void SetMultiUseEntryName(FMultiUseEntry& Entry, FName UseName) { NativeCall<void, FMultiUseEntry&, FName>(nullptr, "UPrimalActorComponent.SetMultiUseEntryName(FMultiUseEntry&,FName)", Entry, UseName); }
+	static void SetMultiUseEntryName(FMultiUseEntry& Entry, FName UseName) { NativeCall<void, FMultiUseEntry&, FName>(nullptr, ASAAPI_CACHED_FUNCTION("UPrimalActorComponent.SetMultiUseEntryName(FMultiUseEntry&,FName)"), Entry, UseName); }
 };

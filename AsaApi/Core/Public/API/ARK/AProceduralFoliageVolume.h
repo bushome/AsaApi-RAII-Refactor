@@ -12,5 +12,5 @@ public:
 	static UClass* StaticClass() { return AsaApi::ResolveClass("AProceduralFoliageVolume"); }
 	static UClass* GetPrivateStaticClass() { return AsaApi::ResolveClass("AProceduralFoliageVolume"); }
 
-	UObject* _getUObject() { return NativeCall<UObject*>(this, "AProceduralFoliageVolume._getUObject()"); }
+	UObject* _getUObject() { return NativeCall<UObject*>(this, ASAAPI_CACHED_FUNCTION("AProceduralFoliageVolume._getUObject()")); }
 };

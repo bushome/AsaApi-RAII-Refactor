@@ -12,7 +12,7 @@ public:
 	static UClass* StaticClass() { return AsaApi::ResolveClass("UNavLinkRenderingComponent"); }
 	static UClass* GetPrivateStaticClass() { return AsaApi::ResolveClass("UNavLinkRenderingComponent"); }
 
-	FPrimitiveSceneProxy* CreateSceneProxy() { return NativeCall<FPrimitiveSceneProxy*>(this, "UNavLinkRenderingComponent.CreateSceneProxy()"); }
-	bool GetIgnoreBoundsForEditorFocus() { return NativeCall<bool>(this, "UNavLinkRenderingComponent.GetIgnoreBoundsForEditorFocus()"); }
-	bool ShouldRecreateProxyOnUpdateTransform() { return NativeCall<bool>(this, "UNavLinkRenderingComponent.ShouldRecreateProxyOnUpdateTransform()"); }
+	FPrimitiveSceneProxy* CreateSceneProxy() { return NativeCall<FPrimitiveSceneProxy*>(this, ASAAPI_CACHED_FUNCTION("UNavLinkRenderingComponent.CreateSceneProxy()")); }
+	bool GetIgnoreBoundsForEditorFocus() { return NativeCall<bool>(this, ASAAPI_CACHED_FUNCTION("UNavLinkRenderingComponent.GetIgnoreBoundsForEditorFocus()")); }
+	bool ShouldRecreateProxyOnUpdateTransform() { return NativeCall<bool>(this, ASAAPI_CACHED_FUNCTION("UNavLinkRenderingComponent.ShouldRecreateProxyOnUpdateTransform()")); }
 };

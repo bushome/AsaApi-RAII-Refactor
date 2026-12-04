@@ -5,12 +5,12 @@ struct FDinoAncestorsEntryBlueprint
 {
 	// Fields
 
-	FString& MaleNameField() { return *GetNativePointerField<FString*>(this, "FDinoAncestorsEntryBlueprint.MaleName"); }
-	int& MaleDinoID1Field() { return *GetNativePointerField<int*>(this, "FDinoAncestorsEntryBlueprint.MaleDinoID1"); }
-	int& MaleDinoID2Field() { return *GetNativePointerField<int*>(this, "FDinoAncestorsEntryBlueprint.MaleDinoID2"); }
-	FString& FemaleNameField() { return *GetNativePointerField<FString*>(this, "FDinoAncestorsEntryBlueprint.FemaleName"); }
-	int& FemaleDinoID1Field() { return *GetNativePointerField<int*>(this, "FDinoAncestorsEntryBlueprint.FemaleDinoID1"); }
-	int& FemaleDinoID2Field() { return *GetNativePointerField<int*>(this, "FDinoAncestorsEntryBlueprint.FemaleDinoID2"); }
+	FString& MaleNameField() { return *GetNativePointerField<FString*>(this, ASAAPI_CACHED_FIELD("FDinoAncestorsEntryBlueprint.MaleName")); }
+	int& MaleDinoID1Field() { return *GetNativePointerField<int*>(this, ASAAPI_CACHED_FIELD("FDinoAncestorsEntryBlueprint.MaleDinoID1")); }
+	int& MaleDinoID2Field() { return *GetNativePointerField<int*>(this, ASAAPI_CACHED_FIELD("FDinoAncestorsEntryBlueprint.MaleDinoID2")); }
+	FString& FemaleNameField() { return *GetNativePointerField<FString*>(this, ASAAPI_CACHED_FIELD("FDinoAncestorsEntryBlueprint.FemaleName")); }
+	int& FemaleDinoID1Field() { return *GetNativePointerField<int*>(this, ASAAPI_CACHED_FIELD("FDinoAncestorsEntryBlueprint.FemaleDinoID1")); }
+	int& FemaleDinoID2Field() { return *GetNativePointerField<int*>(this, ASAAPI_CACHED_FIELD("FDinoAncestorsEntryBlueprint.FemaleDinoID2")); }
 
 	// Bitfields
 

@@ -12,7 +12,7 @@ public:
 	UMirrorDataTable& operator=(const UMirrorDataTable&) = delete;
 	static UClass* StaticClass() { return AsaApi::ResolveClass("UMirrorDataTable"); }
 	static UClass* GetPrivateStaticClass() { return AsaApi::ResolveClass("UMirrorDataTable"); }
-	bool& bMirrorRootMotionField() { return *GetNativePointerField<bool*>(this, "UMirrorDataTable.bMirrorRootMotion"); }
-	void FillMirrorArrays() { NativeCall<void>(this, "UMirrorDataTable.FillMirrorArrays()"); }
-	void PostLoad() { NativeCall<void>(this, "UMirrorDataTable.PostLoad()"); }
+	bool& bMirrorRootMotionField() { return *GetNativePointerField<bool*>(this, ASAAPI_CACHED_FIELD("UMirrorDataTable.bMirrorRootMotion")); }
+	void FillMirrorArrays() { NativeCall<void>(this, ASAAPI_CACHED_FUNCTION("UMirrorDataTable.FillMirrorArrays()")); }
+	void PostLoad() { NativeCall<void>(this, ASAAPI_CACHED_FUNCTION("UMirrorDataTable.PostLoad()")); }
 };

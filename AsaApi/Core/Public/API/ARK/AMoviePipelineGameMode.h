@@ -12,5 +12,5 @@ public:
 	static UClass* StaticClass() { return AsaApi::ResolveClass("AMoviePipelineGameMode"); }
 	static UClass* GetPrivateStaticClass() { return AsaApi::ResolveClass("AMoviePipelineGameMode"); }
 
-	void BeginPlay() { NativeCall<void>(this, "AMoviePipelineGameMode.BeginPlay()"); }
+	void BeginPlay() { NativeCall<void>(this, ASAAPI_CACHED_FUNCTION("AMoviePipelineGameMode.BeginPlay()")); }
 };

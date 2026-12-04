@@ -10,8 +10,8 @@ public:
     FName OldGameName;
     FName NewGameName;
     FGameNameRedirect() = default;
-    FName& OldGameNameField() { return *GetNativePointerField<FName*>(this, "FGameNameRedirect.OldGameName"); }
-    FName& NewGameNameField() { return *GetNativePointerField<FName*>(this, "FGameNameRedirect.NewGameName"); }
+    FName& OldGameNameField() { return *GetNativePointerField<FName*>(this, ASAAPI_CACHED_FIELD("FGameNameRedirect.OldGameName")); }
+    FName& NewGameNameField() { return *GetNativePointerField<FName*>(this, ASAAPI_CACHED_FIELD("FGameNameRedirect.NewGameName")); }
 };
 static_assert(sizeof(FGameNameRedirect) == 16);
 static_assert(offsetof(FGameNameRedirect, OldGameName) == 0);

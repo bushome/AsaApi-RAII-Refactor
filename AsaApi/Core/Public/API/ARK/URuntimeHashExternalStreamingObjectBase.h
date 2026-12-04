@@ -12,8 +12,8 @@ public:
 	URuntimeHashExternalStreamingObjectBase& operator=(const URuntimeHashExternalStreamingObjectBase&) = delete;
 	static UClass* StaticClass() { return AsaApi::ResolveClass("URuntimeHashExternalStreamingObjectBase"); }
 	static UClass* GetPrivateStaticClass() { return AsaApi::ResolveClass("URuntimeHashExternalStreamingObjectBase"); }
-	FWorldPartitionRuntimeContainerResolver& ContainerResolverField() { return *GetNativePointerField<FWorldPartitionRuntimeContainerResolver*>(this, "URuntimeHashExternalStreamingObjectBase.ContainerResolver"); }
-	UWorld* GetWorld() { return NativeCall<UWorld*>(this, "URuntimeHashExternalStreamingObjectBase.GetWorld()"); }
-	UWorld* GetOwningWorld() { return NativeCall<UWorld*>(this, "URuntimeHashExternalStreamingObjectBase.GetOwningWorld()"); }
-	void OnStreamingObjectLoaded(UWorld* InjectedWorld) { NativeCall<void, UWorld*>(this, "URuntimeHashExternalStreamingObjectBase.OnStreamingObjectLoaded(UWorld*)", InjectedWorld); }
+	FWorldPartitionRuntimeContainerResolver& ContainerResolverField() { return *GetNativePointerField<FWorldPartitionRuntimeContainerResolver*>(this, ASAAPI_CACHED_FIELD("URuntimeHashExternalStreamingObjectBase.ContainerResolver")); }
+	UWorld* GetWorld() { return NativeCall<UWorld*>(this, ASAAPI_CACHED_FUNCTION("URuntimeHashExternalStreamingObjectBase.GetWorld()")); }
+	UWorld* GetOwningWorld() { return NativeCall<UWorld*>(this, ASAAPI_CACHED_FUNCTION("URuntimeHashExternalStreamingObjectBase.GetOwningWorld()")); }
+	void OnStreamingObjectLoaded(UWorld* InjectedWorld) { NativeCall<void, UWorld*>(this, ASAAPI_CACHED_FUNCTION("URuntimeHashExternalStreamingObjectBase.OnStreamingObjectLoaded(UWorld*)"), InjectedWorld); }
 };

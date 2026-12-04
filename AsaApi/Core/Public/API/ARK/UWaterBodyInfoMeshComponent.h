@@ -12,9 +12,9 @@ public:
 	static UClass* StaticClass() { return AsaApi::ResolveClass("UWaterBodyInfoMeshComponent"); }
 	static UClass* GetPrivateStaticClass() { return AsaApi::ResolveClass("UWaterBodyInfoMeshComponent"); }
 
-	bool& bIsDilatedMeshField() { return *GetNativePointerField<bool*>(this, "UWaterBodyInfoMeshComponent.bIsDilatedMesh"); }
-	bool& bIsConservativeRasterCompatibleField() { return *GetNativePointerField<bool*>(this, "UWaterBodyInfoMeshComponent.bIsConservativeRasterCompatible"); }
-	bool IsHLODRelevant() { return NativeCall<bool>(this, "UWaterBodyInfoMeshComponent.IsHLODRelevant()"); }
-	FPrimitiveSceneProxy* CreateSceneProxy() { return NativeCall<FPrimitiveSceneProxy*>(this, "UWaterBodyInfoMeshComponent.CreateSceneProxy()"); }
-	bool UsePSOPrecacheRenderProxyDelay() { return NativeCall<bool>(this, "UWaterBodyInfoMeshComponent.UsePSOPrecacheRenderProxyDelay()"); }
+	bool& bIsDilatedMeshField() { return *GetNativePointerField<bool*>(this, ASAAPI_CACHED_FIELD("UWaterBodyInfoMeshComponent.bIsDilatedMesh")); }
+	bool& bIsConservativeRasterCompatibleField() { return *GetNativePointerField<bool*>(this, ASAAPI_CACHED_FIELD("UWaterBodyInfoMeshComponent.bIsConservativeRasterCompatible")); }
+	bool IsHLODRelevant() { return NativeCall<bool>(this, ASAAPI_CACHED_FUNCTION("UWaterBodyInfoMeshComponent.IsHLODRelevant()")); }
+	FPrimitiveSceneProxy* CreateSceneProxy() { return NativeCall<FPrimitiveSceneProxy*>(this, ASAAPI_CACHED_FUNCTION("UWaterBodyInfoMeshComponent.CreateSceneProxy()")); }
+	bool UsePSOPrecacheRenderProxyDelay() { return NativeCall<bool>(this, ASAAPI_CACHED_FUNCTION("UWaterBodyInfoMeshComponent.UsePSOPrecacheRenderProxyDelay()")); }
 };

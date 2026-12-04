@@ -13,12 +13,12 @@ public:
 	static UClass* StaticClass() { return AsaApi::ResolveClass("UPrimalDinoSettings"); }
 	static UClass* GetPrivateStaticClass() { return AsaApi::ResolveClass("UPrimalDinoSettings"); }
 
-	float& TamingAffinityNoFoodDecreasePercentageSpeedField() { return *GetNativePointerField<float*>(this, "UPrimalDinoSettings.TamingAffinityNoFoodDecreasePercentageSpeed"); }
-	bool& bWakingTameDisplayItemNameField() { return *GetNativePointerField<bool*>(this, "UPrimalDinoSettings.bWakingTameDisplayItemName"); }
+	float& TamingAffinityNoFoodDecreasePercentageSpeedField() { return *GetNativePointerField<float*>(this, ASAAPI_CACHED_FIELD("UPrimalDinoSettings.TamingAffinityNoFoodDecreasePercentageSpeed")); }
+	bool& bWakingTameDisplayItemNameField() { return *GetNativePointerField<bool*>(this, ASAAPI_CACHED_FIELD("UPrimalDinoSettings.bWakingTameDisplayItemName")); }
 
 
 
-	UTexture2D*& DinoFoodTypeImageField() { return *GetNativePointerField<UTexture2D**>(this, "UPrimalDinoSettings.DinoFoodTypeImage"); }
+	UTexture2D*& DinoFoodTypeImageField() { return *GetNativePointerField<UTexture2D**>(this, ASAAPI_CACHED_FIELD("UPrimalDinoSettings.DinoFoodTypeImage")); }
 
-	FString& DinoFoodTypeNameField() { return *GetNativePointerField<FString*>(this, "UPrimalDinoSettings.DinoFoodTypeName"); }
+	FString& DinoFoodTypeNameField() { return *GetNativePointerField<FString*>(this, ASAAPI_CACHED_FIELD("UPrimalDinoSettings.DinoFoodTypeName")); }
 };

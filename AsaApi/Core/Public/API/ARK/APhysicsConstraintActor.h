@@ -12,6 +12,6 @@ public:
 	static UClass* StaticClass() { return AsaApi::ResolveClass("APhysicsConstraintActor"); }
 	static UClass* GetPrivateStaticClass() { return AsaApi::ResolveClass("APhysicsConstraintActor"); }
 
-	BitFieldValue<bool, unsigned __int32> bDisableCollision_DEPRECATED() { return { this, "APhysicsConstraintActor.bDisableCollision_DEPRECATED"}; }
-	void PostLoad() { NativeCall<void>(this, "APhysicsConstraintActor.PostLoad()"); }
+	BitFieldValue<bool, unsigned __int32> bDisableCollision_DEPRECATED() { return { this, ASAAPI_CACHED_BITFIELD("APhysicsConstraintActor.bDisableCollision_DEPRECATED")}; }
+	void PostLoad() { NativeCall<void>(this, ASAAPI_CACHED_FUNCTION("APhysicsConstraintActor.PostLoad()")); }
 };

@@ -12,6 +12,6 @@ public:
 	static UClass* StaticClass() { return AsaApi::ResolveClass("UControlPointMeshComponent"); }
 	static UClass* GetPrivateStaticClass() { return AsaApi::ResolveClass("UControlPointMeshComponent"); }
 
-	float& VirtualTextureMainPassMaxDrawDistanceField() { return *GetNativePointerField<float*>(this, "UControlPointMeshComponent.VirtualTextureMainPassMaxDrawDistance"); }
-	float GetVirtualTextureMainPassMaxDrawDistance() { return NativeCall<float>(this, "UControlPointMeshComponent.GetVirtualTextureMainPassMaxDrawDistance()"); }
+	float& VirtualTextureMainPassMaxDrawDistanceField() { return *GetNativePointerField<float*>(this, ASAAPI_CACHED_FIELD("UControlPointMeshComponent.VirtualTextureMainPassMaxDrawDistance")); }
+	float GetVirtualTextureMainPassMaxDrawDistance() { return NativeCall<float>(this, ASAAPI_CACHED_FUNCTION("UControlPointMeshComponent.GetVirtualTextureMainPassMaxDrawDistance()")); }
 };

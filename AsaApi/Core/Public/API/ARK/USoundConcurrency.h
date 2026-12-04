@@ -12,5 +12,5 @@ public:
 	USoundConcurrency& operator=(const USoundConcurrency&) = delete;
 	static UClass* StaticClass() { return AsaApi::ResolveClass("USoundConcurrency"); }
 	static UClass* GetPrivateStaticClass() { return AsaApi::ResolveClass("USoundConcurrency"); }
-	FSoundConcurrencySettings& ConcurrencyField() { return *GetNativePointerField<FSoundConcurrencySettings*>(this, "USoundConcurrency.Concurrency"); }
+	FSoundConcurrencySettings& ConcurrencyField() { return *GetNativePointerField<FSoundConcurrencySettings*>(this, ASAAPI_CACHED_FIELD("USoundConcurrency.Concurrency")); }
 };

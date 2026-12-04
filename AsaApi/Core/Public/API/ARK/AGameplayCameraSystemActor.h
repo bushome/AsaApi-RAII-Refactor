@@ -12,5 +12,5 @@ public:
 	static UClass* StaticClass() { return AsaApi::ResolveClass("AGameplayCameraSystemActor"); }
 	static UClass* GetPrivateStaticClass() { return AsaApi::ResolveClass("AGameplayCameraSystemActor"); }
 
-	void CalcCamera(float DeltaTime, FMinimalViewInfo& OutResult) { NativeCall<void, float, FMinimalViewInfo&>(this, "AGameplayCameraSystemActor.CalcCamera(float,FMinimalViewInfo&)", DeltaTime, OutResult); }
+	void CalcCamera(float DeltaTime, FMinimalViewInfo& OutResult) { NativeCall<void, float, FMinimalViewInfo&>(this, ASAAPI_CACHED_FUNCTION("AGameplayCameraSystemActor.CalcCamera(float,FMinimalViewInfo&)"), DeltaTime, OutResult); }
 };

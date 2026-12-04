@@ -12,5 +12,5 @@ public:
 	static UClass* StaticClass() { return AsaApi::ResolveClass("APCGIsolatedActor"); }
 	static UClass* GetPrivateStaticClass() { return AsaApi::ResolveClass("APCGIsolatedActor"); }
 
-	FPCGDataCollection& DataField() { return *GetNativePointerField<FPCGDataCollection*>(this, "APCGIsolatedActor.Data"); }
+	FPCGDataCollection& DataField() { return *GetNativePointerField<FPCGDataCollection*>(this, ASAAPI_CACHED_FIELD("APCGIsolatedActor.Data")); }
 };

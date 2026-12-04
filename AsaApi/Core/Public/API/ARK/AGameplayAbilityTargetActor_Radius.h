@@ -12,8 +12,8 @@ public:
 	static UClass* StaticClass() { return AsaApi::ResolveClass("AGameplayAbilityTargetActor_Radius"); }
 	static UClass* GetPrivateStaticClass() { return AsaApi::ResolveClass("AGameplayAbilityTargetActor_Radius"); }
 
-	float& RadiusField() { return *GetNativePointerField<float*>(this, "AGameplayAbilityTargetActor_Radius.Radius"); }
-	void StartTargeting(UGameplayAbility* InAbility) { NativeCall<void, UGameplayAbility*>(this, "AGameplayAbilityTargetActor_Radius.StartTargeting(UGameplayAbility*)", InAbility); }
-	void ConfirmTargetingAndContinue() { NativeCall<void>(this, "AGameplayAbilityTargetActor_Radius.ConfirmTargetingAndContinue()"); }
-	TArray<TWeakObjectPtr<AActor, FWeakObjectPtr>, TSizedDefaultAllocator<32> >* PerformOverlap(TArray<TWeakObjectPtr<AActor, FWeakObjectPtr>, TSizedDefaultAllocator<32> >* result, const UE::Math::TVector<double>& Origin) { return NativeCall<TArray<TWeakObjectPtr<AActor, FWeakObjectPtr>, TSizedDefaultAllocator<32> >*, TArray<TWeakObjectPtr<AActor, FWeakObjectPtr>, TSizedDefaultAllocator<32> >*, const UE::Math::TVector<double>&>(this, "AGameplayAbilityTargetActor_Radius.PerformOverlap(UE::Math::TVector<double>&)", result, Origin); }
+	float& RadiusField() { return *GetNativePointerField<float*>(this, ASAAPI_CACHED_FIELD("AGameplayAbilityTargetActor_Radius.Radius")); }
+	void StartTargeting(UGameplayAbility* InAbility) { NativeCall<void, UGameplayAbility*>(this, ASAAPI_CACHED_FUNCTION("AGameplayAbilityTargetActor_Radius.StartTargeting(UGameplayAbility*)"), InAbility); }
+	void ConfirmTargetingAndContinue() { NativeCall<void>(this, ASAAPI_CACHED_FUNCTION("AGameplayAbilityTargetActor_Radius.ConfirmTargetingAndContinue()")); }
+	TArray<TWeakObjectPtr<AActor, FWeakObjectPtr>, TSizedDefaultAllocator<32> >* PerformOverlap(TArray<TWeakObjectPtr<AActor, FWeakObjectPtr>, TSizedDefaultAllocator<32> >* result, const UE::Math::TVector<double>& Origin) { return NativeCall<TArray<TWeakObjectPtr<AActor, FWeakObjectPtr>, TSizedDefaultAllocator<32> >*, TArray<TWeakObjectPtr<AActor, FWeakObjectPtr>, TSizedDefaultAllocator<32> >*, const UE::Math::TVector<double>&>(this, ASAAPI_CACHED_FUNCTION("AGameplayAbilityTargetActor_Radius.PerformOverlap(UE::Math::TVector<double>&)"), result, Origin); }
 };

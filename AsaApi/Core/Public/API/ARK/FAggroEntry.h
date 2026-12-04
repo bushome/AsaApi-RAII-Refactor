@@ -5,9 +5,9 @@ struct FAggroEntry
 {
 	// Fields
 
-	TWeakObjectPtr<AActor const >& AttackerField() { return *GetNativePointerField<TWeakObjectPtr<AActor const >*>(this, "FAggroEntry.Attacker"); }
-	float& AggroFactorField() { return *GetNativePointerField<float*>(this, "FAggroEntry.AggroFactor"); }
-	long double& LastAggroHitTimeField() { return *GetNativePointerField<long double*>(this, "FAggroEntry.LastAggroHitTime"); }
+	TWeakObjectPtr<AActor const >& AttackerField() { return *GetNativePointerField<TWeakObjectPtr<AActor const >*>(this, ASAAPI_CACHED_FIELD("FAggroEntry.Attacker")); }
+	float& AggroFactorField() { return *GetNativePointerField<float*>(this, ASAAPI_CACHED_FIELD("FAggroEntry.AggroFactor")); }
+	long double& LastAggroHitTimeField() { return *GetNativePointerField<long double*>(this, ASAAPI_CACHED_FIELD("FAggroEntry.LastAggroHitTime")); }
 
 	// Bitfields
 

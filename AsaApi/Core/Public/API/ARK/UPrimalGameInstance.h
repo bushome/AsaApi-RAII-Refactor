@@ -11,9 +11,9 @@ public:
 	UPrimalGameInstance& operator=(const UPrimalGameInstance&) = delete;
 	static UClass* GetPrivateStaticClass() { return AsaApi::ResolveClass("UPrimalGameInstance"); }
 
-	void ManualTickWorldTransition(float Delta) { NativeCall<void, float>(this, "UPrimalGameInstance.ManualTickWorldTransition(float)", Delta); }
-	void SetupForMapLoad(UWorld* InWorld) { NativeCall<void, UWorld*>(this, "UPrimalGameInstance.SetupForMapLoad(UWorld*)", InWorld); }
+	void ManualTickWorldTransition(float Delta) { NativeCall<void, float>(this, ASAAPI_CACHED_FUNCTION("UPrimalGameInstance.ManualTickWorldTransition(float)"), Delta); }
+	void SetupForMapLoad(UWorld* InWorld) { NativeCall<void, UWorld*>(this, ASAAPI_CACHED_FUNCTION("UPrimalGameInstance.SetupForMapLoad(UWorld*)"), InWorld); }
 	static UClass* StaticClass() { return AsaApi::ResolveClass("UPrimalGameInstance"); }
-	void LoadGameMedia() { NativeCall<void>(this, "UPrimalGameInstance.LoadGameMedia()"); }
-	void WorldLoaded() { NativeCall<void>(this, "UPrimalGameInstance.WorldLoaded()"); }
+	void LoadGameMedia() { NativeCall<void>(this, ASAAPI_CACHED_FUNCTION("UPrimalGameInstance.LoadGameMedia()")); }
+	void WorldLoaded() { NativeCall<void>(this, ASAAPI_CACHED_FUNCTION("UPrimalGameInstance.WorldLoaded()")); }
 };

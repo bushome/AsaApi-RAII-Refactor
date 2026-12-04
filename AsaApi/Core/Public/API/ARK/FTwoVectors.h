@@ -10,8 +10,8 @@ public:
     UE :: Math :: TVector < double > v1;
     UE :: Math :: TVector < double > v2;
     FTwoVectors() = delete;
-    UE::Math::TVector<double>& v1Field() { return *GetNativePointerField<UE::Math::TVector<double>*>(this, "FTwoVectors.v1"); }
-    UE::Math::TVector<double>& v2Field() { return *GetNativePointerField<UE::Math::TVector<double>*>(this, "FTwoVectors.v2"); }
+    UE::Math::TVector<double>& v1Field() { return *GetNativePointerField<UE::Math::TVector<double>*>(this, ASAAPI_CACHED_FIELD("FTwoVectors.v1")); }
+    UE::Math::TVector<double>& v2Field() { return *GetNativePointerField<UE::Math::TVector<double>*>(this, ASAAPI_CACHED_FIELD("FTwoVectors.v2")); }
 };
 static_assert(sizeof(FTwoVectors) == 48);
 static_assert(offsetof(FTwoVectors, v1) == 0);

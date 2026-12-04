@@ -11,6 +11,6 @@ public:
 	ABaseDaySequenceActor& operator=(const ABaseDaySequenceActor&) = delete;
 	static UClass* GetPrivateStaticClass() { return AsaApi::ResolveClass("ABaseDaySequenceActor"); }
 
-	void BeginPlay() { NativeCall<void>(this, "ABaseDaySequenceActor.BeginPlay()"); }
+	void BeginPlay() { NativeCall<void>(this, ASAAPI_CACHED_FUNCTION("ABaseDaySequenceActor.BeginPlay()")); }
 	static UClass* StaticClass() { return AsaApi::ResolveClass("ABaseDaySequenceActor"); }
 };

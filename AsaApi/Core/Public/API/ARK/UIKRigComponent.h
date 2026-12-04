@@ -12,6 +12,6 @@ public:
 	static UClass* StaticClass() { return AsaApi::ResolveClass("UIKRigComponent"); }
 	static UClass* GetPrivateStaticClass() { return AsaApi::ResolveClass("UIKRigComponent"); }
 
-	FIKRigGoalContainer& GoalContainerField() { return *GetNativePointerField<FIKRigGoalContainer*>(this, "UIKRigComponent.GoalContainer"); }
-	UObject* _getUObject() { return NativeCall<UObject*>(this, "UIKRigComponent._getUObject()"); }
+	FIKRigGoalContainer& GoalContainerField() { return *GetNativePointerField<FIKRigGoalContainer*>(this, ASAAPI_CACHED_FIELD("UIKRigComponent.GoalContainer")); }
+	UObject* _getUObject() { return NativeCall<UObject*>(this, ASAAPI_CACHED_FUNCTION("UIKRigComponent._getUObject()")); }
 };

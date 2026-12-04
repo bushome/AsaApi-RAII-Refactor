@@ -15,9 +15,9 @@ public:
 		, Index(0)
 		, SelectionIndex(0)
 	{ }
-    int& TypeField() { return *GetNativePointerField<int*>(this, "FGeomSelection.Type"); }
-    int& IndexField() { return *GetNativePointerField<int*>(this, "FGeomSelection.Index"); }
-    int& SelectionIndexField() { return *GetNativePointerField<int*>(this, "FGeomSelection.SelectionIndex"); }
+    int& TypeField() { return *GetNativePointerField<int*>(this, ASAAPI_CACHED_FIELD("FGeomSelection.Type")); }
+    int& IndexField() { return *GetNativePointerField<int*>(this, ASAAPI_CACHED_FIELD("FGeomSelection.Index")); }
+    int& SelectionIndexField() { return *GetNativePointerField<int*>(this, ASAAPI_CACHED_FIELD("FGeomSelection.SelectionIndex")); }
 };
 static_assert(sizeof(FGeomSelection) == 12);
 static_assert(offsetof(FGeomSelection, Type) == 0);

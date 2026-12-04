@@ -13,22 +13,22 @@ public:
 	static UClass* StaticClass() { return AsaApi::ResolveClass("APrimalPlayerFollowingShip"); }
 	static UClass* GetPrivateStaticClass() { return AsaApi::ResolveClass("APrimalPlayerFollowingShip"); }
 
-	float& ShipScaleField() { return *GetNativePointerField<float*>(this, "APrimalPlayerFollowingShip.ShipScale"); }
-	int& LevelColorBandRegionField() { return *GetNativePointerField<int*>(this, "APrimalPlayerFollowingShip.LevelColorBandRegion"); }
-	int& NumLevelColorBandsField() { return *GetNativePointerField<int*>(this, "APrimalPlayerFollowingShip.NumLevelColorBands"); }
+	float& ShipScaleField() { return *GetNativePointerField<float*>(this, ASAAPI_CACHED_FIELD("APrimalPlayerFollowingShip.ShipScale")); }
+	int& LevelColorBandRegionField() { return *GetNativePointerField<int*>(this, ASAAPI_CACHED_FIELD("APrimalPlayerFollowingShip.LevelColorBandRegion")); }
+	int& NumLevelColorBandsField() { return *GetNativePointerField<int*>(this, ASAAPI_CACHED_FIELD("APrimalPlayerFollowingShip.NumLevelColorBands")); }
 
-	void RefreshColorization(bool bForceRefresh) { NativeCall<void, bool>(this, "APrimalPlayerFollowingShip.RefreshColorization(bool)", bForceRefresh); }
-	void Unstasis() { NativeCall<void>(this, "APrimalPlayerFollowingShip.Unstasis()"); }
-	float GetThrottleForceMultiplier() { return NativeCall<float>(this, "APrimalPlayerFollowingShip.GetThrottleForceMultiplier()"); }
-	void SnapToOceanSurface() { NativeCall<void>(this, "APrimalPlayerFollowingShip.SnapToOceanSurface()"); }
-	void FireAtPlayer() { NativeCall<void>(this, "APrimalPlayerFollowingShip.FireAtPlayer()"); }
-	void PostInitializeComponents() { NativeCall<void>(this, "APrimalPlayerFollowingShip.PostInitializeComponents()"); }
-	bool AlwaysAutoPilot() { return NativeCall<bool>(this, "APrimalPlayerFollowingShip.AlwaysAutoPilot()"); }
-	void Tick(float DeltaSeconds) { NativeCall<void, float>(this, "APrimalPlayerFollowingShip.Tick(float)", DeltaSeconds); }
-	void SetupColorization() { NativeCall<void>(this, "APrimalPlayerFollowingShip.SetupColorization()"); }
-	void BeginPlay() { NativeCall<void>(this, "APrimalPlayerFollowingShip.BeginPlay()"); }
+	void RefreshColorization(bool bForceRefresh) { NativeCall<void, bool>(this, ASAAPI_CACHED_FUNCTION("APrimalPlayerFollowingShip.RefreshColorization(bool)"), bForceRefresh); }
+	void Unstasis() { NativeCall<void>(this, ASAAPI_CACHED_FUNCTION("APrimalPlayerFollowingShip.Unstasis()")); }
+	float GetThrottleForceMultiplier() { return NativeCall<float>(this, ASAAPI_CACHED_FUNCTION("APrimalPlayerFollowingShip.GetThrottleForceMultiplier()")); }
+	void SnapToOceanSurface() { NativeCall<void>(this, ASAAPI_CACHED_FUNCTION("APrimalPlayerFollowingShip.SnapToOceanSurface()")); }
+	void FireAtPlayer() { NativeCall<void>(this, ASAAPI_CACHED_FUNCTION("APrimalPlayerFollowingShip.FireAtPlayer()")); }
+	void PostInitializeComponents() { NativeCall<void>(this, ASAAPI_CACHED_FUNCTION("APrimalPlayerFollowingShip.PostInitializeComponents()")); }
+	bool AlwaysAutoPilot() { return NativeCall<bool>(this, ASAAPI_CACHED_FUNCTION("APrimalPlayerFollowingShip.AlwaysAutoPilot()")); }
+	void Tick(float DeltaSeconds) { NativeCall<void, float>(this, ASAAPI_CACHED_FUNCTION("APrimalPlayerFollowingShip.Tick(float)"), DeltaSeconds); }
+	void SetupColorization() { NativeCall<void>(this, ASAAPI_CACHED_FUNCTION("APrimalPlayerFollowingShip.SetupColorization()")); }
+	void BeginPlay() { NativeCall<void>(this, ASAAPI_CACHED_FUNCTION("APrimalPlayerFollowingShip.BeginPlay()")); }
 
-	BitFieldValue<bool, unsigned char> bUseLevelColorBands() { return { this, "APrimalPlayerFollowingShip.bUseLevelColorBands"}; }
+	BitFieldValue<bool, unsigned char> bUseLevelColorBands() { return { this, ASAAPI_CACHED_BITFIELD("APrimalPlayerFollowingShip.bUseLevelColorBands")}; }
 
-	FLinearColor& SailColorOverrideField() { return *GetNativePointerField<FLinearColor*>(this, "APrimalPlayerFollowingShip.SailColorOverride"); }
+	FLinearColor& SailColorOverrideField() { return *GetNativePointerField<FLinearColor*>(this, ASAAPI_CACHED_FIELD("APrimalPlayerFollowingShip.SailColorOverride")); }
 };

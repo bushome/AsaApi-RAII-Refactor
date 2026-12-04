@@ -16,9 +16,9 @@ public:
 		TexelFactor(0) 
 	{
 	}
-    unsigned int& PackedRelativeBoxField() { return *GetNativePointerField<unsigned int*>(this, "FStreamingTextureBuildInfo.PackedRelativeBox"); }
-    int& TextureLevelIndexField() { return *GetNativePointerField<int*>(this, "FStreamingTextureBuildInfo.TextureLevelIndex"); }
-    float& TexelFactorField() { return *GetNativePointerField<float*>(this, "FStreamingTextureBuildInfo.TexelFactor"); }
+    unsigned int& PackedRelativeBoxField() { return *GetNativePointerField<unsigned int*>(this, ASAAPI_CACHED_FIELD("FStreamingTextureBuildInfo.PackedRelativeBox")); }
+    int& TextureLevelIndexField() { return *GetNativePointerField<int*>(this, ASAAPI_CACHED_FIELD("FStreamingTextureBuildInfo.TextureLevelIndex")); }
+    float& TexelFactorField() { return *GetNativePointerField<float*>(this, ASAAPI_CACHED_FIELD("FStreamingTextureBuildInfo.TexelFactor")); }
 };
 static_assert(sizeof(FStreamingTextureBuildInfo) == 12);
 static_assert(offsetof(FStreamingTextureBuildInfo, PackedRelativeBox) == 0);

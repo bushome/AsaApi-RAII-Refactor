@@ -12,6 +12,6 @@ public:
 	static UClass* StaticClass() { return AsaApi::ResolveClass("ABandwidthTestActor"); }
 	static UClass* GetPrivateStaticClass() { return AsaApi::ResolveClass("ABandwidthTestActor"); }
 
-	FBandwidthTestGenerator& BandwidthGeneratorField() { return *GetNativePointerField<FBandwidthTestGenerator*>(this, "ABandwidthTestActor.BandwidthGenerator"); }
-	void StartGeneratingBandwidth(float BandwidthInKilobytesPerSec) { NativeCall<void, float>(this, "ABandwidthTestActor.StartGeneratingBandwidth(float)", BandwidthInKilobytesPerSec); }
+	FBandwidthTestGenerator& BandwidthGeneratorField() { return *GetNativePointerField<FBandwidthTestGenerator*>(this, ASAAPI_CACHED_FIELD("ABandwidthTestActor.BandwidthGenerator")); }
+	void StartGeneratingBandwidth(float BandwidthInKilobytesPerSec) { NativeCall<void, float>(this, ASAAPI_CACHED_FUNCTION("ABandwidthTestActor.StartGeneratingBandwidth(float)"), BandwidthInKilobytesPerSec); }
 };

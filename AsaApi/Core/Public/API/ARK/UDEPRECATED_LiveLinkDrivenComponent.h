@@ -12,8 +12,8 @@ public:
 	static UClass* StaticClass() { return AsaApi::ResolveClass("UDEPRECATED_LiveLinkDrivenComponent"); }
 	static UClass* GetPrivateStaticClass() { return AsaApi::ResolveClass("UDEPRECATED_LiveLinkDrivenComponent"); }
 
-	FLiveLinkSubjectName& SubjectNameField() { return *GetNativePointerField<FLiveLinkSubjectName*>(this, "UDEPRECATED_LiveLinkDrivenComponent.SubjectName"); }
-	FName& ActorTransformBoneField() { return *GetNativePointerField<FName*>(this, "UDEPRECATED_LiveLinkDrivenComponent.ActorTransformBone"); }
-	bool& bModifyActorTransformField() { return *GetNativePointerField<bool*>(this, "UDEPRECATED_LiveLinkDrivenComponent.bModifyActorTransform"); }
-	bool& bSetRelativeLocationField() { return *GetNativePointerField<bool*>(this, "UDEPRECATED_LiveLinkDrivenComponent.bSetRelativeLocation"); }
+	FLiveLinkSubjectName& SubjectNameField() { return *GetNativePointerField<FLiveLinkSubjectName*>(this, ASAAPI_CACHED_FIELD("UDEPRECATED_LiveLinkDrivenComponent.SubjectName")); }
+	FName& ActorTransformBoneField() { return *GetNativePointerField<FName*>(this, ASAAPI_CACHED_FIELD("UDEPRECATED_LiveLinkDrivenComponent.ActorTransformBone")); }
+	bool& bModifyActorTransformField() { return *GetNativePointerField<bool*>(this, ASAAPI_CACHED_FIELD("UDEPRECATED_LiveLinkDrivenComponent.bModifyActorTransform")); }
+	bool& bSetRelativeLocationField() { return *GetNativePointerField<bool*>(this, ASAAPI_CACHED_FIELD("UDEPRECATED_LiveLinkDrivenComponent.bSetRelativeLocation")); }
 };

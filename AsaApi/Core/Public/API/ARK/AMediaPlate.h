@@ -12,11 +12,11 @@ public:
 	static UClass* StaticClass() { return AsaApi::ResolveClass("AMediaPlate"); }
 	static UClass* GetPrivateStaticClass() { return AsaApi::ResolveClass("AMediaPlate"); }
 
-	bool& bEnableHoldoutCompositeField() { return *GetNativePointerField<bool*>(this, "AMediaPlate.bEnableHoldoutComposite"); }
-	UMaterialInterface* GetCurrentMaterial() { return NativeCall<UMaterialInterface*>(this, "AMediaPlate.GetCurrentMaterial()"); }
-	void SetHoldoutCompositeEnabled(bool bInEnabled) { NativeCall<void, bool>(this, "AMediaPlate.SetHoldoutCompositeEnabled(bool)", bInEnabled); }
-	void PostActorCreated() { NativeCall<void>(this, "AMediaPlate.PostActorCreated()"); }
-	void PostRegisterAllComponents() { NativeCall<void>(this, "AMediaPlate.PostRegisterAllComponents()"); }
-	void PostLoad() { NativeCall<void>(this, "AMediaPlate.PostLoad()"); }
-	void BeginDestroy() { NativeCall<void>(this, "AMediaPlate.BeginDestroy()"); }
+	bool& bEnableHoldoutCompositeField() { return *GetNativePointerField<bool*>(this, ASAAPI_CACHED_FIELD("AMediaPlate.bEnableHoldoutComposite")); }
+	UMaterialInterface* GetCurrentMaterial() { return NativeCall<UMaterialInterface*>(this, ASAAPI_CACHED_FUNCTION("AMediaPlate.GetCurrentMaterial()")); }
+	void SetHoldoutCompositeEnabled(bool bInEnabled) { NativeCall<void, bool>(this, ASAAPI_CACHED_FUNCTION("AMediaPlate.SetHoldoutCompositeEnabled(bool)"), bInEnabled); }
+	void PostActorCreated() { NativeCall<void>(this, ASAAPI_CACHED_FUNCTION("AMediaPlate.PostActorCreated()")); }
+	void PostRegisterAllComponents() { NativeCall<void>(this, ASAAPI_CACHED_FUNCTION("AMediaPlate.PostRegisterAllComponents()")); }
+	void PostLoad() { NativeCall<void>(this, ASAAPI_CACHED_FUNCTION("AMediaPlate.PostLoad()")); }
+	void BeginDestroy() { NativeCall<void>(this, ASAAPI_CACHED_FUNCTION("AMediaPlate.BeginDestroy()")); }
 };

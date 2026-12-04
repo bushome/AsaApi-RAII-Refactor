@@ -12,9 +12,9 @@ public:
 	static UClass* StaticClass() { return AsaApi::ResolveClass("UPrimalProgressionTreeAsset"); }
 	static UClass* GetPrivateStaticClass() { return AsaApi::ResolveClass("UPrimalProgressionTreeAsset"); }
 
-	UPrimalProgressionTreeGraph*& ProgressionGraphField() { return *GetNativePointerField<UPrimalProgressionTreeGraph**>(this, "UPrimalProgressionTreeAsset.ProgressionGraph"); }
-	FName& SkillTreeTagField() { return *GetNativePointerField<FName*>(this, "UPrimalProgressionTreeAsset.SkillTreeTag"); }
-	BitFieldValue<bool, unsigned char> bUsesDedicatedSkillPointPool() { return { this, "UPrimalProgressionTreeAsset.bUsesDedicatedSkillPointPool"}; }
-	void InitializeGraph() { NativeCall<void>(this, "UPrimalProgressionTreeAsset.InitializeGraph()"); }
-	void PostLoad() { NativeCall<void>(this, "UPrimalProgressionTreeAsset.PostLoad()"); }
+	UPrimalProgressionTreeGraph*& ProgressionGraphField() { return *GetNativePointerField<UPrimalProgressionTreeGraph**>(this, ASAAPI_CACHED_FIELD("UPrimalProgressionTreeAsset.ProgressionGraph")); }
+	FName& SkillTreeTagField() { return *GetNativePointerField<FName*>(this, ASAAPI_CACHED_FIELD("UPrimalProgressionTreeAsset.SkillTreeTag")); }
+	BitFieldValue<bool, unsigned char> bUsesDedicatedSkillPointPool() { return { this, ASAAPI_CACHED_BITFIELD("UPrimalProgressionTreeAsset.bUsesDedicatedSkillPointPool")}; }
+	void InitializeGraph() { NativeCall<void>(this, ASAAPI_CACHED_FUNCTION("UPrimalProgressionTreeAsset.InitializeGraph()")); }
+	void PostLoad() { NativeCall<void>(this, ASAAPI_CACHED_FUNCTION("UPrimalProgressionTreeAsset.PostLoad()")); }
 };

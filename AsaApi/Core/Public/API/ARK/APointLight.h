@@ -12,6 +12,6 @@ public:
 	static UClass* StaticClass() { return AsaApi::ResolveClass("APointLight"); }
 	static UClass* GetPrivateStaticClass() { return AsaApi::ResolveClass("APointLight"); }
 
-	void SetRadius(float NewRadius) { NativeCall<void, float>(this, "APointLight.SetRadius(float)", NewRadius); }
-	void SetLightFalloffExponent(float NewLightFalloffExponent) { NativeCall<void, float>(this, "APointLight.SetLightFalloffExponent(float)", NewLightFalloffExponent); }
+	void SetRadius(float NewRadius) { NativeCall<void, float>(this, ASAAPI_CACHED_FUNCTION("APointLight.SetRadius(float)"), NewRadius); }
+	void SetLightFalloffExponent(float NewLightFalloffExponent) { NativeCall<void, float>(this, ASAAPI_CACHED_FUNCTION("APointLight.SetLightFalloffExponent(float)"), NewLightFalloffExponent); }
 };

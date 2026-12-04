@@ -12,5 +12,5 @@ public:
 	static UClass* StaticClass() { return AsaApi::ResolveClass("UPrimalTribeData"); }
 	static UClass* GetPrivateStaticClass() { return AsaApi::ResolveClass("UPrimalTribeData"); }
 
-	FTribeData& TribeDataField() { return *GetNativePointerField<FTribeData*>(this, "UPrimalTribeData.TribeData"); }
+	FTribeData& TribeDataField() { return *GetNativePointerField<FTribeData*>(this, ASAAPI_CACHED_FIELD("UPrimalTribeData.TribeData")); }
 };

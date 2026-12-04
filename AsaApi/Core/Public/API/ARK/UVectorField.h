@@ -12,6 +12,6 @@ public:
 	UVectorField& operator=(const UVectorField&) = delete;
 	static UClass* StaticClass() { return AsaApi::ResolveClass("UVectorField"); }
 	static UClass* GetPrivateStaticClass() { return AsaApi::ResolveClass("UVectorField"); }
-	float& IntensityField() { return *GetNativePointerField<float*>(this, "UVectorField.Intensity"); }
-	void InitInstance(FVectorFieldInstance* Instance, bool bPreviewInstance) { NativeCall<void, FVectorFieldInstance*, bool>(this, "UVectorField.InitInstance(FVectorFieldInstance*,bool)", Instance, bPreviewInstance); }
+	float& IntensityField() { return *GetNativePointerField<float*>(this, ASAAPI_CACHED_FIELD("UVectorField.Intensity")); }
+	void InitInstance(FVectorFieldInstance* Instance, bool bPreviewInstance) { NativeCall<void, FVectorFieldInstance*, bool>(this, ASAAPI_CACHED_FUNCTION("UVectorField.InitInstance(FVectorFieldInstance*,bool)"), Instance, bPreviewInstance); }
 };

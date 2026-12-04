@@ -13,11 +13,11 @@ public:
     float DistanceToNext;
     float Percentage;
     FInterpControlPoint() = delete;
-    UE::Math::TVector<double>& PositionControlPointField() { return *GetNativePointerField<UE::Math::TVector<double>*>(this, "FInterpControlPoint.PositionControlPoint"); }
-    bool& bPositionIsRelativeField() { return *GetNativePointerField<bool*>(this, "FInterpControlPoint.bPositionIsRelative"); }
-    float& StartTimeField() { return *GetNativePointerField<float*>(this, "FInterpControlPoint.StartTime"); }
-    float& DistanceToNextField() { return *GetNativePointerField<float*>(this, "FInterpControlPoint.DistanceToNext"); }
-    float& PercentageField() { return *GetNativePointerField<float*>(this, "FInterpControlPoint.Percentage"); }
+    UE::Math::TVector<double>& PositionControlPointField() { return *GetNativePointerField<UE::Math::TVector<double>*>(this, ASAAPI_CACHED_FIELD("FInterpControlPoint.PositionControlPoint")); }
+    bool& bPositionIsRelativeField() { return *GetNativePointerField<bool*>(this, ASAAPI_CACHED_FIELD("FInterpControlPoint.bPositionIsRelative")); }
+    float& StartTimeField() { return *GetNativePointerField<float*>(this, ASAAPI_CACHED_FIELD("FInterpControlPoint.StartTime")); }
+    float& DistanceToNextField() { return *GetNativePointerField<float*>(this, ASAAPI_CACHED_FIELD("FInterpControlPoint.DistanceToNext")); }
+    float& PercentageField() { return *GetNativePointerField<float*>(this, ASAAPI_CACHED_FIELD("FInterpControlPoint.Percentage")); }
 };
 static_assert(sizeof(FInterpControlPoint) == 40);
 static_assert(offsetof(FInterpControlPoint, PositionControlPoint) == 0);

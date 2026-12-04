@@ -12,14 +12,14 @@ public:
 	static UClass* StaticClass() { return AsaApi::ResolveClass("AWorldPartitionHLODOnlyLevelInstance"); }
 	static UClass* GetPrivateStaticClass() { return AsaApi::ResolveClass("AWorldPartitionHLODOnlyLevelInstance"); }
 
-	FGuid& LevelInstanceSpawnGuidField() { return *GetNativePointerField<FGuid*>(this, "AWorldPartitionHLODOnlyLevelInstance.LevelInstanceSpawnGuid"); }
-	FLevelInstanceActorGuid& LevelInstanceActorGuidField() { return *GetNativePointerField<FLevelInstanceActorGuid*>(this, "AWorldPartitionHLODOnlyLevelInstance.LevelInstanceActorGuid"); }
-	FLevelInstanceActorImpl& LevelInstanceActorImplField() { return *GetNativePointerField<FLevelInstanceActorImpl*>(this, "AWorldPartitionHLODOnlyLevelInstance.LevelInstanceActorImpl"); }
-	bool IsLoadingEnabled() { return NativeCall<bool>(this, "AWorldPartitionHLODOnlyLevelInstance.IsLoadingEnabled()"); }
-	void PostUnregisterAllComponents() { NativeCall<void>(this, "AWorldPartitionHLODOnlyLevelInstance.PostUnregisterAllComponents()"); }
-	const FLevelInstanceID& GetLevelInstanceID() { return NativeCall<const FLevelInstanceID&>(this, "AWorldPartitionHLODOnlyLevelInstance.GetLevelInstanceID()"); }
-	bool HasValidLevelInstanceID() { return NativeCall<bool>(this, "AWorldPartitionHLODOnlyLevelInstance.HasValidLevelInstanceID()"); }
-	const FGuid& GetLevelInstanceGuid() { return NativeCall<const FGuid&>(this, "AWorldPartitionHLODOnlyLevelInstance.GetLevelInstanceGuid()"); }
-	UObject* _getUObject() { return NativeCall<UObject*>(this, "AWorldPartitionHLODOnlyLevelInstance._getUObject()"); }
-	void PostRegisterAllComponents() { NativeCall<void>(this, "AWorldPartitionHLODOnlyLevelInstance.PostRegisterAllComponents()"); }
+	FGuid& LevelInstanceSpawnGuidField() { return *GetNativePointerField<FGuid*>(this, ASAAPI_CACHED_FIELD("AWorldPartitionHLODOnlyLevelInstance.LevelInstanceSpawnGuid")); }
+	FLevelInstanceActorGuid& LevelInstanceActorGuidField() { return *GetNativePointerField<FLevelInstanceActorGuid*>(this, ASAAPI_CACHED_FIELD("AWorldPartitionHLODOnlyLevelInstance.LevelInstanceActorGuid")); }
+	FLevelInstanceActorImpl& LevelInstanceActorImplField() { return *GetNativePointerField<FLevelInstanceActorImpl*>(this, ASAAPI_CACHED_FIELD("AWorldPartitionHLODOnlyLevelInstance.LevelInstanceActorImpl")); }
+	bool IsLoadingEnabled() { return NativeCall<bool>(this, ASAAPI_CACHED_FUNCTION("AWorldPartitionHLODOnlyLevelInstance.IsLoadingEnabled()")); }
+	void PostUnregisterAllComponents() { NativeCall<void>(this, ASAAPI_CACHED_FUNCTION("AWorldPartitionHLODOnlyLevelInstance.PostUnregisterAllComponents()")); }
+	const FLevelInstanceID& GetLevelInstanceID() { return NativeCall<const FLevelInstanceID&>(this, ASAAPI_CACHED_FUNCTION("AWorldPartitionHLODOnlyLevelInstance.GetLevelInstanceID()")); }
+	bool HasValidLevelInstanceID() { return NativeCall<bool>(this, ASAAPI_CACHED_FUNCTION("AWorldPartitionHLODOnlyLevelInstance.HasValidLevelInstanceID()")); }
+	const FGuid& GetLevelInstanceGuid() { return NativeCall<const FGuid&>(this, ASAAPI_CACHED_FUNCTION("AWorldPartitionHLODOnlyLevelInstance.GetLevelInstanceGuid()")); }
+	UObject* _getUObject() { return NativeCall<UObject*>(this, ASAAPI_CACHED_FUNCTION("AWorldPartitionHLODOnlyLevelInstance._getUObject()")); }
+	void PostRegisterAllComponents() { NativeCall<void>(this, ASAAPI_CACHED_FUNCTION("AWorldPartitionHLODOnlyLevelInstance.PostRegisterAllComponents()")); }
 };

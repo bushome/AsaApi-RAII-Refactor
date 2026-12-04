@@ -20,11 +20,11 @@ public:
 		bRunParallelConnectionTick(false)
 	{
 	}
-    FName& DefNameField() { return *GetNativePointerField<FName*>(this, "FNetDriverDefinition.DefName"); }
-    FName& DriverClassNameField() { return *GetNativePointerField<FName*>(this, "FNetDriverDefinition.DriverClassName"); }
-    FName& DriverClassNameFallbackField() { return *GetNativePointerField<FName*>(this, "FNetDriverDefinition.DriverClassNameFallback"); }
-    int& MaxChannelsOverrideField() { return *GetNativePointerField<int*>(this, "FNetDriverDefinition.MaxChannelsOverride"); }
-    bool& bRunParallelConnectionTickField() { return *GetNativePointerField<bool*>(this, "FNetDriverDefinition.bRunParallelConnectionTick"); }
+    FName& DefNameField() { return *GetNativePointerField<FName*>(this, ASAAPI_CACHED_FIELD("FNetDriverDefinition.DefName")); }
+    FName& DriverClassNameField() { return *GetNativePointerField<FName*>(this, ASAAPI_CACHED_FIELD("FNetDriverDefinition.DriverClassName")); }
+    FName& DriverClassNameFallbackField() { return *GetNativePointerField<FName*>(this, ASAAPI_CACHED_FIELD("FNetDriverDefinition.DriverClassNameFallback")); }
+    int& MaxChannelsOverrideField() { return *GetNativePointerField<int*>(this, ASAAPI_CACHED_FIELD("FNetDriverDefinition.MaxChannelsOverride")); }
+    bool& bRunParallelConnectionTickField() { return *GetNativePointerField<bool*>(this, ASAAPI_CACHED_FIELD("FNetDriverDefinition.bRunParallelConnectionTick")); }
 };
 static_assert(sizeof(FNetDriverDefinition) == 32);
 static_assert(offsetof(FNetDriverDefinition, DefName) == 0);

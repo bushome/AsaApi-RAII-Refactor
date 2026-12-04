@@ -12,9 +12,9 @@ public:
 	static UClass* StaticClass() { return AsaApi::ResolveClass("UCustomizableSkeletalComponent"); }
 	static UClass* GetPrivateStaticClass() { return AsaApi::ResolveClass("UCustomizableSkeletalComponent"); }
 
-	int& ComponentIndexField() { return *GetNativePointerField<int*>(this, "UCustomizableSkeletalComponent.ComponentIndex"); }
-	FName& ComponentNameField() { return *GetNativePointerField<FName*>(this, "UCustomizableSkeletalComponent.ComponentName"); }
-	bool& bSkipSetReferenceSkeletalMeshField() { return *GetNativePointerField<bool*>(this, "UCustomizableSkeletalComponent.bSkipSetReferenceSkeletalMesh"); }
-	bool& bSkipSetSkeletalMeshOnAttachField() { return *GetNativePointerField<bool*>(this, "UCustomizableSkeletalComponent.bSkipSetSkeletalMeshOnAttach"); }
-	void OnAttachmentChanged() { NativeCall<void>(this, "UCustomizableSkeletalComponent.OnAttachmentChanged()"); }
+	int& ComponentIndexField() { return *GetNativePointerField<int*>(this, ASAAPI_CACHED_FIELD("UCustomizableSkeletalComponent.ComponentIndex")); }
+	FName& ComponentNameField() { return *GetNativePointerField<FName*>(this, ASAAPI_CACHED_FIELD("UCustomizableSkeletalComponent.ComponentName")); }
+	bool& bSkipSetReferenceSkeletalMeshField() { return *GetNativePointerField<bool*>(this, ASAAPI_CACHED_FIELD("UCustomizableSkeletalComponent.bSkipSetReferenceSkeletalMesh")); }
+	bool& bSkipSetSkeletalMeshOnAttachField() { return *GetNativePointerField<bool*>(this, ASAAPI_CACHED_FIELD("UCustomizableSkeletalComponent.bSkipSetSkeletalMeshOnAttach")); }
+	void OnAttachmentChanged() { NativeCall<void>(this, ASAAPI_CACHED_FUNCTION("UCustomizableSkeletalComponent.OnAttachmentChanged()")); }
 };

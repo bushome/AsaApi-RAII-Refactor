@@ -5,8 +5,8 @@ struct FDinoAbilities
 {
 	// Fields
 
-	FName& DinoTagField() { return *GetNativePointerField<FName*>(this, "FDinoAbilities.DinoTag"); }
-	TArray<FDinoAbilityInfo, TSizedDefaultAllocator<32> >& AbilityInfosField() { return *GetNativePointerField<TArray<FDinoAbilityInfo, TSizedDefaultAllocator<32> >*>(this, "FDinoAbilities.AbilityInfos"); }
+	FName& DinoTagField() { return *GetNativePointerField<FName*>(this, ASAAPI_CACHED_FIELD("FDinoAbilities.DinoTag")); }
+	TArray<FDinoAbilityInfo, TSizedDefaultAllocator<32> >& AbilityInfosField() { return *GetNativePointerField<TArray<FDinoAbilityInfo, TSizedDefaultAllocator<32> >*>(this, ASAAPI_CACHED_FIELD("FDinoAbilities.AbilityInfos")); }
 
 	// Bitfields
 

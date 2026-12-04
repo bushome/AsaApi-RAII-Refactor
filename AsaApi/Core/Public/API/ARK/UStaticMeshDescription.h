@@ -12,5 +12,5 @@ public:
 	UStaticMeshDescription& operator=(const UStaticMeshDescription&) = delete;
 	static UClass* StaticClass() { return AsaApi::ResolveClass("UStaticMeshDescription"); }
 	static UClass* GetPrivateStaticClass() { return AsaApi::ResolveClass("UStaticMeshDescription"); }
-	void RegisterAttributes() { NativeCall<void>(this, "UStaticMeshDescription.RegisterAttributes()"); }
+	void RegisterAttributes() { NativeCall<void>(this, ASAAPI_CACHED_FUNCTION("UStaticMeshDescription.RegisterAttributes()")); }
 };

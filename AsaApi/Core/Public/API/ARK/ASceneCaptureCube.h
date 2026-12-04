@@ -12,5 +12,5 @@ public:
 	static UClass* StaticClass() { return AsaApi::ResolveClass("ASceneCaptureCube"); }
 	static UClass* GetPrivateStaticClass() { return AsaApi::ResolveClass("ASceneCaptureCube"); }
 
-	void OnInterpToggle(bool bEnable) { NativeCall<void, bool>(this, "ASceneCaptureCube.OnInterpToggle(bool)", bEnable); }
+	void OnInterpToggle(bool bEnable) { NativeCall<void, bool>(this, ASAAPI_CACHED_FUNCTION("ASceneCaptureCube.OnInterpToggle(bool)"), bEnable); }
 };

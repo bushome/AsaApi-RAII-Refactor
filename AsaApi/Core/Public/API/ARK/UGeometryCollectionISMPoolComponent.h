@@ -12,8 +12,8 @@ public:
 	static UClass* StaticClass() { return AsaApi::ResolveClass("UGeometryCollectionISMPoolComponent"); }
 	static UClass* GetPrivateStaticClass() { return AsaApi::ResolveClass("UGeometryCollectionISMPoolComponent"); }
 
-	unsigned int& NextMeshGroupIdField() { return *GetNativePointerField<unsigned int*>(this, "UGeometryCollectionISMPoolComponent.NextMeshGroupId"); }
-	FGeometryCollectionISMPool& PoolField() { return *GetNativePointerField<FGeometryCollectionISMPool*>(this, "UGeometryCollectionISMPoolComponent.Pool"); }
-	void GetResourceSizeEx(FResourceSizeEx& CumulativeResourceSize) { NativeCall<void, FResourceSizeEx&>(this, "UGeometryCollectionISMPoolComponent.GetResourceSizeEx(FResourceSizeEx&)", CumulativeResourceSize); }
-	void TickComponent(float DeltaTime, ELevelTick TickType, FActorComponentTickFunction* ThisTickFunction) { NativeCall<void, float, ELevelTick, FActorComponentTickFunction*>(this, "UGeometryCollectionISMPoolComponent.TickComponent(float,ELevelTick,FActorComponentTickFunction*)", DeltaTime, TickType, ThisTickFunction); }
+	unsigned int& NextMeshGroupIdField() { return *GetNativePointerField<unsigned int*>(this, ASAAPI_CACHED_FIELD("UGeometryCollectionISMPoolComponent.NextMeshGroupId")); }
+	FGeometryCollectionISMPool& PoolField() { return *GetNativePointerField<FGeometryCollectionISMPool*>(this, ASAAPI_CACHED_FIELD("UGeometryCollectionISMPoolComponent.Pool")); }
+	void GetResourceSizeEx(FResourceSizeEx& CumulativeResourceSize) { NativeCall<void, FResourceSizeEx&>(this, ASAAPI_CACHED_FUNCTION("UGeometryCollectionISMPoolComponent.GetResourceSizeEx(FResourceSizeEx&)"), CumulativeResourceSize); }
+	void TickComponent(float DeltaTime, ELevelTick TickType, FActorComponentTickFunction* ThisTickFunction) { NativeCall<void, float, ELevelTick, FActorComponentTickFunction*>(this, ASAAPI_CACHED_FUNCTION("UGeometryCollectionISMPoolComponent.TickComponent(float,ELevelTick,FActorComponentTickFunction*)"), DeltaTime, TickType, ThisTickFunction); }
 };

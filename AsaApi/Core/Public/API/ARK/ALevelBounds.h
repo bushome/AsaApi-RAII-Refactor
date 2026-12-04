@@ -12,8 +12,8 @@ public:
 	static UClass* StaticClass() { return AsaApi::ResolveClass("ALevelBounds"); }
 	static UClass* GetPrivateStaticClass() { return AsaApi::ResolveClass("ALevelBounds"); }
 
-	bool& bAutoUpdateBoundsField() { return *GetNativePointerField<bool*>(this, "ALevelBounds.bAutoUpdateBounds"); }
-	void Tick(float DeltaTime) { NativeCall<void, float>(this, "ALevelBounds.Tick(float)", DeltaTime); }
-	void PostLoad() { NativeCall<void>(this, "ALevelBounds.PostLoad()"); }
-	bool IsLevelBoundsRelevant() { return NativeCall<bool>(this, "ALevelBounds.IsLevelBoundsRelevant()"); }
+	bool& bAutoUpdateBoundsField() { return *GetNativePointerField<bool*>(this, ASAAPI_CACHED_FIELD("ALevelBounds.bAutoUpdateBounds")); }
+	void Tick(float DeltaTime) { NativeCall<void, float>(this, ASAAPI_CACHED_FUNCTION("ALevelBounds.Tick(float)"), DeltaTime); }
+	void PostLoad() { NativeCall<void>(this, ASAAPI_CACHED_FUNCTION("ALevelBounds.PostLoad()")); }
+	bool IsLevelBoundsRelevant() { return NativeCall<bool>(this, ASAAPI_CACHED_FUNCTION("ALevelBounds.IsLevelBoundsRelevant()")); }
 };

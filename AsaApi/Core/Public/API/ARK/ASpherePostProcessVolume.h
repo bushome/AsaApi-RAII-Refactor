@@ -12,7 +12,7 @@ public:
 	static UClass* StaticClass() { return AsaApi::ResolveClass("ASpherePostProcessVolume"); }
 	static UClass* GetPrivateStaticClass() { return AsaApi::ResolveClass("ASpherePostProcessVolume"); }
 
-	float& SphereVolumeRadiusField() { return *GetNativePointerField<float*>(this, "ASpherePostProcessVolume.SphereVolumeRadius"); }
-	USphereComponent*& SphereComponentField() { return *GetNativePointerField<USphereComponent**>(this, "ASpherePostProcessVolume.SphereComponent"); }
-	bool EncompassesPoint(UE::Math::TVector<double>* Point, float SphereRadius, float* OutDistanceToPoint, float* MaxDistanceLimit) { if (!Point) throw std::invalid_argument("Null native value parameter"); return NativeCall<bool, UE :: Math :: TVector < double >, float, float *, float *>(this, "ASpherePostProcessVolume.EncompassesPoint(UE::Math::TVector<double>,float,float*,float*)", *Point, SphereRadius, OutDistanceToPoint, MaxDistanceLimit); }
+	float& SphereVolumeRadiusField() { return *GetNativePointerField<float*>(this, ASAAPI_CACHED_FIELD("ASpherePostProcessVolume.SphereVolumeRadius")); }
+	USphereComponent*& SphereComponentField() { return *GetNativePointerField<USphereComponent**>(this, ASAAPI_CACHED_FIELD("ASpherePostProcessVolume.SphereComponent")); }
+	bool EncompassesPoint(UE::Math::TVector<double>* Point, float SphereRadius, float* OutDistanceToPoint, float* MaxDistanceLimit) { if (!Point) throw std::invalid_argument("Null native value parameter"); return NativeCall<bool, UE :: Math :: TVector < double >, float, float *, float *>(this, ASAAPI_CACHED_FUNCTION("ASpherePostProcessVolume.EncompassesPoint(UE::Math::TVector<double>,float,float*,float*)"), *Point, SphereRadius, OutDistanceToPoint, MaxDistanceLimit); }
 };

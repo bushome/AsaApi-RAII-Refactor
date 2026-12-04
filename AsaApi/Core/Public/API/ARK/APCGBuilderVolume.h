@@ -12,5 +12,5 @@ public:
 	static UClass* StaticClass() { return AsaApi::ResolveClass("APCGBuilderVolume"); }
 	static UClass* GetPrivateStaticClass() { return AsaApi::ResolveClass("APCGBuilderVolume"); }
 
-	bool IsEditorOnly() { return NativeCall<bool>(this, "APCGBuilderVolume.IsEditorOnly()"); }
+	bool IsEditorOnly() { return NativeCall<bool>(this, ASAAPI_CACHED_FUNCTION("APCGBuilderVolume.IsEditorOnly()")); }
 };

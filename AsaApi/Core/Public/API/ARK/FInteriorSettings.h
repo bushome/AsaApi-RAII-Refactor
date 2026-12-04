@@ -16,16 +16,16 @@ public:
     float InteriorTime;
     float InteriorLPF;
     float InteriorLPFTime;
-    FInteriorSettings() { NativeCall<void>(this, "FInteriorSettings.FInteriorSettings()"); }
-    bool& bIsWorldSettingsField() { return *GetNativePointerField<bool*>(this, "FInteriorSettings.bIsWorldSettings"); }
-    float& ExteriorVolumeField() { return *GetNativePointerField<float*>(this, "FInteriorSettings.ExteriorVolume"); }
-    float& ExteriorTimeField() { return *GetNativePointerField<float*>(this, "FInteriorSettings.ExteriorTime"); }
-    float& ExteriorLPFField() { return *GetNativePointerField<float*>(this, "FInteriorSettings.ExteriorLPF"); }
-    float& ExteriorLPFTimeField() { return *GetNativePointerField<float*>(this, "FInteriorSettings.ExteriorLPFTime"); }
-    float& InteriorVolumeField() { return *GetNativePointerField<float*>(this, "FInteriorSettings.InteriorVolume"); }
-    float& InteriorTimeField() { return *GetNativePointerField<float*>(this, "FInteriorSettings.InteriorTime"); }
-    float& InteriorLPFField() { return *GetNativePointerField<float*>(this, "FInteriorSettings.InteriorLPF"); }
-    float& InteriorLPFTimeField() { return *GetNativePointerField<float*>(this, "FInteriorSettings.InteriorLPFTime"); }
+    FInteriorSettings() { NativeCall<void>(this, ASAAPI_CACHED_FUNCTION("FInteriorSettings.FInteriorSettings()")); }
+    bool& bIsWorldSettingsField() { return *GetNativePointerField<bool*>(this, ASAAPI_CACHED_FIELD("FInteriorSettings.bIsWorldSettings")); }
+    float& ExteriorVolumeField() { return *GetNativePointerField<float*>(this, ASAAPI_CACHED_FIELD("FInteriorSettings.ExteriorVolume")); }
+    float& ExteriorTimeField() { return *GetNativePointerField<float*>(this, ASAAPI_CACHED_FIELD("FInteriorSettings.ExteriorTime")); }
+    float& ExteriorLPFField() { return *GetNativePointerField<float*>(this, ASAAPI_CACHED_FIELD("FInteriorSettings.ExteriorLPF")); }
+    float& ExteriorLPFTimeField() { return *GetNativePointerField<float*>(this, ASAAPI_CACHED_FIELD("FInteriorSettings.ExteriorLPFTime")); }
+    float& InteriorVolumeField() { return *GetNativePointerField<float*>(this, ASAAPI_CACHED_FIELD("FInteriorSettings.InteriorVolume")); }
+    float& InteriorTimeField() { return *GetNativePointerField<float*>(this, ASAAPI_CACHED_FIELD("FInteriorSettings.InteriorTime")); }
+    float& InteriorLPFField() { return *GetNativePointerField<float*>(this, ASAAPI_CACHED_FIELD("FInteriorSettings.InteriorLPF")); }
+    float& InteriorLPFTimeField() { return *GetNativePointerField<float*>(this, ASAAPI_CACHED_FIELD("FInteriorSettings.InteriorLPFTime")); }
 };
 static_assert(sizeof(FInteriorSettings) == 36);
 static_assert(offsetof(FInteriorSettings, bIsWorldSettings) == 0);

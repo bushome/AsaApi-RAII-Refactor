@@ -12,20 +12,20 @@ public:
 	static UClass* StaticClass() { return AsaApi::ResolveClass("UPCGProceduralISMComponent"); }
 	static UClass* GetPrivateStaticClass() { return AsaApi::ResolveClass("UPCGProceduralISMComponent"); }
 
-	int& NumInstancesField() { return *GetNativePointerField<int*>(this, "UPCGProceduralISMComponent.NumInstances"); }
-	int& NumCustomDataFloatsField() { return *GetNativePointerField<int*>(this, "UPCGProceduralISMComponent.NumCustomDataFloats"); }
-	int& InstanceMinDrawDistanceField() { return *GetNativePointerField<int*>(this, "UPCGProceduralISMComponent.InstanceMinDrawDistance"); }
-	int& InstanceStartCullDistanceField() { return *GetNativePointerField<int*>(this, "UPCGProceduralISMComponent.InstanceStartCullDistance"); }
-	int& InstanceEndCullDistanceField() { return *GetNativePointerField<int*>(this, "UPCGProceduralISMComponent.InstanceEndCullDistance"); }
-	void PostLoad() { NativeCall<void>(this, "UPCGProceduralISMComponent.PostLoad()"); }
-	bool SupportsStaticLighting() { return NativeCall<bool>(this, "UPCGProceduralISMComponent.SupportsStaticLighting()"); }
-	bool IsNavigationRelevant() { return NativeCall<bool>(this, "UPCGProceduralISMComponent.IsNavigationRelevant()"); }
-	bool ShouldCreatePhysicsState() { return NativeCall<bool>(this, "UPCGProceduralISMComponent.ShouldCreatePhysicsState()"); }
-	bool GetMaterialStreamingData(int MaterialIndex, FPrimitiveMaterialInfo& MaterialData) { return NativeCall<bool, int, FPrimitiveMaterialInfo&>(this, "UPCGProceduralISMComponent.GetMaterialStreamingData(int,FPrimitiveMaterialInfo&)", MaterialIndex, MaterialData); }
-	bool IsHLODRelevant() { return NativeCall<bool>(this, "UPCGProceduralISMComponent.IsHLODRelevant()"); }
-	void GetSceneProxyDesc(FInstancedStaticMeshSceneProxyDesc& OutSceneProxyDesc) { NativeCall<void, FInstancedStaticMeshSceneProxyDesc&>(this, "UPCGProceduralISMComponent.GetSceneProxyDesc(FInstancedStaticMeshSceneProxyDesc&)", OutSceneProxyDesc); }
-	FPrimitiveSceneProxy* CreateSceneProxy() { return NativeCall<FPrimitiveSceneProxy*>(this, "UPCGProceduralISMComponent.CreateSceneProxy()"); }
-	void InitFromDescriptor(const FPCGProceduralISMComponentDescriptor& InDescriptor) { NativeCall<void, const FPCGProceduralISMComponentDescriptor&>(this, "UPCGProceduralISMComponent.InitFromDescriptor(FPCGProceduralISMComponentDescriptor&)", InDescriptor); }
-	void SetCullDistances(int InStartCullDistance, int InEndCullDistance) { NativeCall<void, int, int>(this, "UPCGProceduralISMComponent.SetCullDistances(int,int)", InStartCullDistance, InEndCullDistance); }
-	void ValidateComponentSetup() { NativeCall<void>(this, "UPCGProceduralISMComponent.ValidateComponentSetup()"); }
+	int& NumInstancesField() { return *GetNativePointerField<int*>(this, ASAAPI_CACHED_FIELD("UPCGProceduralISMComponent.NumInstances")); }
+	int& NumCustomDataFloatsField() { return *GetNativePointerField<int*>(this, ASAAPI_CACHED_FIELD("UPCGProceduralISMComponent.NumCustomDataFloats")); }
+	int& InstanceMinDrawDistanceField() { return *GetNativePointerField<int*>(this, ASAAPI_CACHED_FIELD("UPCGProceduralISMComponent.InstanceMinDrawDistance")); }
+	int& InstanceStartCullDistanceField() { return *GetNativePointerField<int*>(this, ASAAPI_CACHED_FIELD("UPCGProceduralISMComponent.InstanceStartCullDistance")); }
+	int& InstanceEndCullDistanceField() { return *GetNativePointerField<int*>(this, ASAAPI_CACHED_FIELD("UPCGProceduralISMComponent.InstanceEndCullDistance")); }
+	void PostLoad() { NativeCall<void>(this, ASAAPI_CACHED_FUNCTION("UPCGProceduralISMComponent.PostLoad()")); }
+	bool SupportsStaticLighting() { return NativeCall<bool>(this, ASAAPI_CACHED_FUNCTION("UPCGProceduralISMComponent.SupportsStaticLighting()")); }
+	bool IsNavigationRelevant() { return NativeCall<bool>(this, ASAAPI_CACHED_FUNCTION("UPCGProceduralISMComponent.IsNavigationRelevant()")); }
+	bool ShouldCreatePhysicsState() { return NativeCall<bool>(this, ASAAPI_CACHED_FUNCTION("UPCGProceduralISMComponent.ShouldCreatePhysicsState()")); }
+	bool GetMaterialStreamingData(int MaterialIndex, FPrimitiveMaterialInfo& MaterialData) { return NativeCall<bool, int, FPrimitiveMaterialInfo&>(this, ASAAPI_CACHED_FUNCTION("UPCGProceduralISMComponent.GetMaterialStreamingData(int,FPrimitiveMaterialInfo&)"), MaterialIndex, MaterialData); }
+	bool IsHLODRelevant() { return NativeCall<bool>(this, ASAAPI_CACHED_FUNCTION("UPCGProceduralISMComponent.IsHLODRelevant()")); }
+	void GetSceneProxyDesc(FInstancedStaticMeshSceneProxyDesc& OutSceneProxyDesc) { NativeCall<void, FInstancedStaticMeshSceneProxyDesc&>(this, ASAAPI_CACHED_FUNCTION("UPCGProceduralISMComponent.GetSceneProxyDesc(FInstancedStaticMeshSceneProxyDesc&)"), OutSceneProxyDesc); }
+	FPrimitiveSceneProxy* CreateSceneProxy() { return NativeCall<FPrimitiveSceneProxy*>(this, ASAAPI_CACHED_FUNCTION("UPCGProceduralISMComponent.CreateSceneProxy()")); }
+	void InitFromDescriptor(const FPCGProceduralISMComponentDescriptor& InDescriptor) { NativeCall<void, const FPCGProceduralISMComponentDescriptor&>(this, ASAAPI_CACHED_FUNCTION("UPCGProceduralISMComponent.InitFromDescriptor(FPCGProceduralISMComponentDescriptor&)"), InDescriptor); }
+	void SetCullDistances(int InStartCullDistance, int InEndCullDistance) { NativeCall<void, int, int>(this, ASAAPI_CACHED_FUNCTION("UPCGProceduralISMComponent.SetCullDistances(int,int)"), InStartCullDistance, InEndCullDistance); }
+	void ValidateComponentSetup() { NativeCall<void>(this, ASAAPI_CACHED_FUNCTION("UPCGProceduralISMComponent.ValidateComponentSetup()")); }
 };

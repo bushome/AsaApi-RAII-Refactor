@@ -15,10 +15,10 @@ public:
 
 
 
-	bool ShouldApplyItemSpoilingTimeMultipliers(UPrimalItem* anItem) { return NativeCall<bool, UPrimalItem*>(this, "UPrimalInventoryComponent_Market.ShouldApplyItemSpoilingTimeMultipliers(UPrimalItem*)", anItem); }
-	void OnRegister() { NativeCall<void>(this, "UPrimalInventoryComponent_Market.OnRegister()"); }
-	void RefreshDataListSellOrderOverlays(AShooterPlayerController* ForPC) { NativeCall<void, AShooterPlayerController*>(this, "UPrimalInventoryComponent_Market.RefreshDataListSellOrderOverlays(AShooterPlayerController*)", ForPC); }
-	void OnInventoryDataListRefreshed() { NativeCall<void>(this, "UPrimalInventoryComponent_Market.OnInventoryDataListRefreshed()"); }
+	bool ShouldApplyItemSpoilingTimeMultipliers(UPrimalItem* anItem) { return NativeCall<bool, UPrimalItem*>(this, ASAAPI_CACHED_FUNCTION("UPrimalInventoryComponent_Market.ShouldApplyItemSpoilingTimeMultipliers(UPrimalItem*)"), anItem); }
+	void OnRegister() { NativeCall<void>(this, ASAAPI_CACHED_FUNCTION("UPrimalInventoryComponent_Market.OnRegister()")); }
+	void RefreshDataListSellOrderOverlays(AShooterPlayerController* ForPC) { NativeCall<void, AShooterPlayerController*>(this, ASAAPI_CACHED_FUNCTION("UPrimalInventoryComponent_Market.RefreshDataListSellOrderOverlays(AShooterPlayerController*)"), ForPC); }
+	void OnInventoryDataListRefreshed() { NativeCall<void>(this, ASAAPI_CACHED_FUNCTION("UPrimalInventoryComponent_Market.OnInventoryDataListRefreshed()")); }
 
-	TWeakObjectPtr<APrimalStructureMarket, FWeakObjectPtr>& MyMarketField() { return *GetNativePointerField<TWeakObjectPtr<APrimalStructureMarket, FWeakObjectPtr>*>(this, "UPrimalInventoryComponent_Market.MyMarket"); }
+	TWeakObjectPtr<APrimalStructureMarket, FWeakObjectPtr>& MyMarketField() { return *GetNativePointerField<TWeakObjectPtr<APrimalStructureMarket, FWeakObjectPtr>*>(this, ASAAPI_CACHED_FIELD("UPrimalInventoryComponent_Market.MyMarket")); }
 };

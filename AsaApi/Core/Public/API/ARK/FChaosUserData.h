@@ -16,7 +16,7 @@ public:
     FChaosUserData(UPrimitiveComponent* InPayload)		:Type(EChaosUserDataType::PrimitiveComponent), Payload(InPayload) {}
     FChaosUserData(FKShapeElem* InPayload)				:Type(EChaosUserDataType::AggShape), Payload(InPayload) {}
     FChaosUserData(FCustomChaosPayload* InPayload)		:Type(EChaosUserDataType::CustomPayload), Payload(InPayload) {}
-    void*& PayloadField() { return *GetNativePointerField<void**>(this, "FChaosUserData.Payload"); }
+    void*& PayloadField() { return *GetNativePointerField<void**>(this, ASAAPI_CACHED_FIELD("FChaosUserData.Payload")); }
 };
 static_assert(sizeof(FChaosUserData) == 16);
 static_assert(offsetof(FChaosUserData, Type) == 0);

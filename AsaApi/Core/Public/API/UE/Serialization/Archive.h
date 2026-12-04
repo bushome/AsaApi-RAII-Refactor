@@ -112,7 +112,7 @@ public:
 	 */
 	void SetCriticalError()
 	{
-		NativeCall<void>(this, "FArchiveState.SetCriticalError()");
+		NativeCall<void>(this, ASAAPI_CACHED_FUNCTION("FArchiveState.SetCriticalError()"));
 	}
 
 	/**
@@ -2021,19 +2021,19 @@ private:
 	// Not inlined to keep ByteOrderSerialize(), small and fast.
 	FArchive& SerializeByteOrderSwapped(void* V, int32 Length)
 	{
-		return NativeCall<FArchive&, int32&>(this, "FArchive.SerializeByteOrderSwapped(void*,int)", Length);
+		return NativeCall<FArchive&, int32&>(this, ASAAPI_CACHED_FUNCTION("FArchive.SerializeByteOrderSwapped(void*,int)"), Length);
 	}
 	FArchive& SerializeByteOrderSwapped(uint16& Value)
 	{
-		return NativeCall<FArchive&, uint16&>(this, "FArchive.SerializeByteOrderSwapped(void*,int)", Value);
+		return NativeCall<FArchive&, uint16&>(this, ASAAPI_CACHED_FUNCTION("FArchive.SerializeByteOrderSwapped(void*,int)"), Value);
 	}
 	FArchive& SerializeByteOrderSwapped(uint32& Value)
 	{
-		return NativeCall<FArchive&, uint32&>(this, "FArchive.SerializeByteOrderSwapped(void*,int)", Value);
+		return NativeCall<FArchive&, uint32&>(this, ASAAPI_CACHED_FUNCTION("FArchive.SerializeByteOrderSwapped(void*,int)"), Value);
 	}
 	FArchive& SerializeByteOrderSwapped(uint64& Value)
 	{
-		return NativeCall<FArchive&, uint64&>(this, "FArchive.SerializeByteOrderSwapped(void*,int)", Value);
+		return NativeCall<FArchive&, uint64&>(this, ASAAPI_CACHED_FUNCTION("FArchive.SerializeByteOrderSwapped(void*,int)"), Value);
 	}
 #if PLATFORM_COMPILER_DISTINGUISHES_INT_AND_LONG
 	FArchive& SerializeByteOrderSwapped(unsigned long& Value)

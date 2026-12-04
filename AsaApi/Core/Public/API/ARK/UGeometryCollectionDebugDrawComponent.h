@@ -12,5 +12,5 @@ public:
 	static UClass* StaticClass() { return AsaApi::ResolveClass("UGeometryCollectionDebugDrawComponent"); }
 	static UClass* GetPrivateStaticClass() { return AsaApi::ResolveClass("UGeometryCollectionDebugDrawComponent"); }
 
-	UGeometryCollectionComponent*& GeometryCollectionComponentField() { return *GetNativePointerField<UGeometryCollectionComponent**>(this, "UGeometryCollectionDebugDrawComponent.GeometryCollectionComponent"); }
+	UGeometryCollectionComponent*& GeometryCollectionComponentField() { return *GetNativePointerField<UGeometryCollectionComponent**>(this, ASAAPI_CACHED_FIELD("UGeometryCollectionDebugDrawComponent.GeometryCollectionComponent")); }
 };

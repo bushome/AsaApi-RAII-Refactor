@@ -12,9 +12,9 @@ public:
 	static UClass* StaticClass() { return AsaApi::ResolveClass("ULakeCollisionComponent"); }
 	static UClass* GetPrivateStaticClass() { return AsaApi::ResolveClass("ULakeCollisionComponent"); }
 
-	UE::Math::TVector<double>& BoxExtentField() { return *GetNativePointerField<UE::Math::TVector<double>*>(this, "ULakeCollisionComponent.BoxExtent"); }
-	void UpdateBodySetup() { NativeCall<void>(this, "ULakeCollisionComponent.UpdateBodySetup()"); }
-	bool IsZeroExtent() { return NativeCall<bool>(this, "ULakeCollisionComponent.IsZeroExtent()"); }
-	bool DoCustomNavigableGeometryExport(FNavigableGeometryExport& GeomExport) { return NativeCall<bool, FNavigableGeometryExport&>(this, "ULakeCollisionComponent.DoCustomNavigableGeometryExport(FNavigableGeometryExport&)", GeomExport); }
-	UBodySetup* GetBodySetup() { return NativeCall<UBodySetup*>(this, "ULakeCollisionComponent.GetBodySetup()"); }
+	UE::Math::TVector<double>& BoxExtentField() { return *GetNativePointerField<UE::Math::TVector<double>*>(this, ASAAPI_CACHED_FIELD("ULakeCollisionComponent.BoxExtent")); }
+	void UpdateBodySetup() { NativeCall<void>(this, ASAAPI_CACHED_FUNCTION("ULakeCollisionComponent.UpdateBodySetup()")); }
+	bool IsZeroExtent() { return NativeCall<bool>(this, ASAAPI_CACHED_FUNCTION("ULakeCollisionComponent.IsZeroExtent()")); }
+	bool DoCustomNavigableGeometryExport(FNavigableGeometryExport& GeomExport) { return NativeCall<bool, FNavigableGeometryExport&>(this, ASAAPI_CACHED_FUNCTION("ULakeCollisionComponent.DoCustomNavigableGeometryExport(FNavigableGeometryExport&)"), GeomExport); }
+	UBodySetup* GetBodySetup() { return NativeCall<UBodySetup*>(this, ASAAPI_CACHED_FUNCTION("ULakeCollisionComponent.GetBodySetup()")); }
 };

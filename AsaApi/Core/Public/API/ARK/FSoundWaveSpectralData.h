@@ -11,9 +11,9 @@ public:
     float Magnitude = 0.0f;
     float NormalizedMagnitude = 0.0f;
     FSoundWaveSpectralData() = default;
-    float& FrequencyHzField() { return *GetNativePointerField<float*>(this, "FSoundWaveSpectralData.FrequencyHz"); }
-    float& MagnitudeField() { return *GetNativePointerField<float*>(this, "FSoundWaveSpectralData.Magnitude"); }
-    float& NormalizedMagnitudeField() { return *GetNativePointerField<float*>(this, "FSoundWaveSpectralData.NormalizedMagnitude"); }
+    float& FrequencyHzField() { return *GetNativePointerField<float*>(this, ASAAPI_CACHED_FIELD("FSoundWaveSpectralData.FrequencyHz")); }
+    float& MagnitudeField() { return *GetNativePointerField<float*>(this, ASAAPI_CACHED_FIELD("FSoundWaveSpectralData.Magnitude")); }
+    float& NormalizedMagnitudeField() { return *GetNativePointerField<float*>(this, ASAAPI_CACHED_FIELD("FSoundWaveSpectralData.NormalizedMagnitude")); }
 };
 static_assert(sizeof(FSoundWaveSpectralData) == 12);
 static_assert(offsetof(FSoundWaveSpectralData, FrequencyHz) == 0);

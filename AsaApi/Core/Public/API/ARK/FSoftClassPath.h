@@ -9,5 +9,5 @@ struct FSoftClassPath : FSoftObjectPath
 
 	// Functions
 
-	UClass* ResolveClass() const { return NativeCall<UClass*>(this, "FSoftClassPath.ResolveClass()"); }
+	UClass* ResolveClass() const { return NativeCall<UClass*>(this, ASAAPI_CACHED_FUNCTION("FSoftClassPath.ResolveClass()")); }
 };

@@ -12,5 +12,5 @@ public:
 	static UClass* StaticClass() { return AsaApi::ResolveClass("UTestItemWidget"); }
 	static UClass* GetPrivateStaticClass() { return AsaApi::ResolveClass("UTestItemWidget"); }
 
-	FString& ItemLabelNameField() { return *GetNativePointerField<FString*>(this, "UTestItemWidget.ItemLabelName"); }
+	FString& ItemLabelNameField() { return *GetNativePointerField<FString*>(this, ASAAPI_CACHED_FIELD("UTestItemWidget.ItemLabelName")); }
 };

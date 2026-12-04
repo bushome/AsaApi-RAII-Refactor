@@ -5,8 +5,8 @@ struct FItemMultiplier
 {
 	// Fields
 
-	TSubclassOf<UPrimalItem>& ItemClassField() { return *GetNativePointerField<TSubclassOf<UPrimalItem>*>(this, "FItemMultiplier.ItemClass"); }
-	float& ItemMultiplierField() { return *GetNativePointerField<float*>(this, "FItemMultiplier.ItemMultiplier"); }
+	TSubclassOf<UPrimalItem>& ItemClassField() { return *GetNativePointerField<TSubclassOf<UPrimalItem>*>(this, ASAAPI_CACHED_FIELD("FItemMultiplier.ItemClass")); }
+	float& ItemMultiplierField() { return *GetNativePointerField<float*>(this, ASAAPI_CACHED_FIELD("FItemMultiplier.ItemMultiplier")); }
 
 	// Bitfields
 

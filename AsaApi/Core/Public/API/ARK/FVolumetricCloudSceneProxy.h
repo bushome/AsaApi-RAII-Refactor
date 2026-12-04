@@ -33,37 +33,37 @@ public:
     float AerialPespectiveRayleighScatteringFadeDistance;
     UMaterialInterface * CloudVolumeMaterial = nullptr;
     FVolumetricCloudSceneProxy() = delete;
-    FVolumetricCloudSceneProxy(const UVolumetricCloudComponent* InComponent) { NativeCall<void, const UVolumetricCloudComponent *>(this, "FVolumetricCloudSceneProxy.FVolumetricCloudSceneProxy(UVolumetricCloudComponent*)", InComponent); }
-    ~FVolumetricCloudSceneProxy() { NativeCall<void>(this, "FVolumetricCloudSceneProxy.~FVolumetricCloudSceneProxy()"); }
+    FVolumetricCloudSceneProxy(const UVolumetricCloudComponent* InComponent) { NativeCall<void, const UVolumetricCloudComponent *>(this, ASAAPI_CACHED_FUNCTION("FVolumetricCloudSceneProxy.FVolumetricCloudSceneProxy(UVolumetricCloudComponent*)"), InComponent); }
+    ~FVolumetricCloudSceneProxy() { NativeCall<void>(this, ASAAPI_CACHED_FUNCTION("FVolumetricCloudSceneProxy.~FVolumetricCloudSceneProxy()")); }
     FVolumetricCloudSceneProxy(const FVolumetricCloudSceneProxy&) = delete;
     FVolumetricCloudSceneProxy& operator=(const FVolumetricCloudSceneProxy&) = delete;
     FVolumetricCloudSceneProxy(FVolumetricCloudSceneProxy&&) = delete;
     FVolumetricCloudSceneProxy& operator=(FVolumetricCloudSceneProxy&&) = delete;
-    FVolumetricCloudRenderSceneInfo*& RenderSceneInfoField() { return *GetNativePointerField<FVolumetricCloudRenderSceneInfo**>(this, "FVolumetricCloudSceneProxy.RenderSceneInfo"); }
-    float& LayerBottomAltitudeKmField() { return *GetNativePointerField<float*>(this, "FVolumetricCloudSceneProxy.LayerBottomAltitudeKm"); }
-    float& LayerHeightKmField() { return *GetNativePointerField<float*>(this, "FVolumetricCloudSceneProxy.LayerHeightKm"); }
-    float& TracingStartMaxDistanceField() { return *GetNativePointerField<float*>(this, "FVolumetricCloudSceneProxy.TracingStartMaxDistance"); }
-    float& TracingStartDistanceFromCameraField() { return *GetNativePointerField<float*>(this, "FVolumetricCloudSceneProxy.TracingStartDistanceFromCamera"); }
-    unsigned char& TracingMaxDistanceModeField() { return *GetNativePointerField<unsigned char*>(this, "FVolumetricCloudSceneProxy.TracingMaxDistanceMode"); }
-    float& TracingMaxDistanceField() { return *GetNativePointerField<float*>(this, "FVolumetricCloudSceneProxy.TracingMaxDistance"); }
-    float& PlanetRadiusKmField() { return *GetNativePointerField<float*>(this, "FVolumetricCloudSceneProxy.PlanetRadiusKm"); }
-    FColor& GroundAlbedoField() { return *GetNativePointerField<FColor*>(this, "FVolumetricCloudSceneProxy.GroundAlbedo"); }
-    bool& bUsePerSampleAtmosphericLightTransmittanceField() { return *GetNativePointerField<bool*>(this, "FVolumetricCloudSceneProxy.bUsePerSampleAtmosphericLightTransmittance"); }
-    bool& bHoldoutField() { return *GetNativePointerField<bool*>(this, "FVolumetricCloudSceneProxy.bHoldout"); }
-    bool& bRenderInMainPassField() { return *GetNativePointerField<bool*>(this, "FVolumetricCloudSceneProxy.bRenderInMainPass"); }
-    bool& bVisibleInRealTimeSkyCapturesField() { return *GetNativePointerField<bool*>(this, "FVolumetricCloudSceneProxy.bVisibleInRealTimeSkyCaptures"); }
-    float& SkyLightCloudBottomOcclusionField() { return *GetNativePointerField<float*>(this, "FVolumetricCloudSceneProxy.SkyLightCloudBottomOcclusion"); }
-    float& ViewSampleCountScaleField() { return *GetNativePointerField<float*>(this, "FVolumetricCloudSceneProxy.ViewSampleCountScale"); }
-    float& ReflectionViewSampleCountScaleField() { return *GetNativePointerField<float*>(this, "FVolumetricCloudSceneProxy.ReflectionViewSampleCountScale"); }
-    float& ShadowViewSampleCountScaleField() { return *GetNativePointerField<float*>(this, "FVolumetricCloudSceneProxy.ShadowViewSampleCountScale"); }
-    float& ShadowReflectionViewSampleCountScaleField() { return *GetNativePointerField<float*>(this, "FVolumetricCloudSceneProxy.ShadowReflectionViewSampleCountScale"); }
-    float& ShadowTracingDistanceField() { return *GetNativePointerField<float*>(this, "FVolumetricCloudSceneProxy.ShadowTracingDistance"); }
-    float& StopTracingTransmittanceThresholdField() { return *GetNativePointerField<float*>(this, "FVolumetricCloudSceneProxy.StopTracingTransmittanceThreshold"); }
-    float& AerialPespectiveMieScatteringStartDistanceField() { return *GetNativePointerField<float*>(this, "FVolumetricCloudSceneProxy.AerialPespectiveMieScatteringStartDistance"); }
-    float& AerialPespectiveMieScatteringFadeDistanceField() { return *GetNativePointerField<float*>(this, "FVolumetricCloudSceneProxy.AerialPespectiveMieScatteringFadeDistance"); }
-    float& AerialPespectiveRayleighScatteringStartDistanceField() { return *GetNativePointerField<float*>(this, "FVolumetricCloudSceneProxy.AerialPespectiveRayleighScatteringStartDistance"); }
-    float& AerialPespectiveRayleighScatteringFadeDistanceField() { return *GetNativePointerField<float*>(this, "FVolumetricCloudSceneProxy.AerialPespectiveRayleighScatteringFadeDistance"); }
-    UMaterialInterface*& CloudVolumeMaterialField() { return *GetNativePointerField<UMaterialInterface**>(this, "FVolumetricCloudSceneProxy.CloudVolumeMaterial"); }
+    FVolumetricCloudRenderSceneInfo*& RenderSceneInfoField() { return *GetNativePointerField<FVolumetricCloudRenderSceneInfo**>(this, ASAAPI_CACHED_FIELD("FVolumetricCloudSceneProxy.RenderSceneInfo")); }
+    float& LayerBottomAltitudeKmField() { return *GetNativePointerField<float*>(this, ASAAPI_CACHED_FIELD("FVolumetricCloudSceneProxy.LayerBottomAltitudeKm")); }
+    float& LayerHeightKmField() { return *GetNativePointerField<float*>(this, ASAAPI_CACHED_FIELD("FVolumetricCloudSceneProxy.LayerHeightKm")); }
+    float& TracingStartMaxDistanceField() { return *GetNativePointerField<float*>(this, ASAAPI_CACHED_FIELD("FVolumetricCloudSceneProxy.TracingStartMaxDistance")); }
+    float& TracingStartDistanceFromCameraField() { return *GetNativePointerField<float*>(this, ASAAPI_CACHED_FIELD("FVolumetricCloudSceneProxy.TracingStartDistanceFromCamera")); }
+    unsigned char& TracingMaxDistanceModeField() { return *GetNativePointerField<unsigned char*>(this, ASAAPI_CACHED_FIELD("FVolumetricCloudSceneProxy.TracingMaxDistanceMode")); }
+    float& TracingMaxDistanceField() { return *GetNativePointerField<float*>(this, ASAAPI_CACHED_FIELD("FVolumetricCloudSceneProxy.TracingMaxDistance")); }
+    float& PlanetRadiusKmField() { return *GetNativePointerField<float*>(this, ASAAPI_CACHED_FIELD("FVolumetricCloudSceneProxy.PlanetRadiusKm")); }
+    FColor& GroundAlbedoField() { return *GetNativePointerField<FColor*>(this, ASAAPI_CACHED_FIELD("FVolumetricCloudSceneProxy.GroundAlbedo")); }
+    bool& bUsePerSampleAtmosphericLightTransmittanceField() { return *GetNativePointerField<bool*>(this, ASAAPI_CACHED_FIELD("FVolumetricCloudSceneProxy.bUsePerSampleAtmosphericLightTransmittance")); }
+    bool& bHoldoutField() { return *GetNativePointerField<bool*>(this, ASAAPI_CACHED_FIELD("FVolumetricCloudSceneProxy.bHoldout")); }
+    bool& bRenderInMainPassField() { return *GetNativePointerField<bool*>(this, ASAAPI_CACHED_FIELD("FVolumetricCloudSceneProxy.bRenderInMainPass")); }
+    bool& bVisibleInRealTimeSkyCapturesField() { return *GetNativePointerField<bool*>(this, ASAAPI_CACHED_FIELD("FVolumetricCloudSceneProxy.bVisibleInRealTimeSkyCaptures")); }
+    float& SkyLightCloudBottomOcclusionField() { return *GetNativePointerField<float*>(this, ASAAPI_CACHED_FIELD("FVolumetricCloudSceneProxy.SkyLightCloudBottomOcclusion")); }
+    float& ViewSampleCountScaleField() { return *GetNativePointerField<float*>(this, ASAAPI_CACHED_FIELD("FVolumetricCloudSceneProxy.ViewSampleCountScale")); }
+    float& ReflectionViewSampleCountScaleField() { return *GetNativePointerField<float*>(this, ASAAPI_CACHED_FIELD("FVolumetricCloudSceneProxy.ReflectionViewSampleCountScale")); }
+    float& ShadowViewSampleCountScaleField() { return *GetNativePointerField<float*>(this, ASAAPI_CACHED_FIELD("FVolumetricCloudSceneProxy.ShadowViewSampleCountScale")); }
+    float& ShadowReflectionViewSampleCountScaleField() { return *GetNativePointerField<float*>(this, ASAAPI_CACHED_FIELD("FVolumetricCloudSceneProxy.ShadowReflectionViewSampleCountScale")); }
+    float& ShadowTracingDistanceField() { return *GetNativePointerField<float*>(this, ASAAPI_CACHED_FIELD("FVolumetricCloudSceneProxy.ShadowTracingDistance")); }
+    float& StopTracingTransmittanceThresholdField() { return *GetNativePointerField<float*>(this, ASAAPI_CACHED_FIELD("FVolumetricCloudSceneProxy.StopTracingTransmittanceThreshold")); }
+    float& AerialPespectiveMieScatteringStartDistanceField() { return *GetNativePointerField<float*>(this, ASAAPI_CACHED_FIELD("FVolumetricCloudSceneProxy.AerialPespectiveMieScatteringStartDistance")); }
+    float& AerialPespectiveMieScatteringFadeDistanceField() { return *GetNativePointerField<float*>(this, ASAAPI_CACHED_FIELD("FVolumetricCloudSceneProxy.AerialPespectiveMieScatteringFadeDistance")); }
+    float& AerialPespectiveRayleighScatteringStartDistanceField() { return *GetNativePointerField<float*>(this, ASAAPI_CACHED_FIELD("FVolumetricCloudSceneProxy.AerialPespectiveRayleighScatteringStartDistance")); }
+    float& AerialPespectiveRayleighScatteringFadeDistanceField() { return *GetNativePointerField<float*>(this, ASAAPI_CACHED_FIELD("FVolumetricCloudSceneProxy.AerialPespectiveRayleighScatteringFadeDistance")); }
+    UMaterialInterface*& CloudVolumeMaterialField() { return *GetNativePointerField<UMaterialInterface**>(this, ASAAPI_CACHED_FIELD("FVolumetricCloudSceneProxy.CloudVolumeMaterial")); }
 };
 static_assert(sizeof(FVolumetricCloudSceneProxy) == 96);
 static_assert(offsetof(FVolumetricCloudSceneProxy, RenderSceneInfo) == 0);

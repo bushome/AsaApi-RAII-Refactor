@@ -16,9 +16,9 @@ public:
 	, bPrevTargetValid(false)
 	{
 	}
-    float& PrevTargetField() { return *GetNativePointerField<float*>(this, "FFloatSpringState.PrevTarget"); }
-    float& VelocityField() { return *GetNativePointerField<float*>(this, "FFloatSpringState.Velocity"); }
-    bool& bPrevTargetValidField() { return *GetNativePointerField<bool*>(this, "FFloatSpringState.bPrevTargetValid"); }
+    float& PrevTargetField() { return *GetNativePointerField<float*>(this, ASAAPI_CACHED_FIELD("FFloatSpringState.PrevTarget")); }
+    float& VelocityField() { return *GetNativePointerField<float*>(this, ASAAPI_CACHED_FIELD("FFloatSpringState.Velocity")); }
+    bool& bPrevTargetValidField() { return *GetNativePointerField<bool*>(this, ASAAPI_CACHED_FIELD("FFloatSpringState.bPrevTargetValid")); }
 };
 static_assert(sizeof(FFloatSpringState) == 12);
 static_assert(offsetof(FFloatSpringState, PrevTarget) == 0);

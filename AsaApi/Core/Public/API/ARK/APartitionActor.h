@@ -11,6 +11,6 @@ public:
 	APartitionActor& operator=(const APartitionActor&) = delete;
 	static UClass* GetPrivateStaticClass() { return AsaApi::ResolveClass("APartitionActor"); }
 
-	static bool IsPartitioned(const APartitionActor* Actor) { return NativeCall<bool, const APartitionActor*>(nullptr, "APartitionActor.IsPartitioned(APartitionActor*)", Actor); }
+	static bool IsPartitioned(const APartitionActor* Actor) { return NativeCall<bool, const APartitionActor*>(nullptr, ASAAPI_CACHED_FUNCTION("APartitionActor.IsPartitioned(APartitionActor*)"), Actor); }
 	static UClass* StaticClass() { return AsaApi::ResolveClass("APartitionActor"); }
 };

@@ -12,5 +12,5 @@ public:
 	static UClass* StaticClass() { return AsaApi::ResolveClass("USmartObjectTestRenderingComponent"); }
 	static UClass* GetPrivateStaticClass() { return AsaApi::ResolveClass("USmartObjectTestRenderingComponent"); }
 
-	void PostInitProperties() { NativeCall<void>(this, "USmartObjectTestRenderingComponent.PostInitProperties()"); }
+	void PostInitProperties() { NativeCall<void>(this, ASAAPI_CACHED_FUNCTION("USmartObjectTestRenderingComponent.PostInitProperties()")); }
 };

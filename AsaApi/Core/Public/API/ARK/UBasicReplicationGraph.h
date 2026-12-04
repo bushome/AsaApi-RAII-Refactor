@@ -12,12 +12,12 @@ public:
 	static UClass* StaticClass() { return AsaApi::ResolveClass("UBasicReplicationGraph"); }
 	static UClass* GetPrivateStaticClass() { return AsaApi::ResolveClass("UBasicReplicationGraph"); }
 
-	void RouteRemoveNetworkActorToNodes(const FNewReplicatedActorInfo& ActorInfo) { NativeCall<void, const FNewReplicatedActorInfo&>(this, "UBasicReplicationGraph.RouteRemoveNetworkActorToNodes(FNewReplicatedActorInfo&)", ActorInfo); }
-	void InitGlobalGraphNodes() { NativeCall<void>(this, "UBasicReplicationGraph.InitGlobalGraphNodes()"); }
-	void InitConnectionGraphNodes(UNetReplicationGraphConnection* RepGraphConnection) { NativeCall<void, UNetReplicationGraphConnection*>(this, "UBasicReplicationGraph.InitConnectionGraphNodes(UNetReplicationGraphConnection*)", RepGraphConnection); }
-	void RouteRenameNetworkActorToNodes(const FRenamedReplicatedActorInfo& ActorInfo) { NativeCall<void, const FRenamedReplicatedActorInfo&>(this, "UBasicReplicationGraph.RouteRenameNetworkActorToNodes(FRenamedReplicatedActorInfo&)", ActorInfo); }
-	void RouteAddNetworkActorToNodes(const FNewReplicatedActorInfo& ActorInfo, FGlobalActorReplicationInfo& GlobalInfo) { NativeCall<void, const FNewReplicatedActorInfo&, FGlobalActorReplicationInfo&>(this, "UBasicReplicationGraph.RouteAddNetworkActorToNodes(FNewReplicatedActorInfo&,FGlobalActorReplicationInfo&)", ActorInfo, GlobalInfo); }
-	int ServerReplicateActors(float DeltaSeconds) { return NativeCall<int, float>(this, "UBasicReplicationGraph.ServerReplicateActors(float)", DeltaSeconds); }
-	UReplicationGraphNode_AlwaysRelevant_ForConnection* GetAlwaysRelevantNodeForConnection(UNetConnection* Connection) { return NativeCall<UReplicationGraphNode_AlwaysRelevant_ForConnection*, UNetConnection*>(this, "UBasicReplicationGraph.GetAlwaysRelevantNodeForConnection(UNetConnection*)", Connection); }
-	void InitGlobalActorClassSettings() { NativeCall<void>(this, "UBasicReplicationGraph.InitGlobalActorClassSettings()"); }
+	void RouteRemoveNetworkActorToNodes(const FNewReplicatedActorInfo& ActorInfo) { NativeCall<void, const FNewReplicatedActorInfo&>(this, ASAAPI_CACHED_FUNCTION("UBasicReplicationGraph.RouteRemoveNetworkActorToNodes(FNewReplicatedActorInfo&)"), ActorInfo); }
+	void InitGlobalGraphNodes() { NativeCall<void>(this, ASAAPI_CACHED_FUNCTION("UBasicReplicationGraph.InitGlobalGraphNodes()")); }
+	void InitConnectionGraphNodes(UNetReplicationGraphConnection* RepGraphConnection) { NativeCall<void, UNetReplicationGraphConnection*>(this, ASAAPI_CACHED_FUNCTION("UBasicReplicationGraph.InitConnectionGraphNodes(UNetReplicationGraphConnection*)"), RepGraphConnection); }
+	void RouteRenameNetworkActorToNodes(const FRenamedReplicatedActorInfo& ActorInfo) { NativeCall<void, const FRenamedReplicatedActorInfo&>(this, ASAAPI_CACHED_FUNCTION("UBasicReplicationGraph.RouteRenameNetworkActorToNodes(FRenamedReplicatedActorInfo&)"), ActorInfo); }
+	void RouteAddNetworkActorToNodes(const FNewReplicatedActorInfo& ActorInfo, FGlobalActorReplicationInfo& GlobalInfo) { NativeCall<void, const FNewReplicatedActorInfo&, FGlobalActorReplicationInfo&>(this, ASAAPI_CACHED_FUNCTION("UBasicReplicationGraph.RouteAddNetworkActorToNodes(FNewReplicatedActorInfo&,FGlobalActorReplicationInfo&)"), ActorInfo, GlobalInfo); }
+	int ServerReplicateActors(float DeltaSeconds) { return NativeCall<int, float>(this, ASAAPI_CACHED_FUNCTION("UBasicReplicationGraph.ServerReplicateActors(float)"), DeltaSeconds); }
+	UReplicationGraphNode_AlwaysRelevant_ForConnection* GetAlwaysRelevantNodeForConnection(UNetConnection* Connection) { return NativeCall<UReplicationGraphNode_AlwaysRelevant_ForConnection*, UNetConnection*>(this, ASAAPI_CACHED_FUNCTION("UBasicReplicationGraph.GetAlwaysRelevantNodeForConnection(UNetConnection*)"), Connection); }
+	void InitGlobalActorClassSettings() { NativeCall<void>(this, ASAAPI_CACHED_FUNCTION("UBasicReplicationGraph.InitGlobalActorClassSettings()")); }
 };

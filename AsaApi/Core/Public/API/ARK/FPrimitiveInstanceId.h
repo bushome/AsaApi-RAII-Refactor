@@ -9,7 +9,7 @@ struct FPrimitiveInstanceId
 public:
     int Id = INDEX_NONE;
     FPrimitiveInstanceId() = default;
-    int& IdField() { return *GetNativePointerField<int*>(this, "FPrimitiveInstanceId.Id"); }
+    int& IdField() { return *GetNativePointerField<int*>(this, ASAAPI_CACHED_FIELD("FPrimitiveInstanceId.Id")); }
 };
 static_assert(sizeof(FPrimitiveInstanceId) == 4);
 static_assert(offsetof(FPrimitiveInstanceId, Id) == 0);

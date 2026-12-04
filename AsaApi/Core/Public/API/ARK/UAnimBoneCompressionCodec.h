@@ -12,7 +12,7 @@ public:
 	UAnimBoneCompressionCodec& operator=(const UAnimBoneCompressionCodec&) = delete;
 	static UClass* StaticClass() { return AsaApi::ResolveClass("UAnimBoneCompressionCodec"); }
 	static UClass* GetPrivateStaticClass() { return AsaApi::ResolveClass("UAnimBoneCompressionCodec"); }
-	FString& DescriptionField() { return *GetNativePointerField<FString*>(this, "UAnimBoneCompressionCodec.Description"); }
-	FString* GetCodecDDCHandle(FString* result) { return NativeCall<FString*, FString*>(this, "UAnimBoneCompressionCodec.GetCodecDDCHandle()", result); }
-	UAnimBoneCompressionCodec* GetCodec(const FString& DDCHandle) { return NativeCall<UAnimBoneCompressionCodec*, const FString&>(this, "UAnimBoneCompressionCodec.GetCodec(FString&)", DDCHandle); }
+	FString& DescriptionField() { return *GetNativePointerField<FString*>(this, ASAAPI_CACHED_FIELD("UAnimBoneCompressionCodec.Description")); }
+	FString* GetCodecDDCHandle(FString* result) { return NativeCall<FString*, FString*>(this, ASAAPI_CACHED_FUNCTION("UAnimBoneCompressionCodec.GetCodecDDCHandle()"), result); }
+	UAnimBoneCompressionCodec* GetCodec(const FString& DDCHandle) { return NativeCall<UAnimBoneCompressionCodec*, const FString&>(this, ASAAPI_CACHED_FUNCTION("UAnimBoneCompressionCodec.GetCodec(FString&)"), DDCHandle); }
 };

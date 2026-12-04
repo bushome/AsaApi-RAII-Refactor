@@ -12,7 +12,7 @@ public:
 	static UClass* StaticClass() { return AsaApi::ResolveClass("UPrimalLevelInstanceSubsystem"); }
 	static UClass* GetPrivateStaticClass() { return AsaApi::ResolveClass("UPrimalLevelInstanceSubsystem"); }
 
-	void Deinitialize() { NativeCall<void>(this, "UPrimalLevelInstanceSubsystem.Deinitialize()"); }
-	void Initialize(FSubsystemCollectionBase& Collection) { NativeCall<void, FSubsystemCollectionBase&>(this, "UPrimalLevelInstanceSubsystem.Initialize(FSubsystemCollectionBase&)", Collection); }
-	bool DoesSupportWorldType(EWorldType::Type WorldType) { return NativeCall<bool, EWorldType::Type>(this, "UPrimalLevelInstanceSubsystem.DoesSupportWorldType(EWorldType::Type)", WorldType); }
+	void Deinitialize() { NativeCall<void>(this, ASAAPI_CACHED_FUNCTION("UPrimalLevelInstanceSubsystem.Deinitialize()")); }
+	void Initialize(FSubsystemCollectionBase& Collection) { NativeCall<void, FSubsystemCollectionBase&>(this, ASAAPI_CACHED_FUNCTION("UPrimalLevelInstanceSubsystem.Initialize(FSubsystemCollectionBase&)"), Collection); }
+	bool DoesSupportWorldType(EWorldType::Type WorldType) { return NativeCall<bool, EWorldType::Type>(this, ASAAPI_CACHED_FUNCTION("UPrimalLevelInstanceSubsystem.DoesSupportWorldType(EWorldType::Type)"), WorldType); }
 };

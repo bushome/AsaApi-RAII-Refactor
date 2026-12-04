@@ -12,5 +12,5 @@ public:
 	static UClass* StaticClass() { return AsaApi::ResolveClass("AParticleEventManager"); }
 	static UClass* GetPrivateStaticClass() { return AsaApi::ResolveClass("AParticleEventManager"); }
 
-	void EndPlay(EEndPlayReason::Type EndPlayReason) { NativeCall<void, EEndPlayReason::Type>(this, "AParticleEventManager.EndPlay(EEndPlayReason::Type)", EndPlayReason); }
+	void EndPlay(EEndPlayReason::Type EndPlayReason) { NativeCall<void, EEndPlayReason::Type>(this, ASAAPI_CACHED_FUNCTION("AParticleEventManager.EndPlay(EEndPlayReason::Type)"), EndPlayReason); }
 };

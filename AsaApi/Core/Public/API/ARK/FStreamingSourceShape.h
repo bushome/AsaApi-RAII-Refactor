@@ -23,13 +23,13 @@ public:
 	, Location(ForceInitToZero)
 	, Rotation(ForceInitToZero)
 	{}
-    bool& bUseGridLoadingRangeField() { return *GetNativePointerField<bool*>(this, "FStreamingSourceShape.bUseGridLoadingRange"); }
-    float& LoadingRangeScaleField() { return *GetNativePointerField<float*>(this, "FStreamingSourceShape.LoadingRangeScale"); }
-    float& RadiusField() { return *GetNativePointerField<float*>(this, "FStreamingSourceShape.Radius"); }
-    bool& bIsSectorField() { return *GetNativePointerField<bool*>(this, "FStreamingSourceShape.bIsSector"); }
-    float& SectorAngleField() { return *GetNativePointerField<float*>(this, "FStreamingSourceShape.SectorAngle"); }
-    UE::Math::TVector<double>& LocationField() { return *GetNativePointerField<UE::Math::TVector<double>*>(this, "FStreamingSourceShape.Location"); }
-    UE::Math::TRotator<double>& RotationField() { return *GetNativePointerField<UE::Math::TRotator<double>*>(this, "FStreamingSourceShape.Rotation"); }
+    bool& bUseGridLoadingRangeField() { return *GetNativePointerField<bool*>(this, ASAAPI_CACHED_FIELD("FStreamingSourceShape.bUseGridLoadingRange")); }
+    float& LoadingRangeScaleField() { return *GetNativePointerField<float*>(this, ASAAPI_CACHED_FIELD("FStreamingSourceShape.LoadingRangeScale")); }
+    float& RadiusField() { return *GetNativePointerField<float*>(this, ASAAPI_CACHED_FIELD("FStreamingSourceShape.Radius")); }
+    bool& bIsSectorField() { return *GetNativePointerField<bool*>(this, ASAAPI_CACHED_FIELD("FStreamingSourceShape.bIsSector")); }
+    float& SectorAngleField() { return *GetNativePointerField<float*>(this, ASAAPI_CACHED_FIELD("FStreamingSourceShape.SectorAngle")); }
+    UE::Math::TVector<double>& LocationField() { return *GetNativePointerField<UE::Math::TVector<double>*>(this, ASAAPI_CACHED_FIELD("FStreamingSourceShape.Location")); }
+    UE::Math::TRotator<double>& RotationField() { return *GetNativePointerField<UE::Math::TRotator<double>*>(this, ASAAPI_CACHED_FIELD("FStreamingSourceShape.Rotation")); }
 };
 static_assert(sizeof(FStreamingSourceShape) == 72);
 static_assert(offsetof(FStreamingSourceShape, bUseGridLoadingRange) == 0);

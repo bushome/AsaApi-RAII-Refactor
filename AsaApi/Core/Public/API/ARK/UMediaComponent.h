@@ -12,6 +12,6 @@ public:
 	static UClass* StaticClass() { return AsaApi::ResolveClass("UMediaComponent"); }
 	static UClass* GetPrivateStaticClass() { return AsaApi::ResolveClass("UMediaComponent"); }
 
-	void OnRegister() { NativeCall<void>(this, "UMediaComponent.OnRegister()"); }
-	UMediaPlayer* GetMediaPlayer() { return NativeCall<UMediaPlayer*>(this, "UMediaComponent.GetMediaPlayer()"); }
+	void OnRegister() { NativeCall<void>(this, ASAAPI_CACHED_FUNCTION("UMediaComponent.OnRegister()")); }
+	UMediaPlayer* GetMediaPlayer() { return NativeCall<UMediaPlayer*>(this, ASAAPI_CACHED_FUNCTION("UMediaComponent.GetMediaPlayer()")); }
 };

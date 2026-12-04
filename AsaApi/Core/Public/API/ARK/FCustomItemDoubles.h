@@ -6,7 +6,7 @@ struct FCustomItemDoubles
 	TArray<double> Doubles;
 	// Fields
 
-	TArray<double, TSizedDefaultAllocator<32> >& DoublesField() { return *GetNativePointerField<TArray<double, TSizedDefaultAllocator<32> >*>(this, "FCustomItemDoubles.Doubles"); }
+	TArray<double, TSizedDefaultAllocator<32> >& DoublesField() { return *GetNativePointerField<TArray<double, TSizedDefaultAllocator<32> >*>(this, ASAAPI_CACHED_FIELD("FCustomItemDoubles.Doubles")); }
 
 	// Bitfields
 

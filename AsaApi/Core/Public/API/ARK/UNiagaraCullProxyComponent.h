@@ -12,6 +12,6 @@ public:
 	static UClass* StaticClass() { return AsaApi::ResolveClass("UNiagaraCullProxyComponent"); }
 	static UClass* GetPrivateStaticClass() { return AsaApi::ResolveClass("UNiagaraCullProxyComponent"); }
 
-	FPrimitiveSceneProxy* CreateSceneProxy() { return NativeCall<FPrimitiveSceneProxy*>(this, "UNiagaraCullProxyComponent.CreateSceneProxy()"); }
-	void TickCullProxy() { NativeCall<void>(this, "UNiagaraCullProxyComponent.TickCullProxy()"); }
+	FPrimitiveSceneProxy* CreateSceneProxy() { return NativeCall<FPrimitiveSceneProxy*>(this, ASAAPI_CACHED_FUNCTION("UNiagaraCullProxyComponent.CreateSceneProxy()")); }
+	void TickCullProxy() { NativeCall<void>(this, ASAAPI_CACHED_FUNCTION("UNiagaraCullProxyComponent.TickCullProxy()")); }
 };

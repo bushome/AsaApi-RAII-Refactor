@@ -12,5 +12,5 @@ public:
 	static UClass* StaticClass() { return AsaApi::ResolveClass("ADirectionalInjectedLight"); }
 	static UClass* GetPrivateStaticClass() { return AsaApi::ResolveClass("ADirectionalInjectedLight"); }
 
-	void PostLoad() { NativeCall<void>(this, "ADirectionalInjectedLight.PostLoad()"); }
+	void PostLoad() { NativeCall<void>(this, ASAAPI_CACHED_FUNCTION("ADirectionalInjectedLight.PostLoad()")); }
 };

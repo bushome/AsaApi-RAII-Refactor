@@ -15,9 +15,9 @@ public:
 		, ShadowExponent(2.0f)
 		, bUseAreaShadowsForStationaryLight(false)
 	{ }
-    float& IndirectLightingSaturationField() { return *GetNativePointerField<float*>(this, "FLightmassLightSettings.IndirectLightingSaturation"); }
-    float& ShadowExponentField() { return *GetNativePointerField<float*>(this, "FLightmassLightSettings.ShadowExponent"); }
-    bool& bUseAreaShadowsForStationaryLightField() { return *GetNativePointerField<bool*>(this, "FLightmassLightSettings.bUseAreaShadowsForStationaryLight"); }
+    float& IndirectLightingSaturationField() { return *GetNativePointerField<float*>(this, ASAAPI_CACHED_FIELD("FLightmassLightSettings.IndirectLightingSaturation")); }
+    float& ShadowExponentField() { return *GetNativePointerField<float*>(this, ASAAPI_CACHED_FIELD("FLightmassLightSettings.ShadowExponent")); }
+    bool& bUseAreaShadowsForStationaryLightField() { return *GetNativePointerField<bool*>(this, ASAAPI_CACHED_FIELD("FLightmassLightSettings.bUseAreaShadowsForStationaryLight")); }
 };
 static_assert(sizeof(FLightmassLightSettings) == 12);
 static_assert(offsetof(FLightmassLightSettings, IndirectLightingSaturation) == 0);

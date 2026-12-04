@@ -12,5 +12,5 @@ public:
 	UAudioBus& operator=(const UAudioBus&) = delete;
 	static UClass* StaticClass() { return AsaApi::ResolveClass("UAudioBus"); }
 	static UClass* GetPrivateStaticClass() { return AsaApi::ResolveClass("UAudioBus"); }
-	void BeginDestroy() { NativeCall<void>(this, "UAudioBus.BeginDestroy()"); }
+	void BeginDestroy() { NativeCall<void>(this, ASAAPI_CACHED_FUNCTION("UAudioBus.BeginDestroy()")); }
 };

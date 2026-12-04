@@ -20,5 +20,5 @@ struct UPrimalAssetsBase : UObject
 
 	static UClass* GetPrivateStaticClass() { return AsaApi::ResolveClass("UPrimalAssetsBase"); }
 
-	FOnAssetLoadHitch& OnHitchedField() { return *GetNativePointerField<FOnAssetLoadHitch*>(this, "UPrimalAssetsBase.OnHitched"); }
+	FOnAssetLoadHitch& OnHitchedField() { return *GetNativePointerField<FOnAssetLoadHitch*>(this, ASAAPI_CACHED_FIELD("UPrimalAssetsBase.OnHitched")); }
 };

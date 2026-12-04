@@ -12,6 +12,6 @@ public:
 	static UClass* StaticClass() { return AsaApi::ResolveClass("UCustomMeshComponent"); }
 	static UClass* GetPrivateStaticClass() { return AsaApi::ResolveClass("UCustomMeshComponent"); }
 
-	int GetNumMaterials() { return NativeCall<int>(this, "UCustomMeshComponent.GetNumMaterials()"); }
-	FPrimitiveSceneProxy* CreateSceneProxy() { return NativeCall<FPrimitiveSceneProxy*>(this, "UCustomMeshComponent.CreateSceneProxy()"); }
+	int GetNumMaterials() { return NativeCall<int>(this, ASAAPI_CACHED_FUNCTION("UCustomMeshComponent.GetNumMaterials()")); }
+	FPrimitiveSceneProxy* CreateSceneProxy() { return NativeCall<FPrimitiveSceneProxy*>(this, ASAAPI_CACHED_FUNCTION("UCustomMeshComponent.CreateSceneProxy()")); }
 };

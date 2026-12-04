@@ -12,5 +12,5 @@ public:
 	static UClass* StaticClass() { return AsaApi::ResolveClass("UCameraProxyMeshComponent"); }
 	static UClass* GetPrivateStaticClass() { return AsaApi::ResolveClass("UCameraProxyMeshComponent"); }
 
-	FPrimitiveSceneProxy* CreateSceneProxy() { return NativeCall<FPrimitiveSceneProxy*>(this, "UCameraProxyMeshComponent.CreateSceneProxy()"); }
+	FPrimitiveSceneProxy* CreateSceneProxy() { return NativeCall<FPrimitiveSceneProxy*>(this, ASAAPI_CACHED_FUNCTION("UCameraProxyMeshComponent.CreateSceneProxy()")); }
 };

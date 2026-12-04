@@ -12,7 +12,7 @@ public:
 	UMeshDeformerInstance& operator=(const UMeshDeformerInstance&) = delete;
 	static UClass* StaticClass() { return AsaApi::ResolveClass("UMeshDeformerInstance"); }
 	static UClass* GetPrivateStaticClass() { return AsaApi::ResolveClass("UMeshDeformerInstance"); }
-	UMeshDeformerInstance* GetInstanceForSourceDeformer() { return NativeCall<UMeshDeformerInstance*>(this, "UMeshDeformerInstance.GetInstanceForSourceDeformer()"); }
-	void ReleaseResources() { NativeCall<void>(this, "UMeshDeformerInstance.ReleaseResources()"); }
-	void AllocateResources() { NativeCall<void>(this, "UMeshDeformerInstance.AllocateResources()"); }
+	UMeshDeformerInstance* GetInstanceForSourceDeformer() { return NativeCall<UMeshDeformerInstance*>(this, ASAAPI_CACHED_FUNCTION("UMeshDeformerInstance.GetInstanceForSourceDeformer()")); }
+	void ReleaseResources() { NativeCall<void>(this, ASAAPI_CACHED_FUNCTION("UMeshDeformerInstance.ReleaseResources()")); }
+	void AllocateResources() { NativeCall<void>(this, ASAAPI_CACHED_FUNCTION("UMeshDeformerInstance.AllocateResources()")); }
 };

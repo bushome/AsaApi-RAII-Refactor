@@ -5,9 +5,9 @@ struct FDinoSaddleStruct
 {
 	// Fields
 
-	USkeletalMeshComponent*& SaddleField() { return *GetNativePointerField<USkeletalMeshComponent**>(this, "FDinoSaddleStruct.Saddle"); }
-	USkeletalMesh*& SkeletalMeshField() { return *GetNativePointerField<USkeletalMesh**>(this, "FDinoSaddleStruct.SkeletalMesh"); }
-	FItemNetID& itemIdField() { return *GetNativePointerField<FItemNetID*>(this, "FDinoSaddleStruct.itemId"); }
+	USkeletalMeshComponent*& SaddleField() { return *GetNativePointerField<USkeletalMeshComponent**>(this, ASAAPI_CACHED_FIELD("FDinoSaddleStruct.Saddle")); }
+	USkeletalMesh*& SkeletalMeshField() { return *GetNativePointerField<USkeletalMesh**>(this, ASAAPI_CACHED_FIELD("FDinoSaddleStruct.SkeletalMesh")); }
+	FItemNetID& itemIdField() { return *GetNativePointerField<FItemNetID*>(this, ASAAPI_CACHED_FIELD("FDinoSaddleStruct.itemId")); }
 
 	// Bitfields
 

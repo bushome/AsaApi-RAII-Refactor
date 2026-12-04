@@ -12,5 +12,5 @@ public:
 	static UClass* StaticClass() { return AsaApi::ResolveClass("ASaveGameActorTickable"); }
 	static UClass* GetPrivateStaticClass() { return AsaApi::ResolveClass("ASaveGameActorTickable"); }
 
-	void BeginPlay() { NativeCall<void>(this, "ASaveGameActorTickable.BeginPlay()"); }
+	void BeginPlay() { NativeCall<void>(this, ASAAPI_CACHED_FUNCTION("ASaveGameActorTickable.BeginPlay()")); }
 };

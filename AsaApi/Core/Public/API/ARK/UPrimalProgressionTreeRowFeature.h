@@ -12,5 +12,5 @@ public:
 	static UClass* StaticClass() { return AsaApi::ResolveClass("UPrimalProgressionTreeRowFeature"); }
 	static UClass* GetPrivateStaticClass() { return AsaApi::ResolveClass("UPrimalProgressionTreeRowFeature"); }
 
-	int GetNodeRow(FName NodeID) { return NativeCall<int, FName>(this, "UPrimalProgressionTreeRowFeature.GetNodeRow(FName)", NodeID); }
+	int GetNodeRow(FName NodeID) { return NativeCall<int, FName>(this, ASAAPI_CACHED_FUNCTION("UPrimalProgressionTreeRowFeature.GetNodeRow(FName)"), NodeID); }
 };

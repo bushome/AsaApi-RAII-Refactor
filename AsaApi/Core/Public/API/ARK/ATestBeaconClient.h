@@ -12,10 +12,10 @@ public:
 	static UClass* StaticClass() { return AsaApi::ResolveClass("ATestBeaconClient"); }
 	static UClass* GetPrivateStaticClass() { return AsaApi::ResolveClass("ATestBeaconClient"); }
 
-	void OnFailure() { NativeCall<void>(this, "ATestBeaconClient.OnFailure()"); }
-	void ClientPing_Implementation() { NativeCall<void>(this, "ATestBeaconClient.ClientPing_Implementation()"); }
-	void ServerPong_Implementation() { NativeCall<void>(this, "ATestBeaconClient.ServerPong_Implementation()"); }
-	void ClientPing() { NativeCall<void>(this, "ATestBeaconClient.ClientPing()"); }
-	void ServerPong() { NativeCall<void>(this, "ATestBeaconClient.ServerPong()"); }
-	bool ServerPong_Validate() { return NativeCall<bool>(this, "ATestBeaconClient.ServerPong_Validate()"); }
+	void OnFailure() { NativeCall<void>(this, ASAAPI_CACHED_FUNCTION("ATestBeaconClient.OnFailure()")); }
+	void ClientPing_Implementation() { NativeCall<void>(this, ASAAPI_CACHED_FUNCTION("ATestBeaconClient.ClientPing_Implementation()")); }
+	void ServerPong_Implementation() { NativeCall<void>(this, ASAAPI_CACHED_FUNCTION("ATestBeaconClient.ServerPong_Implementation()")); }
+	void ClientPing() { NativeCall<void>(this, ASAAPI_CACHED_FUNCTION("ATestBeaconClient.ClientPing()")); }
+	void ServerPong() { NativeCall<void>(this, ASAAPI_CACHED_FUNCTION("ATestBeaconClient.ServerPong()")); }
+	bool ServerPong_Validate() { return NativeCall<bool>(this, ASAAPI_CACHED_FUNCTION("ATestBeaconClient.ServerPong_Validate()")); }
 };

@@ -12,13 +12,13 @@ public:
 	static UClass* StaticClass() { return AsaApi::ResolveClass("UISMPoolDebugDrawComponent"); }
 	static UClass* GetPrivateStaticClass() { return AsaApi::ResolveClass("UISMPoolDebugDrawComponent"); }
 
-	bool& bShowGlobalStatsField() { return *GetNativePointerField<bool*>(this, "UISMPoolDebugDrawComponent.bShowGlobalStats"); }
-	bool& bShowStatsField() { return *GetNativePointerField<bool*>(this, "UISMPoolDebugDrawComponent.bShowStats"); }
-	bool& bShowBoundsField() { return *GetNativePointerField<bool*>(this, "UISMPoolDebugDrawComponent.bShowBounds"); }
-	float& SelectTimerField() { return *GetNativePointerField<float*>(this, "UISMPoolDebugDrawComponent.SelectTimer"); }
-	void BeginPlay() { NativeCall<void>(this, "UISMPoolDebugDrawComponent.BeginPlay()"); }
-	void UpdateTickEnabled() { NativeCall<void>(this, "UISMPoolDebugDrawComponent.UpdateTickEnabled()"); }
-	static void UpdateAllTickEnabled() { NativeCall<void>(nullptr, "UISMPoolDebugDrawComponent.UpdateAllTickEnabled()"); }
-	void EndPlay(EEndPlayReason::Type EndPlayReason) { NativeCall<void, EEndPlayReason::Type>(this, "UISMPoolDebugDrawComponent.EndPlay(EEndPlayReason::Type)", EndPlayReason); }
-	void TickComponent(float DeltaTime, ELevelTick TickType, FActorComponentTickFunction* ThisTickFunction) { NativeCall<void, float, ELevelTick, FActorComponentTickFunction*>(this, "UISMPoolDebugDrawComponent.TickComponent(float,ELevelTick,FActorComponentTickFunction*)", DeltaTime, TickType, ThisTickFunction); }
+	bool& bShowGlobalStatsField() { return *GetNativePointerField<bool*>(this, ASAAPI_CACHED_FIELD("UISMPoolDebugDrawComponent.bShowGlobalStats")); }
+	bool& bShowStatsField() { return *GetNativePointerField<bool*>(this, ASAAPI_CACHED_FIELD("UISMPoolDebugDrawComponent.bShowStats")); }
+	bool& bShowBoundsField() { return *GetNativePointerField<bool*>(this, ASAAPI_CACHED_FIELD("UISMPoolDebugDrawComponent.bShowBounds")); }
+	float& SelectTimerField() { return *GetNativePointerField<float*>(this, ASAAPI_CACHED_FIELD("UISMPoolDebugDrawComponent.SelectTimer")); }
+	void BeginPlay() { NativeCall<void>(this, ASAAPI_CACHED_FUNCTION("UISMPoolDebugDrawComponent.BeginPlay()")); }
+	void UpdateTickEnabled() { NativeCall<void>(this, ASAAPI_CACHED_FUNCTION("UISMPoolDebugDrawComponent.UpdateTickEnabled()")); }
+	static void UpdateAllTickEnabled() { NativeCall<void>(nullptr, ASAAPI_CACHED_FUNCTION("UISMPoolDebugDrawComponent.UpdateAllTickEnabled()")); }
+	void EndPlay(EEndPlayReason::Type EndPlayReason) { NativeCall<void, EEndPlayReason::Type>(this, ASAAPI_CACHED_FUNCTION("UISMPoolDebugDrawComponent.EndPlay(EEndPlayReason::Type)"), EndPlayReason); }
+	void TickComponent(float DeltaTime, ELevelTick TickType, FActorComponentTickFunction* ThisTickFunction) { NativeCall<void, float, ELevelTick, FActorComponentTickFunction*>(this, ASAAPI_CACHED_FUNCTION("UISMPoolDebugDrawComponent.TickComponent(float,ELevelTick,FActorComponentTickFunction*)"), DeltaTime, TickType, ThisTickFunction); }
 };

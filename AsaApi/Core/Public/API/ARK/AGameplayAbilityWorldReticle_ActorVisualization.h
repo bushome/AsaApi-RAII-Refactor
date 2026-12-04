@@ -12,6 +12,6 @@ public:
 	static UClass* StaticClass() { return AsaApi::ResolveClass("AGameplayAbilityWorldReticle_ActorVisualization"); }
 	static UClass* GetPrivateStaticClass() { return AsaApi::ResolveClass("AGameplayAbilityWorldReticle_ActorVisualization"); }
 
-	void InitializeReticleVisualizationInformation(AGameplayAbilityTargetActor* InTargetingActor, AActor* VisualizationActor, UMaterialInterface* VisualizationMaterial) { NativeCall<void, AGameplayAbilityTargetActor*, AActor*, UMaterialInterface*>(this, "AGameplayAbilityWorldReticle_ActorVisualization.InitializeReticleVisualizationInformation(AGameplayAbilityTargetActor*,AActor*,UMaterialInterface*)", InTargetingActor, VisualizationActor, VisualizationMaterial); }
-	void EndPlay(EEndPlayReason::Type EndPlayReason) { NativeCall<void, EEndPlayReason::Type>(this, "AGameplayAbilityWorldReticle_ActorVisualization.EndPlay(EEndPlayReason::Type)", EndPlayReason); }
+	void InitializeReticleVisualizationInformation(AGameplayAbilityTargetActor* InTargetingActor, AActor* VisualizationActor, UMaterialInterface* VisualizationMaterial) { NativeCall<void, AGameplayAbilityTargetActor*, AActor*, UMaterialInterface*>(this, ASAAPI_CACHED_FUNCTION("AGameplayAbilityWorldReticle_ActorVisualization.InitializeReticleVisualizationInformation(AGameplayAbilityTargetActor*,AActor*,UMaterialInterface*)"), InTargetingActor, VisualizationActor, VisualizationMaterial); }
+	void EndPlay(EEndPlayReason::Type EndPlayReason) { NativeCall<void, EEndPlayReason::Type>(this, ASAAPI_CACHED_FUNCTION("AGameplayAbilityWorldReticle_ActorVisualization.EndPlay(EEndPlayReason::Type)"), EndPlayReason); }
 };

@@ -10,8 +10,8 @@ public:
     UInstancedStaticMeshComponent * ISMComponent = nullptr;
     int InstanceIndex = INDEX_NONE;
     FSMInstanceId() = default;
-    UInstancedStaticMeshComponent*& ISMComponentField() { return *GetNativePointerField<UInstancedStaticMeshComponent**>(this, "FSMInstanceId.ISMComponent"); }
-    int& InstanceIndexField() { return *GetNativePointerField<int*>(this, "FSMInstanceId.InstanceIndex"); }
+    UInstancedStaticMeshComponent*& ISMComponentField() { return *GetNativePointerField<UInstancedStaticMeshComponent**>(this, ASAAPI_CACHED_FIELD("FSMInstanceId.ISMComponent")); }
+    int& InstanceIndexField() { return *GetNativePointerField<int*>(this, ASAAPI_CACHED_FIELD("FSMInstanceId.InstanceIndex")); }
 };
 static_assert(sizeof(FSMInstanceId) == 16);
 static_assert(offsetof(FSMInstanceId, ISMComponent) == 0);

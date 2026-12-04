@@ -12,7 +12,7 @@ public:
 	static UClass* StaticClass() { return AsaApi::ResolveClass("UPlaneReflectionCaptureComponent"); }
 	static UClass* GetPrivateStaticClass() { return AsaApi::ResolveClass("UPlaneReflectionCaptureComponent"); }
 
-	float& InfluenceRadiusScaleField() { return *GetNativePointerField<float*>(this, "UPlaneReflectionCaptureComponent.InfluenceRadiusScale"); }
-	void UpdatePreviewShape() { NativeCall<void>(this, "UPlaneReflectionCaptureComponent.UpdatePreviewShape()"); }
-	float GetInfluenceBoundingRadius() { return NativeCall<float>(this, "UPlaneReflectionCaptureComponent.GetInfluenceBoundingRadius()"); }
+	float& InfluenceRadiusScaleField() { return *GetNativePointerField<float*>(this, ASAAPI_CACHED_FIELD("UPlaneReflectionCaptureComponent.InfluenceRadiusScale")); }
+	void UpdatePreviewShape() { NativeCall<void>(this, ASAAPI_CACHED_FUNCTION("UPlaneReflectionCaptureComponent.UpdatePreviewShape()")); }
+	float GetInfluenceBoundingRadius() { return NativeCall<float>(this, ASAAPI_CACHED_FUNCTION("UPlaneReflectionCaptureComponent.GetInfluenceBoundingRadius()")); }
 };

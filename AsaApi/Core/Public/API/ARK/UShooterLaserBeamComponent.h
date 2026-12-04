@@ -12,9 +12,9 @@ public:
 	static UClass* StaticClass() { return AsaApi::ResolveClass("UShooterLaserBeamComponent"); }
 	static UClass* GetPrivateStaticClass() { return AsaApi::ResolveClass("UShooterLaserBeamComponent"); }
 
-	bool& bIsOwnerWeaponField() { return *GetNativePointerField<bool*>(this, "UShooterLaserBeamComponent.bIsOwnerWeapon"); }
-	float& LaserBeamRangeField() { return *GetNativePointerField<float*>(this, "UShooterLaserBeamComponent.LaserBeamRange"); }
-	double& LastHiddenTimeField() { return *GetNativePointerField<double*>(this, "UShooterLaserBeamComponent.LastHiddenTime"); }
-	void TickComponent(float DeltaTime, ELevelTick TickType, FActorComponentTickFunction* ThisTickFunction) { NativeCall<void, float, ELevelTick, FActorComponentTickFunction*>(this, "UShooterLaserBeamComponent.TickComponent(float,ELevelTick,FActorComponentTickFunction*)", DeltaTime, TickType, ThisTickFunction); }
-	void InitializeComponent() { NativeCall<void>(this, "UShooterLaserBeamComponent.InitializeComponent()"); }
+	bool& bIsOwnerWeaponField() { return *GetNativePointerField<bool*>(this, ASAAPI_CACHED_FIELD("UShooterLaserBeamComponent.bIsOwnerWeapon")); }
+	float& LaserBeamRangeField() { return *GetNativePointerField<float*>(this, ASAAPI_CACHED_FIELD("UShooterLaserBeamComponent.LaserBeamRange")); }
+	double& LastHiddenTimeField() { return *GetNativePointerField<double*>(this, ASAAPI_CACHED_FIELD("UShooterLaserBeamComponent.LastHiddenTime")); }
+	void TickComponent(float DeltaTime, ELevelTick TickType, FActorComponentTickFunction* ThisTickFunction) { NativeCall<void, float, ELevelTick, FActorComponentTickFunction*>(this, ASAAPI_CACHED_FUNCTION("UShooterLaserBeamComponent.TickComponent(float,ELevelTick,FActorComponentTickFunction*)"), DeltaTime, TickType, ThisTickFunction); }
+	void InitializeComponent() { NativeCall<void>(this, ASAAPI_CACHED_FUNCTION("UShooterLaserBeamComponent.InitializeComponent()")); }
 };

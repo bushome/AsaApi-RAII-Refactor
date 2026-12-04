@@ -9,8 +9,8 @@ struct FNetLevelVisibilityTransactionId
 public:
     unsigned int Data;
     FNetLevelVisibilityTransactionId() = delete;
-    unsigned int& DataField() { return *GetNativePointerField<unsigned int*>(this, "FNetLevelVisibilityTransactionId.Data"); }
-    bool NetSerialize(FArchive& Ar, UPackageMap* PackageMap, bool& bOutSuccess) { return NativeCall<bool, FArchive&, UPackageMap*, bool&>(this, "FNetLevelVisibilityTransactionId.NetSerialize(FArchive&,UPackageMap*,bool&)", Ar, PackageMap, bOutSuccess); }
+    unsigned int& DataField() { return *GetNativePointerField<unsigned int*>(this, ASAAPI_CACHED_FIELD("FNetLevelVisibilityTransactionId.Data")); }
+    bool NetSerialize(FArchive& Ar, UPackageMap* PackageMap, bool& bOutSuccess) { return NativeCall<bool, FArchive&, UPackageMap*, bool&>(this, ASAAPI_CACHED_FUNCTION("FNetLevelVisibilityTransactionId.NetSerialize(FArchive&,UPackageMap*,bool&)"), Ar, PackageMap, bOutSuccess); }
 };
 static_assert(sizeof(FNetLevelVisibilityTransactionId) == 4);
 static_assert(offsetof(FNetLevelVisibilityTransactionId, Data) == 0);

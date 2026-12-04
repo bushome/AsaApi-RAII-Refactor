@@ -14,12 +14,12 @@ public:
     bool bAnyMaterialHasPerInstanceCustomData = false;
     bool bAnyMaterialHasPerInstanceRandom = false;
     FPrimitiveMaterialPropertyDescriptor() = default;
-    UE::Math::TVector2<float>& MinMaxMaterialDisplacementField() { return *GetNativePointerField<UE::Math::TVector2<float>*>(this, "FPrimitiveMaterialPropertyDescriptor.MinMaxMaterialDisplacement"); }
-    float& MaxWorldPositionOffsetDisplacementField() { return *GetNativePointerField<float*>(this, "FPrimitiveMaterialPropertyDescriptor.MaxWorldPositionOffsetDisplacement"); }
-    bool& bAnyMaterialHasWorldPositionOffsetField() { return *GetNativePointerField<bool*>(this, "FPrimitiveMaterialPropertyDescriptor.bAnyMaterialHasWorldPositionOffset"); }
-    bool& bAnyMaterialHasPixelAnimationField() { return *GetNativePointerField<bool*>(this, "FPrimitiveMaterialPropertyDescriptor.bAnyMaterialHasPixelAnimation"); }
-    bool& bAnyMaterialHasPerInstanceCustomDataField() { return *GetNativePointerField<bool*>(this, "FPrimitiveMaterialPropertyDescriptor.bAnyMaterialHasPerInstanceCustomData"); }
-    bool& bAnyMaterialHasPerInstanceRandomField() { return *GetNativePointerField<bool*>(this, "FPrimitiveMaterialPropertyDescriptor.bAnyMaterialHasPerInstanceRandom"); }
+    UE::Math::TVector2<float>& MinMaxMaterialDisplacementField() { return *GetNativePointerField<UE::Math::TVector2<float>*>(this, ASAAPI_CACHED_FIELD("FPrimitiveMaterialPropertyDescriptor.MinMaxMaterialDisplacement")); }
+    float& MaxWorldPositionOffsetDisplacementField() { return *GetNativePointerField<float*>(this, ASAAPI_CACHED_FIELD("FPrimitiveMaterialPropertyDescriptor.MaxWorldPositionOffsetDisplacement")); }
+    bool& bAnyMaterialHasWorldPositionOffsetField() { return *GetNativePointerField<bool*>(this, ASAAPI_CACHED_FIELD("FPrimitiveMaterialPropertyDescriptor.bAnyMaterialHasWorldPositionOffset")); }
+    bool& bAnyMaterialHasPixelAnimationField() { return *GetNativePointerField<bool*>(this, ASAAPI_CACHED_FIELD("FPrimitiveMaterialPropertyDescriptor.bAnyMaterialHasPixelAnimation")); }
+    bool& bAnyMaterialHasPerInstanceCustomDataField() { return *GetNativePointerField<bool*>(this, ASAAPI_CACHED_FIELD("FPrimitiveMaterialPropertyDescriptor.bAnyMaterialHasPerInstanceCustomData")); }
+    bool& bAnyMaterialHasPerInstanceRandomField() { return *GetNativePointerField<bool*>(this, ASAAPI_CACHED_FIELD("FPrimitiveMaterialPropertyDescriptor.bAnyMaterialHasPerInstanceRandom")); }
 };
 static_assert(sizeof(FPrimitiveMaterialPropertyDescriptor) == 16);
 static_assert(offsetof(FPrimitiveMaterialPropertyDescriptor, MinMaxMaterialDisplacement) == 0);

@@ -12,5 +12,5 @@ public:
 	static UClass* StaticClass() { return AsaApi::ResolveClass("AIntervalGizmoActor"); }
 	static UClass* GetPrivateStaticClass() { return AsaApi::ResolveClass("AIntervalGizmoActor"); }
 
-	static AIntervalGizmoActor* ConstructDefaultIntervalGizmo(UWorld* World, UGizmoViewContext* GizmoViewContext) { return NativeCall<AIntervalGizmoActor*, UWorld*, UGizmoViewContext*>(nullptr, "AIntervalGizmoActor.ConstructDefaultIntervalGizmo(UWorld*,UGizmoViewContext*)", World, GizmoViewContext); }
+	static AIntervalGizmoActor* ConstructDefaultIntervalGizmo(UWorld* World, UGizmoViewContext* GizmoViewContext) { return NativeCall<AIntervalGizmoActor*, UWorld*, UGizmoViewContext*>(nullptr, ASAAPI_CACHED_FUNCTION("AIntervalGizmoActor.ConstructDefaultIntervalGizmo(UWorld*,UGizmoViewContext*)"), World, GizmoViewContext); }
 };

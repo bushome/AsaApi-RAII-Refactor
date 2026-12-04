@@ -12,7 +12,7 @@ public:
 	static UClass* StaticClass() { return AsaApi::ResolveClass("ATestBeaconHost"); }
 	static UClass* GetPrivateStaticClass() { return AsaApi::ResolveClass("ATestBeaconHost"); }
 
-	AOnlineBeaconClient* SpawnBeaconActor(UNetConnection* ClientConnection) { return NativeCall<AOnlineBeaconClient*, UNetConnection*>(this, "ATestBeaconHost.SpawnBeaconActor(UNetConnection*)", ClientConnection); }
-	bool Init() { return NativeCall<bool>(this, "ATestBeaconHost.Init()"); }
-	void OnClientConnected(AOnlineBeaconClient* NewClientActor, UNetConnection* ClientConnection) { NativeCall<void, AOnlineBeaconClient*, UNetConnection*>(this, "ATestBeaconHost.OnClientConnected(AOnlineBeaconClient*,UNetConnection*)", NewClientActor, ClientConnection); }
+	AOnlineBeaconClient* SpawnBeaconActor(UNetConnection* ClientConnection) { return NativeCall<AOnlineBeaconClient*, UNetConnection*>(this, ASAAPI_CACHED_FUNCTION("ATestBeaconHost.SpawnBeaconActor(UNetConnection*)"), ClientConnection); }
+	bool Init() { return NativeCall<bool>(this, ASAAPI_CACHED_FUNCTION("ATestBeaconHost.Init()")); }
+	void OnClientConnected(AOnlineBeaconClient* NewClientActor, UNetConnection* ClientConnection) { NativeCall<void, AOnlineBeaconClient*, UNetConnection*>(this, ASAAPI_CACHED_FUNCTION("ATestBeaconHost.OnClientConnected(AOnlineBeaconClient*,UNetConnection*)"), NewClientActor, ClientConnection); }
 };

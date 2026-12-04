@@ -12,5 +12,5 @@ public:
 	static UClass* StaticClass() { return AsaApi::ResolveClass("ALandscapeSplineMeshesActor"); }
 	static UClass* GetPrivateStaticClass() { return AsaApi::ResolveClass("ALandscapeSplineMeshesActor"); }
 
-	FString* GetDetailedInfoInternal(FString* result) { return NativeCall<FString*, FString*>(this, "ALandscapeSplineMeshesActor.GetDetailedInfoInternal()", result); }
+	FString* GetDetailedInfoInternal(FString* result) { return NativeCall<FString*, FString*>(this, ASAAPI_CACHED_FUNCTION("ALandscapeSplineMeshesActor.GetDetailedInfoInternal()"), result); }
 };

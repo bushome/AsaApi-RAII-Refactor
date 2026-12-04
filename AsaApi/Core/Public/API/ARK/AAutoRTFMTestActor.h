@@ -12,6 +12,6 @@ public:
 	static UClass* StaticClass() { return AsaApi::ResolveClass("AAutoRTFMTestActor"); }
 	static UClass* GetPrivateStaticClass() { return AsaApi::ResolveClass("AAutoRTFMTestActor"); }
 
-	int& ValueField() { return *GetNativePointerField<int*>(this, "AAutoRTFMTestActor.Value"); }
-	int& MyPropertyField() { return *GetNativePointerField<int*>(this, "AAutoRTFMTestActor.MyProperty"); }
+	int& ValueField() { return *GetNativePointerField<int*>(this, ASAAPI_CACHED_FIELD("AAutoRTFMTestActor.Value")); }
+	int& MyPropertyField() { return *GetNativePointerField<int*>(this, ASAAPI_CACHED_FIELD("AAutoRTFMTestActor.MyProperty")); }
 };

@@ -12,5 +12,5 @@ public:
 	static UClass* StaticClass() { return AsaApi::ResolveClass("AWaterBodyCustom"); }
 	static UClass* GetPrivateStaticClass() { return AsaApi::ResolveClass("AWaterBodyCustom"); }
 
-	void PostLoad() { NativeCall<void>(this, "AWaterBodyCustom.PostLoad()"); }
+	void PostLoad() { NativeCall<void>(this, ASAAPI_CACHED_FUNCTION("AWaterBodyCustom.PostLoad()")); }
 };

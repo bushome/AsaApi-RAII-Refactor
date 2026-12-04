@@ -12,14 +12,14 @@ public:
 	static UClass* StaticClass() { return AsaApi::ResolveClass("AAmbientSound"); }
 	static UClass* GetPrivateStaticClass() { return AsaApi::ResolveClass("AAmbientSound"); }
 
-	float& DefaultVolumeMultiplierField() { return *GetNativePointerField<float*>(this, "AAmbientSound.DefaultVolumeMultiplier"); }
-	BitFieldValue<bool, unsigned __int32> bAddedToArray() { return { this, "AAmbientSound.bAddedToArray"}; }
-	BitFieldValue<bool, unsigned __int32> bOverrideAutoplay() { return { this, "AAmbientSound.bOverrideAutoplay"}; }
-	void UpdateAmbientSound() { NativeCall<void>(this, "AAmbientSound.UpdateAmbientSound()"); }
-	void BeginPlay() { NativeCall<void>(this, "AAmbientSound.BeginPlay()"); }
-	void PreInitializeComponents() { NativeCall<void>(this, "AAmbientSound.PreInitializeComponents()"); }
-	bool IsLevelBoundsRelevant() { return NativeCall<bool>(this, "AAmbientSound.IsLevelBoundsRelevant()"); }
-	void PostRegisterAllComponents() { NativeCall<void>(this, "AAmbientSound.PostRegisterAllComponents()"); }
-	void EndPlay(EEndPlayReason::Type EndPlayReason) { NativeCall<void, EEndPlayReason::Type>(this, "AAmbientSound.EndPlay(EEndPlayReason::Type)", EndPlayReason); }
-	void Destroyed() { NativeCall<void>(this, "AAmbientSound.Destroyed()"); }
+	float& DefaultVolumeMultiplierField() { return *GetNativePointerField<float*>(this, ASAAPI_CACHED_FIELD("AAmbientSound.DefaultVolumeMultiplier")); }
+	BitFieldValue<bool, unsigned __int32> bAddedToArray() { return { this, ASAAPI_CACHED_BITFIELD("AAmbientSound.bAddedToArray")}; }
+	BitFieldValue<bool, unsigned __int32> bOverrideAutoplay() { return { this, ASAAPI_CACHED_BITFIELD("AAmbientSound.bOverrideAutoplay")}; }
+	void UpdateAmbientSound() { NativeCall<void>(this, ASAAPI_CACHED_FUNCTION("AAmbientSound.UpdateAmbientSound()")); }
+	void BeginPlay() { NativeCall<void>(this, ASAAPI_CACHED_FUNCTION("AAmbientSound.BeginPlay()")); }
+	void PreInitializeComponents() { NativeCall<void>(this, ASAAPI_CACHED_FUNCTION("AAmbientSound.PreInitializeComponents()")); }
+	bool IsLevelBoundsRelevant() { return NativeCall<bool>(this, ASAAPI_CACHED_FUNCTION("AAmbientSound.IsLevelBoundsRelevant()")); }
+	void PostRegisterAllComponents() { NativeCall<void>(this, ASAAPI_CACHED_FUNCTION("AAmbientSound.PostRegisterAllComponents()")); }
+	void EndPlay(EEndPlayReason::Type EndPlayReason) { NativeCall<void, EEndPlayReason::Type>(this, ASAAPI_CACHED_FUNCTION("AAmbientSound.EndPlay(EEndPlayReason::Type)"), EndPlayReason); }
+	void Destroyed() { NativeCall<void>(this, ASAAPI_CACHED_FUNCTION("AAmbientSound.Destroyed()")); }
 };

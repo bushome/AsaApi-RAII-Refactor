@@ -12,9 +12,9 @@ public:
 	static UClass* StaticClass() { return AsaApi::ResolveClass("AWaterBodyExclusionVolume"); }
 	static UClass* GetPrivateStaticClass() { return AsaApi::ResolveClass("AWaterBodyExclusionVolume"); }
 
-	void PostLoad() { NativeCall<void>(this, "AWaterBodyExclusionVolume.PostLoad()"); }
-	void PostRegisterAllComponents() { NativeCall<void>(this, "AWaterBodyExclusionVolume.PostRegisterAllComponents()"); }
-	void Serialize(FArchive& Ar) { NativeCall<void, FArchive&>(this, "AWaterBodyExclusionVolume.Serialize(FArchive&)", Ar); }
-	void Destroyed() { NativeCall<void>(this, "AWaterBodyExclusionVolume.Destroyed()"); }
-	void UpdateOverlappingWaterBodies(const FWaterExclusionVolumeChangedParams& Params) { NativeCall<void, const FWaterExclusionVolumeChangedParams&>(this, "AWaterBodyExclusionVolume.UpdateOverlappingWaterBodies(FWaterExclusionVolumeChangedParams&)", Params); }
+	void PostLoad() { NativeCall<void>(this, ASAAPI_CACHED_FUNCTION("AWaterBodyExclusionVolume.PostLoad()")); }
+	void PostRegisterAllComponents() { NativeCall<void>(this, ASAAPI_CACHED_FUNCTION("AWaterBodyExclusionVolume.PostRegisterAllComponents()")); }
+	void Serialize(FArchive& Ar) { NativeCall<void, FArchive&>(this, ASAAPI_CACHED_FUNCTION("AWaterBodyExclusionVolume.Serialize(FArchive&)"), Ar); }
+	void Destroyed() { NativeCall<void>(this, ASAAPI_CACHED_FUNCTION("AWaterBodyExclusionVolume.Destroyed()")); }
+	void UpdateOverlappingWaterBodies(const FWaterExclusionVolumeChangedParams& Params) { NativeCall<void, const FWaterExclusionVolumeChangedParams&>(this, ASAAPI_CACHED_FUNCTION("AWaterBodyExclusionVolume.UpdateOverlappingWaterBodies(FWaterExclusionVolumeChangedParams&)"), Params); }
 };

@@ -12,9 +12,9 @@ public:
 	static UClass* StaticClass() { return AsaApi::ResolveClass("UShooterWeaponDB"); }
 	static UClass* GetPrivateStaticClass() { return AsaApi::ResolveClass("UShooterWeaponDB"); }
 
-	void AddAsset(UClass* WeaponClass) { NativeCall<void, UClass*>(this, "UShooterWeaponDB.AddAsset(UClass*)", WeaponClass); }
-	UClass* GetDBClass() { return NativeCall<UClass*>(this, "UShooterWeaponDB.GetDBClass()"); }
-	bool HasAsset(UClass* ClassAsset) { return NativeCall<bool, UClass*>(this, "UShooterWeaponDB.HasAsset(UClass*)", ClassAsset); }
-	void RemoveAllAssets() { NativeCall<void>(this, "UShooterWeaponDB.RemoveAllAssets()"); }
-	void RemoveAsset(UClass* ClassAsset) { NativeCall<void, UClass*>(this, "UShooterWeaponDB.RemoveAsset(UClass*)", ClassAsset); }
+	void AddAsset(UClass* WeaponClass) { NativeCall<void, UClass*>(this, ASAAPI_CACHED_FUNCTION("UShooterWeaponDB.AddAsset(UClass*)"), WeaponClass); }
+	UClass* GetDBClass() { return NativeCall<UClass*>(this, ASAAPI_CACHED_FUNCTION("UShooterWeaponDB.GetDBClass()")); }
+	bool HasAsset(UClass* ClassAsset) { return NativeCall<bool, UClass*>(this, ASAAPI_CACHED_FUNCTION("UShooterWeaponDB.HasAsset(UClass*)"), ClassAsset); }
+	void RemoveAllAssets() { NativeCall<void>(this, ASAAPI_CACHED_FUNCTION("UShooterWeaponDB.RemoveAllAssets()")); }
+	void RemoveAsset(UClass* ClassAsset) { NativeCall<void, UClass*>(this, ASAAPI_CACHED_FUNCTION("UShooterWeaponDB.RemoveAsset(UClass*)"), ClassAsset); }
 };

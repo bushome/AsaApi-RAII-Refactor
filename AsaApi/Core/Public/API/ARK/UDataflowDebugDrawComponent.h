@@ -12,5 +12,5 @@ public:
 	static UClass* StaticClass() { return AsaApi::ResolveClass("UDataflowDebugDrawComponent"); }
 	static UClass* GetPrivateStaticClass() { return AsaApi::ResolveClass("UDataflowDebugDrawComponent"); }
 
-	FDebugRenderSceneProxy* CreateDebugSceneProxy() { return NativeCall<FDebugRenderSceneProxy*>(this, "UDataflowDebugDrawComponent.CreateDebugSceneProxy()"); }
+	FDebugRenderSceneProxy* CreateDebugSceneProxy() { return NativeCall<FDebugRenderSceneProxy*>(this, ASAAPI_CACHED_FUNCTION("UDataflowDebugDrawComponent.CreateDebugSceneProxy()")); }
 };

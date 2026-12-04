@@ -12,6 +12,6 @@ public:
 	static UClass* StaticClass() { return AsaApi::ResolveClass("ASceneCapture2D"); }
 	static UClass* GetPrivateStaticClass() { return AsaApi::ResolveClass("ASceneCapture2D"); }
 
-	void CalcCamera(float DeltaTime, FMinimalViewInfo& OutMinimalViewInfo) { NativeCall<void, float, FMinimalViewInfo&>(this, "ASceneCapture2D.CalcCamera(float,FMinimalViewInfo&)", DeltaTime, OutMinimalViewInfo); }
-	void OnInterpToggle(bool bEnable) { NativeCall<void, bool>(this, "ASceneCapture2D.OnInterpToggle(bool)", bEnable); }
+	void CalcCamera(float DeltaTime, FMinimalViewInfo& OutMinimalViewInfo) { NativeCall<void, float, FMinimalViewInfo&>(this, ASAAPI_CACHED_FUNCTION("ASceneCapture2D.CalcCamera(float,FMinimalViewInfo&)"), DeltaTime, OutMinimalViewInfo); }
+	void OnInterpToggle(bool bEnable) { NativeCall<void, bool>(this, ASAAPI_CACHED_FUNCTION("ASceneCapture2D.OnInterpToggle(bool)"), bEnable); }
 };

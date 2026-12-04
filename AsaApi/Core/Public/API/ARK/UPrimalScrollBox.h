@@ -12,5 +12,5 @@ public:
 	static UClass* StaticClass() { return AsaApi::ResolveClass("UPrimalScrollBox"); }
 	static UClass* GetPrivateStaticClass() { return AsaApi::ResolveClass("UPrimalScrollBox"); }
 
-	UWidget* GetFirstWidgetWithinVisibleScrollboxFrame() { return NativeCall<UWidget*>(this, "UPrimalScrollBox.GetFirstWidgetWithinVisibleScrollboxFrame()"); }
+	UWidget* GetFirstWidgetWithinVisibleScrollboxFrame() { return NativeCall<UWidget*>(this, ASAAPI_CACHED_FUNCTION("UPrimalScrollBox.GetFirstWidgetWithinVisibleScrollboxFrame()")); }
 };

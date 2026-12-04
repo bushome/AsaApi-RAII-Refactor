@@ -12,6 +12,6 @@ public:
 	UDataLayerAsset& operator=(const UDataLayerAsset&) = delete;
 	static UClass* StaticClass() { return AsaApi::ResolveClass("UDataLayerAsset"); }
 	static UClass* GetPrivateStaticClass() { return AsaApi::ResolveClass("UDataLayerAsset"); }
-	bool& bSupportsActorFiltersField() { return *GetNativePointerField<bool*>(this, "UDataLayerAsset.bSupportsActorFilters"); }
-	FColor& DebugColorField() { return *GetNativePointerField<FColor*>(this, "UDataLayerAsset.DebugColor"); }
+	bool& bSupportsActorFiltersField() { return *GetNativePointerField<bool*>(this, ASAAPI_CACHED_FIELD("UDataLayerAsset.bSupportsActorFilters")); }
+	FColor& DebugColorField() { return *GetNativePointerField<FColor*>(this, ASAAPI_CACHED_FIELD("UDataLayerAsset.DebugColor")); }
 };

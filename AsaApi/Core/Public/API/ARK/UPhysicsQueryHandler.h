@@ -12,6 +12,6 @@ public:
 	UPhysicsQueryHandler& operator=(const UPhysicsQueryHandler&) = delete;
 	static UClass* StaticClass() { return AsaApi::ResolveClass("UPhysicsQueryHandler"); }
 	static UClass* GetPrivateStaticClass() { return AsaApi::ResolveClass("UPhysicsQueryHandler"); }
-	bool AreAsyncRequestsAdded() { return NativeCall<bool>(this, "UPhysicsQueryHandler.AreAsyncRequestsAdded()"); }
-	void VerifyAsyncRequestsAreCompletedOrAbort() { NativeCall<void>(this, "UPhysicsQueryHandler.VerifyAsyncRequestsAreCompletedOrAbort()"); }
+	bool AreAsyncRequestsAdded() { return NativeCall<bool>(this, ASAAPI_CACHED_FUNCTION("UPhysicsQueryHandler.AreAsyncRequestsAdded()")); }
+	void VerifyAsyncRequestsAreCompletedOrAbort() { NativeCall<void>(this, ASAAPI_CACHED_FUNCTION("UPhysicsQueryHandler.VerifyAsyncRequestsAreCompletedOrAbort()")); }
 };

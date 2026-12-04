@@ -12,5 +12,5 @@ public:
 	static UClass* StaticClass() { return AsaApi::ResolveClass("ULandscapeMeshCollisionComponent_DEPRECATED"); }
 	static UClass* GetPrivateStaticClass() { return AsaApi::ResolveClass("ULandscapeMeshCollisionComponent_DEPRECATED"); }
 
-	FGuid& MeshGuidField() { return *GetNativePointerField<FGuid*>(this, "ULandscapeMeshCollisionComponent_DEPRECATED.MeshGuid"); }
+	FGuid& MeshGuidField() { return *GetNativePointerField<FGuid*>(this, ASAAPI_CACHED_FIELD("ULandscapeMeshCollisionComponent_DEPRECATED.MeshGuid")); }
 };

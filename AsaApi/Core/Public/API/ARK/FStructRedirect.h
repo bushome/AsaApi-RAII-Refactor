@@ -10,8 +10,8 @@ public:
     FName OldStructName;
     FName NewStructName;
     FStructRedirect() = default;
-    FName& OldStructNameField() { return *GetNativePointerField<FName*>(this, "FStructRedirect.OldStructName"); }
-    FName& NewStructNameField() { return *GetNativePointerField<FName*>(this, "FStructRedirect.NewStructName"); }
+    FName& OldStructNameField() { return *GetNativePointerField<FName*>(this, ASAAPI_CACHED_FIELD("FStructRedirect.OldStructName")); }
+    FName& NewStructNameField() { return *GetNativePointerField<FName*>(this, ASAAPI_CACHED_FIELD("FStructRedirect.NewStructName")); }
 };
 static_assert(sizeof(FStructRedirect) == 16);
 static_assert(offsetof(FStructRedirect, OldStructName) == 0);

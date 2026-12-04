@@ -12,7 +12,7 @@ public:
 	static UClass* StaticClass() { return AsaApi::ResolveClass("AMissionDispatcherPoint"); }
 	static UClass* GetPrivateStaticClass() { return AsaApi::ResolveClass("AMissionDispatcherPoint"); }
 
-	TArray<FName, TSizedDefaultAllocator<32> >& MissionTagsField() { return *GetNativePointerField<TArray<FName, TSizedDefaultAllocator<32> >*>(this, "AMissionDispatcherPoint.MissionTags"); }
-	void Destroyed() { NativeCall<void>(this, "AMissionDispatcherPoint.Destroyed()"); }
-	void BeginPlay() { NativeCall<void>(this, "AMissionDispatcherPoint.BeginPlay()"); }
+	TArray<FName, TSizedDefaultAllocator<32> >& MissionTagsField() { return *GetNativePointerField<TArray<FName, TSizedDefaultAllocator<32> >*>(this, ASAAPI_CACHED_FIELD("AMissionDispatcherPoint.MissionTags")); }
+	void Destroyed() { NativeCall<void>(this, ASAAPI_CACHED_FUNCTION("AMissionDispatcherPoint.Destroyed()")); }
+	void BeginPlay() { NativeCall<void>(this, ASAAPI_CACHED_FUNCTION("AMissionDispatcherPoint.BeginPlay()")); }
 };

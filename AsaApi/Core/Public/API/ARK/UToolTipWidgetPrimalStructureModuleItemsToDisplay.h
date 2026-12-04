@@ -12,6 +12,6 @@ public:
 	static UClass* StaticClass() { return AsaApi::ResolveClass("UToolTipWidgetPrimalStructureModuleItemsToDisplay"); }
 	static UClass* GetPrivateStaticClass() { return AsaApi::ResolveClass("UToolTipWidgetPrimalStructureModuleItemsToDisplay"); }
 
-	UTextBlock*& HeaderTextBlockField() { return *GetNativePointerField<UTextBlock**>(this, "UToolTipWidgetPrimalStructureModuleItemsToDisplay.HeaderTextBlock"); }
-	UScrollBox*& ItemsToDisplayContainerField() { return *GetNativePointerField<UScrollBox**>(this, "UToolTipWidgetPrimalStructureModuleItemsToDisplay.ItemsToDisplayContainer"); }
+	UTextBlock*& HeaderTextBlockField() { return *GetNativePointerField<UTextBlock**>(this, ASAAPI_CACHED_FIELD("UToolTipWidgetPrimalStructureModuleItemsToDisplay.HeaderTextBlock")); }
+	UScrollBox*& ItemsToDisplayContainerField() { return *GetNativePointerField<UScrollBox**>(this, ASAAPI_CACHED_FIELD("UToolTipWidgetPrimalStructureModuleItemsToDisplay.ItemsToDisplayContainer")); }
 };

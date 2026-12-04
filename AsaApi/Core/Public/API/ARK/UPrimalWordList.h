@@ -11,7 +11,7 @@ public:
 	UPrimalWordList& operator=(const UPrimalWordList&) = delete;
 	static UClass* GetPrivateStaticClass() { return AsaApi::ResolveClass("UPrimalWordList"); }
 
-	FString& ActiveWordListRefField() { return *GetNativePointerField<FString*>(this, "UPrimalWordList.ActiveWordListRef"); }
-	bool SanitizeString(FString& ToSanitize) { return NativeCall<bool, FString&>(this, "UPrimalWordList.SanitizeString(FString&)", ToSanitize); }
+	FString& ActiveWordListRefField() { return *GetNativePointerField<FString*>(this, ASAAPI_CACHED_FIELD("UPrimalWordList.ActiveWordListRef")); }
+	bool SanitizeString(FString& ToSanitize) { return NativeCall<bool, FString&>(this, ASAAPI_CACHED_FUNCTION("UPrimalWordList.SanitizeString(FString&)"), ToSanitize); }
 	static UClass* StaticClass() { return AsaApi::ResolveClass("UPrimalWordList"); }
 };

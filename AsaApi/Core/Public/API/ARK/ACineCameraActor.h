@@ -12,12 +12,12 @@ public:
 	static UClass* StaticClass() { return AsaApi::ResolveClass("ACineCameraActor"); }
 	static UClass* GetPrivateStaticClass() { return AsaApi::ResolveClass("ACineCameraActor"); }
 
-	FCameraLookatTrackingSettings& LookatTrackingSettingsField() { return *GetNativePointerField<FCameraLookatTrackingSettings*>(this, "ACineCameraActor.LookatTrackingSettings"); }
-	UCineCameraComponent*& CineCameraComponentField() { return *GetNativePointerField<UCineCameraComponent**>(this, "ACineCameraActor.CineCameraComponent"); }
-	BitFieldValue<bool, unsigned char> bResetInterplation() { return { this, "ACineCameraActor.bResetInterplation"}; }
-	void Tick(float DeltaTime) { NativeCall<void, float>(this, "ACineCameraActor.Tick(float)", DeltaTime); }
-	void PostInitializeComponents() { NativeCall<void>(this, "ACineCameraActor.PostInitializeComponents()"); }
-	void NotifyCameraCut() { NativeCall<void>(this, "ACineCameraActor.NotifyCameraCut()"); }
-	bool ShouldTickIfViewportsOnly() { return NativeCall<bool>(this, "ACineCameraActor.ShouldTickIfViewportsOnly()"); }
-	UE::Math::TVector<double>* GetLookatLocation(UE::Math::TVector<double>* result) { return NativeCall<UE::Math::TVector<double>*, UE::Math::TVector<double>*>(this, "ACineCameraActor.GetLookatLocation()", result); }
+	FCameraLookatTrackingSettings& LookatTrackingSettingsField() { return *GetNativePointerField<FCameraLookatTrackingSettings*>(this, ASAAPI_CACHED_FIELD("ACineCameraActor.LookatTrackingSettings")); }
+	UCineCameraComponent*& CineCameraComponentField() { return *GetNativePointerField<UCineCameraComponent**>(this, ASAAPI_CACHED_FIELD("ACineCameraActor.CineCameraComponent")); }
+	BitFieldValue<bool, unsigned char> bResetInterplation() { return { this, ASAAPI_CACHED_BITFIELD("ACineCameraActor.bResetInterplation")}; }
+	void Tick(float DeltaTime) { NativeCall<void, float>(this, ASAAPI_CACHED_FUNCTION("ACineCameraActor.Tick(float)"), DeltaTime); }
+	void PostInitializeComponents() { NativeCall<void>(this, ASAAPI_CACHED_FUNCTION("ACineCameraActor.PostInitializeComponents()")); }
+	void NotifyCameraCut() { NativeCall<void>(this, ASAAPI_CACHED_FUNCTION("ACineCameraActor.NotifyCameraCut()")); }
+	bool ShouldTickIfViewportsOnly() { return NativeCall<bool>(this, ASAAPI_CACHED_FUNCTION("ACineCameraActor.ShouldTickIfViewportsOnly()")); }
+	UE::Math::TVector<double>* GetLookatLocation(UE::Math::TVector<double>* result) { return NativeCall<UE::Math::TVector<double>*, UE::Math::TVector<double>*>(this, ASAAPI_CACHED_FUNCTION("ACineCameraActor.GetLookatLocation()"), result); }
 };

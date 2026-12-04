@@ -14,5 +14,5 @@ public:
 
 
 
-	void SetupForInstigator() { NativeCall<void>(this, "APrimalBuff_WindBoost.SetupForInstigator()"); }
+	void SetupForInstigator() { NativeCall<void>(this, ASAAPI_CACHED_FUNCTION("APrimalBuff_WindBoost.SetupForInstigator()")); }
 };

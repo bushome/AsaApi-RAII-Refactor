@@ -12,6 +12,6 @@ public:
 	static UClass* GetPrivateStaticClass() { return AsaApi::ResolveClass("UTooltipSmartLayoutWidget"); }
 
 	static UClass* StaticClass() { return AsaApi::ResolveClass("UTooltipSmartLayoutWidget"); }
-	void InitToolTip(AShooterPlayerController* HUDOwner, const FString& ToolTipString, IDataListEntryInterface* DataListEntry) { NativeCall<void, AShooterPlayerController*, const FString&, IDataListEntryInterface*>(this, "UTooltipSmartLayoutWidget.InitToolTip(AShooterPlayerController*,FString&,IDataListEntryInterface*)", HUDOwner, ToolTipString, DataListEntry); }
-	void RefreshSlotLayout() { NativeCall<void>(this, "UTooltipSmartLayoutWidget.RefreshSlotLayout()"); }
+	void InitToolTip(AShooterPlayerController* HUDOwner, const FString& ToolTipString, IDataListEntryInterface* DataListEntry) { NativeCall<void, AShooterPlayerController*, const FString&, IDataListEntryInterface*>(this, ASAAPI_CACHED_FUNCTION("UTooltipSmartLayoutWidget.InitToolTip(AShooterPlayerController*,FString&,IDataListEntryInterface*)"), HUDOwner, ToolTipString, DataListEntry); }
+	void RefreshSlotLayout() { NativeCall<void>(this, ASAAPI_CACHED_FUNCTION("UTooltipSmartLayoutWidget.RefreshSlotLayout()")); }
 };

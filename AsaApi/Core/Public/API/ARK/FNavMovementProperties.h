@@ -13,11 +13,11 @@ public:
     bool bUseFixedBrakingDistanceForPaths = false;
     bool bStopMovementAbortPaths = true;
     FNavMovementProperties() = default;
-    float& FixedPathBrakingDistanceField() { return *GetNativePointerField<float*>(this, "FNavMovementProperties.FixedPathBrakingDistance"); }
-    bool& bUpdateNavAgentWithOwnersCollisionField() { return *GetNativePointerField<bool*>(this, "FNavMovementProperties.bUpdateNavAgentWithOwnersCollision"); }
-    bool& bUseAccelerationForPathsField() { return *GetNativePointerField<bool*>(this, "FNavMovementProperties.bUseAccelerationForPaths"); }
-    bool& bUseFixedBrakingDistanceForPathsField() { return *GetNativePointerField<bool*>(this, "FNavMovementProperties.bUseFixedBrakingDistanceForPaths"); }
-    bool& bStopMovementAbortPathsField() { return *GetNativePointerField<bool*>(this, "FNavMovementProperties.bStopMovementAbortPaths"); }
+    float& FixedPathBrakingDistanceField() { return *GetNativePointerField<float*>(this, ASAAPI_CACHED_FIELD("FNavMovementProperties.FixedPathBrakingDistance")); }
+    bool& bUpdateNavAgentWithOwnersCollisionField() { return *GetNativePointerField<bool*>(this, ASAAPI_CACHED_FIELD("FNavMovementProperties.bUpdateNavAgentWithOwnersCollision")); }
+    bool& bUseAccelerationForPathsField() { return *GetNativePointerField<bool*>(this, ASAAPI_CACHED_FIELD("FNavMovementProperties.bUseAccelerationForPaths")); }
+    bool& bUseFixedBrakingDistanceForPathsField() { return *GetNativePointerField<bool*>(this, ASAAPI_CACHED_FIELD("FNavMovementProperties.bUseFixedBrakingDistanceForPaths")); }
+    bool& bStopMovementAbortPathsField() { return *GetNativePointerField<bool*>(this, ASAAPI_CACHED_FIELD("FNavMovementProperties.bStopMovementAbortPaths")); }
 };
 static_assert(sizeof(FNavMovementProperties) == 8);
 static_assert(offsetof(FNavMovementProperties, FixedPathBrakingDistance) == 0);

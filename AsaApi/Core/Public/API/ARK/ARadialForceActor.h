@@ -12,8 +12,8 @@ public:
 	static UClass* StaticClass() { return AsaApi::ResolveClass("ARadialForceActor"); }
 	static UClass* GetPrivateStaticClass() { return AsaApi::ResolveClass("ARadialForceActor"); }
 
-	void FireImpulse() { NativeCall<void>(this, "ARadialForceActor.FireImpulse()"); }
-	void DisableForce() { NativeCall<void>(this, "ARadialForceActor.DisableForce()"); }
-	void ToggleForce() { NativeCall<void>(this, "ARadialForceActor.ToggleForce()"); }
-	void EnableForce() { NativeCall<void>(this, "ARadialForceActor.EnableForce()"); }
+	void FireImpulse() { NativeCall<void>(this, ASAAPI_CACHED_FUNCTION("ARadialForceActor.FireImpulse()")); }
+	void DisableForce() { NativeCall<void>(this, ASAAPI_CACHED_FUNCTION("ARadialForceActor.DisableForce()")); }
+	void ToggleForce() { NativeCall<void>(this, ASAAPI_CACHED_FUNCTION("ARadialForceActor.ToggleForce()")); }
+	void EnableForce() { NativeCall<void>(this, ASAAPI_CACHED_FUNCTION("ARadialForceActor.EnableForce()")); }
 };

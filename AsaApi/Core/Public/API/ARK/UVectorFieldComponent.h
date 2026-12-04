@@ -12,15 +12,15 @@ public:
 	static UClass* StaticClass() { return AsaApi::ResolveClass("UVectorFieldComponent"); }
 	static UClass* GetPrivateStaticClass() { return AsaApi::ResolveClass("UVectorFieldComponent"); }
 
-	float& IntensityField() { return *GetNativePointerField<float*>(this, "UVectorFieldComponent.Intensity"); }
-	float& TightnessField() { return *GetNativePointerField<float*>(this, "UVectorFieldComponent.Tightness"); }
-	FFXSystemInterface*& FXSystemField() { return *GetNativePointerField<FFXSystemInterface**>(this, "UVectorFieldComponent.FXSystem"); }
-	FVectorFieldInstance*& VectorFieldInstanceField() { return *GetNativePointerField<FVectorFieldInstance**>(this, "UVectorFieldComponent.VectorFieldInstance"); }
-	BitFieldValue<bool, unsigned __int32> bPreviewVectorField() { return { this, "UVectorFieldComponent.bPreviewVectorField"}; }
-	FPrimitiveSceneProxy* CreateSceneProxy() { return NativeCall<FPrimitiveSceneProxy*>(this, "UVectorFieldComponent.CreateSceneProxy()"); }
-	void SetIntensity(float NewIntensity) { NativeCall<void, float>(this, "UVectorFieldComponent.SetIntensity(float)", NewIntensity); }
-	void SendRenderTransform_Concurrent() { NativeCall<void>(this, "UVectorFieldComponent.SendRenderTransform_Concurrent()"); }
-	void OnRegister() { NativeCall<void>(this, "UVectorFieldComponent.OnRegister()"); }
-	void GetUsedMaterials(TArray<UMaterialInterface*, TSizedDefaultAllocator<32> >& OutMaterials, bool bGetDebugMaterials) { NativeCall<void, TArray<UMaterialInterface*, TSizedDefaultAllocator<32> >&, bool>(this, "UVectorFieldComponent.GetUsedMaterials(TArray<UMaterialInterface*,TSizedDefaultAllocator<32>>&,bool)", OutMaterials, bGetDebugMaterials); }
-	void OnUnregister() { NativeCall<void>(this, "UVectorFieldComponent.OnUnregister()"); }
+	float& IntensityField() { return *GetNativePointerField<float*>(this, ASAAPI_CACHED_FIELD("UVectorFieldComponent.Intensity")); }
+	float& TightnessField() { return *GetNativePointerField<float*>(this, ASAAPI_CACHED_FIELD("UVectorFieldComponent.Tightness")); }
+	FFXSystemInterface*& FXSystemField() { return *GetNativePointerField<FFXSystemInterface**>(this, ASAAPI_CACHED_FIELD("UVectorFieldComponent.FXSystem")); }
+	FVectorFieldInstance*& VectorFieldInstanceField() { return *GetNativePointerField<FVectorFieldInstance**>(this, ASAAPI_CACHED_FIELD("UVectorFieldComponent.VectorFieldInstance")); }
+	BitFieldValue<bool, unsigned __int32> bPreviewVectorField() { return { this, ASAAPI_CACHED_BITFIELD("UVectorFieldComponent.bPreviewVectorField")}; }
+	FPrimitiveSceneProxy* CreateSceneProxy() { return NativeCall<FPrimitiveSceneProxy*>(this, ASAAPI_CACHED_FUNCTION("UVectorFieldComponent.CreateSceneProxy()")); }
+	void SetIntensity(float NewIntensity) { NativeCall<void, float>(this, ASAAPI_CACHED_FUNCTION("UVectorFieldComponent.SetIntensity(float)"), NewIntensity); }
+	void SendRenderTransform_Concurrent() { NativeCall<void>(this, ASAAPI_CACHED_FUNCTION("UVectorFieldComponent.SendRenderTransform_Concurrent()")); }
+	void OnRegister() { NativeCall<void>(this, ASAAPI_CACHED_FUNCTION("UVectorFieldComponent.OnRegister()")); }
+	void GetUsedMaterials(TArray<UMaterialInterface*, TSizedDefaultAllocator<32> >& OutMaterials, bool bGetDebugMaterials) { NativeCall<void, TArray<UMaterialInterface*, TSizedDefaultAllocator<32> >&, bool>(this, ASAAPI_CACHED_FUNCTION("UVectorFieldComponent.GetUsedMaterials(TArray<UMaterialInterface*,TSizedDefaultAllocator<32>>&,bool)"), OutMaterials, bGetDebugMaterials); }
+	void OnUnregister() { NativeCall<void>(this, ASAAPI_CACHED_FUNCTION("UVectorFieldComponent.OnUnregister()")); }
 };

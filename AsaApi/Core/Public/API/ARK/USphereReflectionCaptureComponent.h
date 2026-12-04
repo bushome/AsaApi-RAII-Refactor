@@ -12,8 +12,8 @@ public:
 	static UClass* StaticClass() { return AsaApi::ResolveClass("USphereReflectionCaptureComponent"); }
 	static UClass* GetPrivateStaticClass() { return AsaApi::ResolveClass("USphereReflectionCaptureComponent"); }
 
-	float& InfluenceRadiusField() { return *GetNativePointerField<float*>(this, "USphereReflectionCaptureComponent.InfluenceRadius"); }
-	float& CaptureDistanceScaleField() { return *GetNativePointerField<float*>(this, "USphereReflectionCaptureComponent.CaptureDistanceScale"); }
-	void UpdatePreviewShape() { NativeCall<void>(this, "USphereReflectionCaptureComponent.UpdatePreviewShape()"); }
-	float GetInfluenceBoundingRadius() { return NativeCall<float>(this, "USphereReflectionCaptureComponent.GetInfluenceBoundingRadius()"); }
+	float& InfluenceRadiusField() { return *GetNativePointerField<float*>(this, ASAAPI_CACHED_FIELD("USphereReflectionCaptureComponent.InfluenceRadius")); }
+	float& CaptureDistanceScaleField() { return *GetNativePointerField<float*>(this, ASAAPI_CACHED_FIELD("USphereReflectionCaptureComponent.CaptureDistanceScale")); }
+	void UpdatePreviewShape() { NativeCall<void>(this, ASAAPI_CACHED_FUNCTION("USphereReflectionCaptureComponent.UpdatePreviewShape()")); }
+	float GetInfluenceBoundingRadius() { return NativeCall<float>(this, ASAAPI_CACHED_FUNCTION("USphereReflectionCaptureComponent.GetInfluenceBoundingRadius()")); }
 };

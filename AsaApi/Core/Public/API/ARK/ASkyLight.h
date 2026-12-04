@@ -12,6 +12,6 @@ public:
 	static UClass* StaticClass() { return AsaApi::ResolveClass("ASkyLight"); }
 	static UClass* GetPrivateStaticClass() { return AsaApi::ResolveClass("ASkyLight"); }
 
-	BitFieldValue<bool, unsigned __int32> bEnabled() { return { this, "ASkyLight.bEnabled"}; }
-	void OnRep_bEnabled() { NativeCall<void>(this, "ASkyLight.OnRep_bEnabled()"); }
+	BitFieldValue<bool, unsigned __int32> bEnabled() { return { this, ASAAPI_CACHED_BITFIELD("ASkyLight.bEnabled")}; }
+	void OnRep_bEnabled() { NativeCall<void>(this, ASAAPI_CACHED_FUNCTION("ASkyLight.OnRep_bEnabled()")); }
 };

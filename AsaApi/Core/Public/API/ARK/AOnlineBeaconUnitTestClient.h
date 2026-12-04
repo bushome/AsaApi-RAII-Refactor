@@ -12,5 +12,5 @@ public:
 	static UClass* StaticClass() { return AsaApi::ResolveClass("AOnlineBeaconUnitTestClient"); }
 	static UClass* GetPrivateStaticClass() { return AsaApi::ResolveClass("AOnlineBeaconUnitTestClient"); }
 
-	bool IsEditorOnly() { return NativeCall<bool>(this, "AOnlineBeaconUnitTestClient.IsEditorOnly()"); }
+	bool IsEditorOnly() { return NativeCall<bool>(this, ASAAPI_CACHED_FUNCTION("AOnlineBeaconUnitTestClient.IsEditorOnly()")); }
 };

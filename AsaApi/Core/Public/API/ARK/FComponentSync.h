@@ -16,7 +16,7 @@ public:
 		: Name (InName)
 		, SyncOption(InSyncOption)
 	{}
-    FName& NameField() { return *GetNativePointerField<FName*>(this, "FComponentSync.Name"); }
+    FName& NameField() { return *GetNativePointerField<FName*>(this, ASAAPI_CACHED_FIELD("FComponentSync.Name")); }
 };
 static_assert(sizeof(FComponentSync) == 12);
 static_assert(offsetof(FComponentSync, Name) == 0);

@@ -11,9 +11,9 @@ public:
     float FogHeightFalloff = 0.2f;
     float FogHeightOffset = 0.0f;
     FExponentialHeightFogData() = default;
-    float& FogDensityField() { return *GetNativePointerField<float*>(this, "FExponentialHeightFogData.FogDensity"); }
-    float& FogHeightFalloffField() { return *GetNativePointerField<float*>(this, "FExponentialHeightFogData.FogHeightFalloff"); }
-    float& FogHeightOffsetField() { return *GetNativePointerField<float*>(this, "FExponentialHeightFogData.FogHeightOffset"); }
+    float& FogDensityField() { return *GetNativePointerField<float*>(this, ASAAPI_CACHED_FIELD("FExponentialHeightFogData.FogDensity")); }
+    float& FogHeightFalloffField() { return *GetNativePointerField<float*>(this, ASAAPI_CACHED_FIELD("FExponentialHeightFogData.FogHeightFalloff")); }
+    float& FogHeightOffsetField() { return *GetNativePointerField<float*>(this, ASAAPI_CACHED_FIELD("FExponentialHeightFogData.FogHeightOffset")); }
 };
 static_assert(sizeof(FExponentialHeightFogData) == 12);
 static_assert(offsetof(FExponentialHeightFogData, FogDensity) == 0);

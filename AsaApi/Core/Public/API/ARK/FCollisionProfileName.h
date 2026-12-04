@@ -14,7 +14,7 @@ public:
     FCollisionProfileName(const FName InName)
 		: Name(InName)
 	{}
-    FName& NameField() { return *GetNativePointerField<FName*>(this, "FCollisionProfileName.Name"); }
+    FName& NameField() { return *GetNativePointerField<FName*>(this, ASAAPI_CACHED_FIELD("FCollisionProfileName.Name")); }
 };
 static_assert(sizeof(FCollisionProfileName) == 8);
 static_assert(offsetof(FCollisionProfileName, Name) == 0);

@@ -12,9 +12,9 @@ public:
 	static UClass* StaticClass() { return AsaApi::ResolveClass("ALocalSkyLightOverride"); }
 	static UClass* GetPrivateStaticClass() { return AsaApi::ResolveClass("ALocalSkyLightOverride"); }
 
-	BitFieldValue<bool, unsigned __int32> bValidateOverlaps() { return { this, "ALocalSkyLightOverride.bValidateOverlaps"}; }
-	BitFieldValue<bool, unsigned __int32> bEnabled() { return { this, "ALocalSkyLightOverride.bEnabled"}; }
-	void PostRegisterAllComponents() { NativeCall<void>(this, "ALocalSkyLightOverride.PostRegisterAllComponents()"); }
-	void OnRep_bEnabled() { NativeCall<void>(this, "ALocalSkyLightOverride.OnRep_bEnabled()"); }
-	void PostUnregisterAllComponents() { NativeCall<void>(this, "ALocalSkyLightOverride.PostUnregisterAllComponents()"); }
+	BitFieldValue<bool, unsigned __int32> bValidateOverlaps() { return { this, ASAAPI_CACHED_BITFIELD("ALocalSkyLightOverride.bValidateOverlaps")}; }
+	BitFieldValue<bool, unsigned __int32> bEnabled() { return { this, ASAAPI_CACHED_BITFIELD("ALocalSkyLightOverride.bEnabled")}; }
+	void PostRegisterAllComponents() { NativeCall<void>(this, ASAAPI_CACHED_FUNCTION("ALocalSkyLightOverride.PostRegisterAllComponents()")); }
+	void OnRep_bEnabled() { NativeCall<void>(this, ASAAPI_CACHED_FUNCTION("ALocalSkyLightOverride.OnRep_bEnabled()")); }
+	void PostUnregisterAllComponents() { NativeCall<void>(this, ASAAPI_CACHED_FUNCTION("ALocalSkyLightOverride.PostUnregisterAllComponents()")); }
 };

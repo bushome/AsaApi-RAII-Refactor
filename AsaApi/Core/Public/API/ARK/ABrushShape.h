@@ -12,6 +12,6 @@ public:
 	static UClass* StaticClass() { return AsaApi::ResolveClass("ABrushShape"); }
 	static UClass* GetPrivateStaticClass() { return AsaApi::ResolveClass("ABrushShape"); }
 
-	bool IsStaticBrush() { return NativeCall<bool>(this, "ABrushShape.IsStaticBrush()"); }
-	bool IsBrushShape() { return NativeCall<bool>(this, "ABrushShape.IsBrushShape()"); }
+	bool IsStaticBrush() { return NativeCall<bool>(this, ASAAPI_CACHED_FUNCTION("ABrushShape.IsStaticBrush()")); }
+	bool IsBrushShape() { return NativeCall<bool>(this, ASAAPI_CACHED_FUNCTION("ABrushShape.IsBrushShape()")); }
 };

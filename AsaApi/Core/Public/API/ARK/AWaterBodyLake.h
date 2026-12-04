@@ -12,5 +12,5 @@ public:
 	static UClass* StaticClass() { return AsaApi::ResolveClass("AWaterBodyLake"); }
 	static UClass* GetPrivateStaticClass() { return AsaApi::ResolveClass("AWaterBodyLake"); }
 
-	void PostLoad() { NativeCall<void>(this, "AWaterBodyLake.PostLoad()"); }
+	void PostLoad() { NativeCall<void>(this, ASAAPI_CACHED_FUNCTION("AWaterBodyLake.PostLoad()")); }
 };

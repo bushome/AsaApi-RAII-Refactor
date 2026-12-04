@@ -12,9 +12,9 @@ public:
 	static UClass* StaticClass() { return AsaApi::ResolveClass("UPrimalDinoDB"); }
 	static UClass* GetPrivateStaticClass() { return AsaApi::ResolveClass("UPrimalDinoDB"); }
 
-	bool HasAsset(UClass* ClassAsset) { return NativeCall<bool, UClass*>(this, "UPrimalDinoDB.HasAsset(UClass*)", ClassAsset); }
-	void RemoveAllAssets() { NativeCall<void>(this, "UPrimalDinoDB.RemoveAllAssets()"); }
-	UClass* GetDBClass() { return NativeCall<UClass*>(this, "UPrimalDinoDB.GetDBClass()"); }
-	void AddAsset(UClass* DinoClass) { NativeCall<void, UClass*>(this, "UPrimalDinoDB.AddAsset(UClass*)", DinoClass); }
-	void RemoveAsset(UClass* ClassAsset) { NativeCall<void, UClass*>(this, "UPrimalDinoDB.RemoveAsset(UClass*)", ClassAsset); }
+	bool HasAsset(UClass* ClassAsset) { return NativeCall<bool, UClass*>(this, ASAAPI_CACHED_FUNCTION("UPrimalDinoDB.HasAsset(UClass*)"), ClassAsset); }
+	void RemoveAllAssets() { NativeCall<void>(this, ASAAPI_CACHED_FUNCTION("UPrimalDinoDB.RemoveAllAssets()")); }
+	UClass* GetDBClass() { return NativeCall<UClass*>(this, ASAAPI_CACHED_FUNCTION("UPrimalDinoDB.GetDBClass()")); }
+	void AddAsset(UClass* DinoClass) { NativeCall<void, UClass*>(this, ASAAPI_CACHED_FUNCTION("UPrimalDinoDB.AddAsset(UClass*)"), DinoClass); }
+	void RemoveAsset(UClass* ClassAsset) { NativeCall<void, UClass*>(this, ASAAPI_CACHED_FUNCTION("UPrimalDinoDB.RemoveAsset(UClass*)"), ClassAsset); }
 };

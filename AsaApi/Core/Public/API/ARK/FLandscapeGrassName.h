@@ -12,7 +12,7 @@ public:
     FLandscapeGrassName(const FName& InName)
 		: Name(InName)
 	{}
-    FName& NameField() { return *GetNativePointerField<FName*>(this, "FLandscapeGrassName.Name"); }
+    FName& NameField() { return *GetNativePointerField<FName*>(this, ASAAPI_CACHED_FIELD("FLandscapeGrassName.Name")); }
 };
 static_assert(sizeof(FLandscapeGrassName) == 8);
 static_assert(offsetof(FLandscapeGrassName, Name) == 0);

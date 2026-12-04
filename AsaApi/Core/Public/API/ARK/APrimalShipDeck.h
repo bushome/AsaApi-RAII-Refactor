@@ -15,7 +15,7 @@ public:
 
 
 
-	void BeginPlay() { NativeCall<void>(this, "APrimalShipDeck.BeginPlay()"); }
+	void BeginPlay() { NativeCall<void>(this, ASAAPI_CACHED_FUNCTION("APrimalShipDeck.BeginPlay()")); }
 
-	void EndPlay(EEndPlayReason::Type EndPlayReason) { NativeCall<void, EEndPlayReason::Type>(this, "APrimalShipDeck.EndPlay(EEndPlayReason::Type)", EndPlayReason); }
+	void EndPlay(EEndPlayReason::Type EndPlayReason) { NativeCall<void, EEndPlayReason::Type>(this, ASAAPI_CACHED_FUNCTION("APrimalShipDeck.EndPlay(EEndPlayReason::Type)"), EndPlayReason); }
 };

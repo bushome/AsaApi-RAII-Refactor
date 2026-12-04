@@ -12,10 +12,10 @@ public:
 	static UClass* StaticClass() { return AsaApi::ResolveClass("UHoudiniNodeSyncComponent"); }
 	static UClass* GetPrivateStaticClass() { return AsaApi::ResolveClass("UHoudiniNodeSyncComponent"); }
 
-	FString& FetchMessageField() { return *GetNativePointerField<FString*>(this, "UHoudiniNodeSyncComponent.FetchMessage"); }
-	FString& FetchNodePathField() { return *GetNativePointerField<FString*>(this, "UHoudiniNodeSyncComponent.FetchNodePath"); }
-	bool& bLiveSyncEnabledField() { return *GetNativePointerField<bool*>(this, "UHoudiniNodeSyncComponent.bLiveSyncEnabled"); }
-	bool CanDeleteHoudiniNodes() { return NativeCall<bool>(this, "UHoudiniNodeSyncComponent.CanDeleteHoudiniNodes()"); }
-	FString* GetHoudiniAssetName(FString* result) { return NativeCall<FString*, FString*>(this, "UHoudiniNodeSyncComponent.GetHoudiniAssetName()", result); }
-	bool IsValidComponent() { return NativeCall<bool>(this, "UHoudiniNodeSyncComponent.IsValidComponent()"); }
+	FString& FetchMessageField() { return *GetNativePointerField<FString*>(this, ASAAPI_CACHED_FIELD("UHoudiniNodeSyncComponent.FetchMessage")); }
+	FString& FetchNodePathField() { return *GetNativePointerField<FString*>(this, ASAAPI_CACHED_FIELD("UHoudiniNodeSyncComponent.FetchNodePath")); }
+	bool& bLiveSyncEnabledField() { return *GetNativePointerField<bool*>(this, ASAAPI_CACHED_FIELD("UHoudiniNodeSyncComponent.bLiveSyncEnabled")); }
+	bool CanDeleteHoudiniNodes() { return NativeCall<bool>(this, ASAAPI_CACHED_FUNCTION("UHoudiniNodeSyncComponent.CanDeleteHoudiniNodes()")); }
+	FString* GetHoudiniAssetName(FString* result) { return NativeCall<FString*, FString*>(this, ASAAPI_CACHED_FUNCTION("UHoudiniNodeSyncComponent.GetHoudiniAssetName()"), result); }
+	bool IsValidComponent() { return NativeCall<bool>(this, ASAAPI_CACHED_FUNCTION("UHoudiniNodeSyncComponent.IsValidComponent()")); }
 };

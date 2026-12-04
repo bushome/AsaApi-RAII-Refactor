@@ -12,8 +12,8 @@ public:
 	ULevelStreamingLevelInstance& operator=(const ULevelStreamingLevelInstance&) = delete;
 	static UClass* StaticClass() { return AsaApi::ResolveClass("ULevelStreamingLevelInstance"); }
 	static UClass* GetPrivateStaticClass() { return AsaApi::ResolveClass("ULevelStreamingLevelInstance"); }
-	FLevelInstanceID& LevelInstanceIDField() { return *GetNativePointerField<FLevelInstanceID*>(this, "ULevelStreamingLevelInstance.LevelInstanceID"); }
-	static ULevelStreamingLevelInstance* LoadInstance(ILevelInstanceInterface* LevelInstance) { return NativeCall<ULevelStreamingLevelInstance*, ILevelInstanceInterface*>(nullptr, "ULevelStreamingLevelInstance.LoadInstance(ILevelInstanceInterface*)", LevelInstance); }
-	ILevelInstanceInterface* GetLevelInstance() { return NativeCall<ILevelInstanceInterface*>(this, "ULevelStreamingLevelInstance.GetLevelInstance()"); }
-	void OnLevelLoadedChanged(ULevel* InLevel) { NativeCall<void, ULevel*>(this, "ULevelStreamingLevelInstance.OnLevelLoadedChanged(ULevel*)", InLevel); }
+	FLevelInstanceID& LevelInstanceIDField() { return *GetNativePointerField<FLevelInstanceID*>(this, ASAAPI_CACHED_FIELD("ULevelStreamingLevelInstance.LevelInstanceID")); }
+	static ULevelStreamingLevelInstance* LoadInstance(ILevelInstanceInterface* LevelInstance) { return NativeCall<ULevelStreamingLevelInstance*, ILevelInstanceInterface*>(nullptr, ASAAPI_CACHED_FUNCTION("ULevelStreamingLevelInstance.LoadInstance(ILevelInstanceInterface*)"), LevelInstance); }
+	ILevelInstanceInterface* GetLevelInstance() { return NativeCall<ILevelInstanceInterface*>(this, ASAAPI_CACHED_FUNCTION("ULevelStreamingLevelInstance.GetLevelInstance()")); }
+	void OnLevelLoadedChanged(ULevel* InLevel) { NativeCall<void, ULevel*>(this, ASAAPI_CACHED_FUNCTION("ULevelStreamingLevelInstance.OnLevelLoadedChanged(ULevel*)"), InLevel); }
 };

@@ -12,10 +12,10 @@ public:
 	static UClass* StaticClass() { return AsaApi::ResolveClass("UNetworkPhysicsSettingsComponent"); }
 	static UClass* GetPrivateStaticClass() { return AsaApi::ResolveClass("UNetworkPhysicsSettingsComponent"); }
 
-	FNetworkPhysicsSettingsComponentAsync*& NetworkPhysicsSettings_InternalField() { return *GetNativePointerField<FNetworkPhysicsSettingsComponentAsync**>(this, "UNetworkPhysicsSettingsComponent.NetworkPhysicsSettings_Internal"); }
-	void OnUnregister() { NativeCall<void>(this, "UNetworkPhysicsSettingsComponent.OnUnregister()"); }
-	void OnComponentPhysicsStateChanged(UPrimitiveComponent* ChangedComponent, EComponentPhysicsStateChange StateChange) { NativeCall<void, UPrimitiveComponent*, EComponentPhysicsStateChange>(this, "UNetworkPhysicsSettingsComponent.OnComponentPhysicsStateChanged(UPrimitiveComponent*,EComponentPhysicsStateChange)", ChangedComponent, StateChange); }
-	static UNetworkPhysicsSettingsComponent* GetSettingsForActor(AActor* Owner) { return NativeCall<UNetworkPhysicsSettingsComponent*, AActor*>(nullptr, "UNetworkPhysicsSettingsComponent.GetSettingsForActor(AActor*)", Owner); }
-	void OnRegister() { NativeCall<void>(this, "UNetworkPhysicsSettingsComponent.OnRegister()"); }
-	void BeginPlay() { NativeCall<void>(this, "UNetworkPhysicsSettingsComponent.BeginPlay()"); }
+	FNetworkPhysicsSettingsComponentAsync*& NetworkPhysicsSettings_InternalField() { return *GetNativePointerField<FNetworkPhysicsSettingsComponentAsync**>(this, ASAAPI_CACHED_FIELD("UNetworkPhysicsSettingsComponent.NetworkPhysicsSettings_Internal")); }
+	void OnUnregister() { NativeCall<void>(this, ASAAPI_CACHED_FUNCTION("UNetworkPhysicsSettingsComponent.OnUnregister()")); }
+	void OnComponentPhysicsStateChanged(UPrimitiveComponent* ChangedComponent, EComponentPhysicsStateChange StateChange) { NativeCall<void, UPrimitiveComponent*, EComponentPhysicsStateChange>(this, ASAAPI_CACHED_FUNCTION("UNetworkPhysicsSettingsComponent.OnComponentPhysicsStateChanged(UPrimitiveComponent*,EComponentPhysicsStateChange)"), ChangedComponent, StateChange); }
+	static UNetworkPhysicsSettingsComponent* GetSettingsForActor(AActor* Owner) { return NativeCall<UNetworkPhysicsSettingsComponent*, AActor*>(nullptr, ASAAPI_CACHED_FUNCTION("UNetworkPhysicsSettingsComponent.GetSettingsForActor(AActor*)"), Owner); }
+	void OnRegister() { NativeCall<void>(this, ASAAPI_CACHED_FUNCTION("UNetworkPhysicsSettingsComponent.OnRegister()")); }
+	void BeginPlay() { NativeCall<void>(this, ASAAPI_CACHED_FUNCTION("UNetworkPhysicsSettingsComponent.BeginPlay()")); }
 };

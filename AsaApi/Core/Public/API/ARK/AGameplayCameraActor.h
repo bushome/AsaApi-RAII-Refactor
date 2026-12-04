@@ -12,6 +12,6 @@ public:
 	static UClass* StaticClass() { return AsaApi::ResolveClass("AGameplayCameraActor"); }
 	static UClass* GetPrivateStaticClass() { return AsaApi::ResolveClass("AGameplayCameraActor"); }
 
-	USceneComponent* GetDefaultAttachComponent() { return NativeCall<USceneComponent*>(this, "AGameplayCameraActor.GetDefaultAttachComponent()"); }
-	UGameplayCameraComponentBase* GetCameraComponentBase() { return NativeCall<UGameplayCameraComponentBase*>(this, "AGameplayCameraActor.GetCameraComponentBase()"); }
+	USceneComponent* GetDefaultAttachComponent() { return NativeCall<USceneComponent*>(this, ASAAPI_CACHED_FUNCTION("AGameplayCameraActor.GetDefaultAttachComponent()")); }
+	UGameplayCameraComponentBase* GetCameraComponentBase() { return NativeCall<UGameplayCameraComponentBase*>(this, ASAAPI_CACHED_FUNCTION("AGameplayCameraActor.GetCameraComponentBase()")); }
 };

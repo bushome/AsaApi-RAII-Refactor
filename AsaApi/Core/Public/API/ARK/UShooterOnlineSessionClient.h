@@ -12,5 +12,5 @@ public:
 	static UClass* StaticClass() { return AsaApi::ResolveClass("UShooterOnlineSessionClient"); }
 	static UClass* GetPrivateStaticClass() { return AsaApi::ResolveClass("UShooterOnlineSessionClient"); }
 
-	bool ShouldAcceptInvite(int ControllerId, const FOnlineSessionSearchResult& SearchResult) { return NativeCall<bool, int, const FOnlineSessionSearchResult&>(this, "UShooterOnlineSessionClient.ShouldAcceptInvite(int,FOnlineSessionSearchResult&)", ControllerId, SearchResult); }
+	bool ShouldAcceptInvite(int ControllerId, const FOnlineSessionSearchResult& SearchResult) { return NativeCall<bool, int, const FOnlineSessionSearchResult&>(this, ASAAPI_CACHED_FUNCTION("UShooterOnlineSessionClient.ShouldAcceptInvite(int,FOnlineSessionSearchResult&)"), ControllerId, SearchResult); }
 };

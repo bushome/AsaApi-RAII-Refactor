@@ -12,5 +12,5 @@ public:
 	static UClass* GetPrivateStaticClass() { return AsaApi::ResolveClass("UFieldSystemMetaData"); }
 
 	static UClass* StaticClass() { return AsaApi::ResolveClass("UFieldSystemMetaData"); }
-	FFieldSystemMetaData* NewMetaData() { return NativeCall<FFieldSystemMetaData*>(this, "UFieldSystemMetaData.NewMetaData()"); }
+	FFieldSystemMetaData* NewMetaData() { return NativeCall<FFieldSystemMetaData*>(this, ASAAPI_CACHED_FUNCTION("UFieldSystemMetaData.NewMetaData()")); }
 };

@@ -14,5 +14,5 @@ struct AInfo : AActor
 	static UClass* GetPrivateStaticClass() { return AsaApi::ResolveClass("AInfo"); }
 	//void AInfo(const FObjectInitializer* ObjectInitializer) { NativeCall<void, const FObjectInitializer*>(this, "AInfo.AInfo(FObjectInitializer*)", ObjectInitializer); }
 
-	bool IsLevelBoundsRelevant() { return NativeCall<bool>(this, "AInfo.IsLevelBoundsRelevant()"); }
+	bool IsLevelBoundsRelevant() { return NativeCall<bool>(this, ASAAPI_CACHED_FUNCTION("AInfo.IsLevelBoundsRelevant()")); }
 };

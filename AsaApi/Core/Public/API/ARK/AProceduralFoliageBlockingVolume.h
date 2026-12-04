@@ -12,5 +12,5 @@ public:
 	static UClass* StaticClass() { return AsaApi::ResolveClass("AProceduralFoliageBlockingVolume"); }
 	static UClass* GetPrivateStaticClass() { return AsaApi::ResolveClass("AProceduralFoliageBlockingVolume"); }
 
-	FFoliageDensityFalloff& DensityFalloffField() { return *GetNativePointerField<FFoliageDensityFalloff*>(this, "AProceduralFoliageBlockingVolume.DensityFalloff"); }
+	FFoliageDensityFalloff& DensityFalloffField() { return *GetNativePointerField<FFoliageDensityFalloff*>(this, ASAAPI_CACHED_FIELD("AProceduralFoliageBlockingVolume.DensityFalloff")); }
 };

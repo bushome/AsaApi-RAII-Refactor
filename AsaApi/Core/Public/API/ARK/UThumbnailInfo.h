@@ -12,5 +12,5 @@ public:
 	UThumbnailInfo& operator=(const UThumbnailInfo&) = delete;
 	static UClass* StaticClass() { return AsaApi::ResolveClass("UThumbnailInfo"); }
 	static UClass* GetPrivateStaticClass() { return AsaApi::ResolveClass("UThumbnailInfo"); }
-	bool IsEditorOnly() { return NativeCall<bool>(this, "UThumbnailInfo.IsEditorOnly()"); }
+	bool IsEditorOnly() { return NativeCall<bool>(this, ASAAPI_CACHED_FUNCTION("UThumbnailInfo.IsEditorOnly()")); }
 };

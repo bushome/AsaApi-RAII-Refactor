@@ -26,14 +26,14 @@ public:
 		, MaxInstanceScale(-MAX_flt)
 	{
 	}
-    UE::Math::TVector<float>& BoundMinField() { return *GetNativePointerField<UE::Math::TVector<float>*>(this, "FClusterNode.BoundMin"); }
-    int& FirstChildField() { return *GetNativePointerField<int*>(this, "FClusterNode.FirstChild"); }
-    UE::Math::TVector<float>& BoundMaxField() { return *GetNativePointerField<UE::Math::TVector<float>*>(this, "FClusterNode.BoundMax"); }
-    int& LastChildField() { return *GetNativePointerField<int*>(this, "FClusterNode.LastChild"); }
-    int& FirstInstanceField() { return *GetNativePointerField<int*>(this, "FClusterNode.FirstInstance"); }
-    int& LastInstanceField() { return *GetNativePointerField<int*>(this, "FClusterNode.LastInstance"); }
-    UE::Math::TVector<float>& MinInstanceScaleField() { return *GetNativePointerField<UE::Math::TVector<float>*>(this, "FClusterNode.MinInstanceScale"); }
-    UE::Math::TVector<float>& MaxInstanceScaleField() { return *GetNativePointerField<UE::Math::TVector<float>*>(this, "FClusterNode.MaxInstanceScale"); }
+    UE::Math::TVector<float>& BoundMinField() { return *GetNativePointerField<UE::Math::TVector<float>*>(this, ASAAPI_CACHED_FIELD("FClusterNode.BoundMin")); }
+    int& FirstChildField() { return *GetNativePointerField<int*>(this, ASAAPI_CACHED_FIELD("FClusterNode.FirstChild")); }
+    UE::Math::TVector<float>& BoundMaxField() { return *GetNativePointerField<UE::Math::TVector<float>*>(this, ASAAPI_CACHED_FIELD("FClusterNode.BoundMax")); }
+    int& LastChildField() { return *GetNativePointerField<int*>(this, ASAAPI_CACHED_FIELD("FClusterNode.LastChild")); }
+    int& FirstInstanceField() { return *GetNativePointerField<int*>(this, ASAAPI_CACHED_FIELD("FClusterNode.FirstInstance")); }
+    int& LastInstanceField() { return *GetNativePointerField<int*>(this, ASAAPI_CACHED_FIELD("FClusterNode.LastInstance")); }
+    UE::Math::TVector<float>& MinInstanceScaleField() { return *GetNativePointerField<UE::Math::TVector<float>*>(this, ASAAPI_CACHED_FIELD("FClusterNode.MinInstanceScale")); }
+    UE::Math::TVector<float>& MaxInstanceScaleField() { return *GetNativePointerField<UE::Math::TVector<float>*>(this, ASAAPI_CACHED_FIELD("FClusterNode.MaxInstanceScale")); }
 };
 static_assert(sizeof(FClusterNode) == 64);
 static_assert(offsetof(FClusterNode, BoundMin) == 0);

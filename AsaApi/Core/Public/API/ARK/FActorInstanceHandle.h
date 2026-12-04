@@ -28,12 +28,12 @@ struct FActorInstanceHandle
     explicit FActorInstanceHandle(AActor* Actor)
     {
         NativeCall<void, AActor*>(this,
-            "FActorInstanceHandle.FActorInstanceHandle(AActor*)", Actor);
+            ASAAPI_CACHED_FUNCTION("FActorInstanceHandle.FActorInstanceHandle(AActor*)"), Actor);
     }
     FActorInstanceHandle(AActor* Actor, const UPrimitiveComponent* Component, int Index)
     {
         NativeCall<void, AActor*, const UPrimitiveComponent*, int>(this,
-            "FActorInstanceHandle.FActorInstanceHandle(AActor*,UPrimitiveComponent*,int)",
+            ASAAPI_CACHED_FUNCTION("FActorInstanceHandle.FActorInstanceHandle(AActor*,UPrimitiveComponent*,int)"),
             Actor, Component, Index);
     }
     FActorInstanceHandle(const UPrimitiveComponent* Component, int Index)
@@ -41,13 +41,13 @@ struct FActorInstanceHandle
     FActorInstanceHandle(FManagerInterface Manager, int Index)
     {
         NativeCall<void, FManagerInterface, int>(this,
-            "FActorInstanceHandle.FActorInstanceHandle(TWeakInterfacePtr<IActorInstanceManagerInterface>,int)",
+            ASAAPI_CACHED_FUNCTION("FActorInstanceHandle.FActorInstanceHandle(TWeakInterfacePtr<IActorInstanceManagerInterface>,int)"),
             Manager, Index);
     }
     FActorInstanceHandle(const FActorInstanceHandle& Other)
     {
         NativeCall<void, const FActorInstanceHandle&>(this,
-            "FActorInstanceHandle.FActorInstanceHandle(FActorInstanceHandle&)", Other);
+            ASAAPI_CACHED_FUNCTION("FActorInstanceHandle.FActorInstanceHandle(FActorInstanceHandle&)"), Other);
     }
 
     FActorInstanceHandle& operator=(const FActorInstanceHandle&) = default;
@@ -55,32 +55,32 @@ struct FActorInstanceHandle
     FActorInstanceHandle& operator=(AActor* Actor)
     {
         return NativeCall<FActorInstanceHandle&, AActor*>(this,
-            "FActorInstanceHandle.operator=(AActor*)", Actor);
+            ASAAPI_CACHED_FUNCTION("FActorInstanceHandle.operator=(AActor*)"), Actor);
     }
 
     static FActorInstanceHandle MakeDehydratedActorHandle(UObject& Manager, int Index)
     {
         return NativeCall<FActorInstanceHandle, UObject&, int>(nullptr,
-            "FActorInstanceHandle.MakeDehydratedActorHandle(UObject&,int)", Manager, Index);
+            ASAAPI_CACHED_FUNCTION("FActorInstanceHandle.MakeDehydratedActorHandle(UObject&,int)"), Manager, Index);
     }
     static FActorInstanceHandle MakeActorHandleToResolve(
         const TWeakObjectPtr<UPrimitiveComponent>& Component, int Index)
     {
         return NativeCall<FActorInstanceHandle, const TWeakObjectPtr<UPrimitiveComponent>&, int>(nullptr,
-            "FActorInstanceHandle.MakeActorHandleToResolve(TWeakObjectPtr<UPrimitiveComponent,FWeakObjectPtr>&,int)",
+            ASAAPI_CACHED_FUNCTION("FActorInstanceHandle.MakeActorHandleToResolve(TWeakObjectPtr<UPrimitiveComponent,FWeakObjectPtr>&,int)"),
             Component, Index);
     }
 
     AActor* FetchActor() const
     {
-        return NativeCall<AActor*>(this, "FActorInstanceHandle.FetchActor()");
+        return NativeCall<AActor*>(this, ASAAPI_CACHED_FUNCTION("FActorInstanceHandle.FetchActor()"));
     }
     template<class T> T* FetchActor() const
     {
         if constexpr (std::is_same_v<T, APawn>)
-            return NativeCall<T*>(this, "FActorInstanceHandle.FetchActor<APawn>()");
+            return NativeCall<T*>(this, ASAAPI_CACHED_FUNCTION("FActorInstanceHandle.FetchActor<APawn>()"));
         else if constexpr (std::is_same_v<T, AWaterBody>)
-            return NativeCall<T*>(this, "FActorInstanceHandle.FetchActor<AWaterBody>()");
+            return NativeCall<T*>(this, ASAAPI_CACHED_FUNCTION("FActorInstanceHandle.FetchActor<AWaterBody>()"));
         else
         {
             static_assert(std::is_base_of_v<AActor, T>, "T must derive from AActor");
@@ -89,24 +89,24 @@ struct FActorInstanceHandle
     }
     AActor* GetManagingActor() const
     {
-        return NativeCall<AActor*>(this, "FActorInstanceHandle.GetManagingActor()");
+        return NativeCall<AActor*>(this, ASAAPI_CACHED_FUNCTION("FActorInstanceHandle.GetManagingActor()"));
     }
     AActor* GetCachedActor() const
     {
-        return NativeCall<AActor*>(this, "FActorInstanceHandle.GetCachedActor()");
+        return NativeCall<AActor*>(this, ASAAPI_CACHED_FUNCTION("FActorInstanceHandle.GetCachedActor()"));
     }
     void SetCachedActor(AActor* Actor) const
     {
-        NativeCall<void, AActor*>(this, "FActorInstanceHandle.SetCachedActor(AActor*)", Actor);
+        NativeCall<void, AActor*>(this, ASAAPI_CACHED_FUNCTION("FActorInstanceHandle.SetCachedActor(AActor*)"), Actor);
     }
     UClass* GetRepresentedClass() const
     {
-        return NativeCall<UClass*>(this, "FActorInstanceHandle.GetRepresentedClass()");
+        return NativeCall<UClass*>(this, ASAAPI_CACHED_FUNCTION("FActorInstanceHandle.GetRepresentedClass()"));
     }
     bool DoesRepresentClass(const UClass* Class) const
     {
         return NativeCall<bool, const UClass*>(this,
-            "FActorInstanceHandle.DoesRepresentClass(UClass*)", Class);
+            ASAAPI_CACHED_FUNCTION("FActorInstanceHandle.DoesRepresentClass(UClass*)"), Class);
     }
     FVector GetLocation() const
     {
@@ -117,15 +117,15 @@ struct FActorInstanceHandle
     FVector* GetLocation(FVector* Result) const
     {
         return NativeCall<FVector*, FVector*>(this,
-            "FActorInstanceHandle.GetLocation()", Result);
+            ASAAPI_CACHED_FUNCTION("FActorInstanceHandle.GetLocation()"), Result);
     }
     bool IsValid() const
     {
-        return NativeCall<bool>(this, "FActorInstanceHandle.IsValid()");
+        return NativeCall<bool>(this, ASAAPI_CACHED_FUNCTION("FActorInstanceHandle.IsValid()"));
     }
     void ResolveHandle() const
     {
-        NativeCall<void>(this, "FActorInstanceHandle.ResolveHandle()");
+        NativeCall<void>(this, ASAAPI_CACHED_FUNCTION("FActorInstanceHandle.ResolveHandle()"));
     }
     int GetInstanceIndex() const { return InstanceIndex; }
     FManagerInterface GetManagerInterface() const { return ManagerInterface; }
@@ -133,7 +133,7 @@ struct FActorInstanceHandle
     bool operator==(const AActor* Actor) const
     {
         return NativeCall<bool, const AActor*>(this,
-            "FActorInstanceHandle.operator==(AActor*)", Actor);
+            ASAAPI_CACHED_FUNCTION("FActorInstanceHandle.operator==(AActor*)"), Actor);
     }
     bool operator!=(const AActor* Actor) const { return !(*this == Actor); }
 
@@ -149,12 +149,12 @@ struct FActorInstanceHandle
     friend unsigned int GetTypeHash(const FActorInstanceHandle& Handle)
     {
         return NativeCall<unsigned int, const FActorInstanceHandle&>(nullptr,
-            "Global.GetTypeHash(FActorInstanceHandle&)", Handle);
+            ASAAPI_CACHED_FUNCTION("Global.GetTypeHash(FActorInstanceHandle&)"), Handle);
     }
     friend FArchive& operator<<(FArchive& Ar, FActorInstanceHandle& Handle)
     {
         return NativeCall<FArchive&, FArchive&, FActorInstanceHandle&>(nullptr,
-            "Global.operator<<(FArchive&,FActorInstanceHandle&)", Ar, Handle);
+            ASAAPI_CACHED_FUNCTION("Global.operator<<(FArchive&,FActorInstanceHandle&)"), Ar, Handle);
     }
 };
 

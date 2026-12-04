@@ -5,7 +5,7 @@ struct APrimalPersistentWorldData : ASaveGameActor
 {
 	// Fields
 
-	TArray<FPlayerDeathReason, TSizedDefaultAllocator<32> >& PlayerDeathReasonsField() { return *GetNativePointerField<TArray<FPlayerDeathReason, TSizedDefaultAllocator<32> >*>(this, "APrimalPersistentWorldData.PlayerDeathReasons"); }
+	TArray<FPlayerDeathReason, TSizedDefaultAllocator<32> >& PlayerDeathReasonsField() { return *GetNativePointerField<TArray<FPlayerDeathReason, TSizedDefaultAllocator<32> >*>(this, ASAAPI_CACHED_FIELD("APrimalPersistentWorldData.PlayerDeathReasons")); }
 
 	// Bitfields
 

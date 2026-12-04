@@ -12,7 +12,7 @@ public:
 	UNetworkPhysicsSettingsDataAsset& operator=(const UNetworkPhysicsSettingsDataAsset&) = delete;
 	static UClass* StaticClass() { return AsaApi::ResolveClass("UNetworkPhysicsSettingsDataAsset"); }
 	static UClass* GetPrivateStaticClass() { return AsaApi::ResolveClass("UNetworkPhysicsSettingsDataAsset"); }
-	bool& bInitializedField() { return *GetNativePointerField<bool*>(this, "UNetworkPhysicsSettingsDataAsset.bInitialized"); }
-	FNetworkPhysicsSettingsData& SettingsField() { return *GetNativePointerField<FNetworkPhysicsSettingsData*>(this, "UNetworkPhysicsSettingsDataAsset.Settings"); }
-	void PostInitProperties() { NativeCall<void>(this, "UNetworkPhysicsSettingsDataAsset.PostInitProperties()"); }
+	bool& bInitializedField() { return *GetNativePointerField<bool*>(this, ASAAPI_CACHED_FIELD("UNetworkPhysicsSettingsDataAsset.bInitialized")); }
+	FNetworkPhysicsSettingsData& SettingsField() { return *GetNativePointerField<FNetworkPhysicsSettingsData*>(this, ASAAPI_CACHED_FIELD("UNetworkPhysicsSettingsDataAsset.Settings")); }
+	void PostInitProperties() { NativeCall<void>(this, ASAAPI_CACHED_FUNCTION("UNetworkPhysicsSettingsDataAsset.PostInitProperties()")); }
 };

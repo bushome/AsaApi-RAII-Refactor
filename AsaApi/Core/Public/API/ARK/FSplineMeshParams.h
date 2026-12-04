@@ -32,17 +32,17 @@ public:
 		, NaniteClusterBoundsScale(1.0f)
 	{
 	}
-    UE::Math::TVector<double>& StartPosField() { return *GetNativePointerField<UE::Math::TVector<double>*>(this, "FSplineMeshParams.StartPos"); }
-    UE::Math::TVector<double>& StartTangentField() { return *GetNativePointerField<UE::Math::TVector<double>*>(this, "FSplineMeshParams.StartTangent"); }
-    UE::Math::TVector2<double>& StartScaleField() { return *GetNativePointerField<UE::Math::TVector2<double>*>(this, "FSplineMeshParams.StartScale"); }
-    float& StartRollField() { return *GetNativePointerField<float*>(this, "FSplineMeshParams.StartRoll"); }
-    float& EndRollField() { return *GetNativePointerField<float*>(this, "FSplineMeshParams.EndRoll"); }
-    UE::Math::TVector2<double>& StartOffsetField() { return *GetNativePointerField<UE::Math::TVector2<double>*>(this, "FSplineMeshParams.StartOffset"); }
-    UE::Math::TVector<double>& EndPosField() { return *GetNativePointerField<UE::Math::TVector<double>*>(this, "FSplineMeshParams.EndPos"); }
-    UE::Math::TVector2<double>& EndScaleField() { return *GetNativePointerField<UE::Math::TVector2<double>*>(this, "FSplineMeshParams.EndScale"); }
-    UE::Math::TVector<double>& EndTangentField() { return *GetNativePointerField<UE::Math::TVector<double>*>(this, "FSplineMeshParams.EndTangent"); }
-    UE::Math::TVector2<double>& EndOffsetField() { return *GetNativePointerField<UE::Math::TVector2<double>*>(this, "FSplineMeshParams.EndOffset"); }
-    float& NaniteClusterBoundsScaleField() { return *GetNativePointerField<float*>(this, "FSplineMeshParams.NaniteClusterBoundsScale"); }
+    UE::Math::TVector<double>& StartPosField() { return *GetNativePointerField<UE::Math::TVector<double>*>(this, ASAAPI_CACHED_FIELD("FSplineMeshParams.StartPos")); }
+    UE::Math::TVector<double>& StartTangentField() { return *GetNativePointerField<UE::Math::TVector<double>*>(this, ASAAPI_CACHED_FIELD("FSplineMeshParams.StartTangent")); }
+    UE::Math::TVector2<double>& StartScaleField() { return *GetNativePointerField<UE::Math::TVector2<double>*>(this, ASAAPI_CACHED_FIELD("FSplineMeshParams.StartScale")); }
+    float& StartRollField() { return *GetNativePointerField<float*>(this, ASAAPI_CACHED_FIELD("FSplineMeshParams.StartRoll")); }
+    float& EndRollField() { return *GetNativePointerField<float*>(this, ASAAPI_CACHED_FIELD("FSplineMeshParams.EndRoll")); }
+    UE::Math::TVector2<double>& StartOffsetField() { return *GetNativePointerField<UE::Math::TVector2<double>*>(this, ASAAPI_CACHED_FIELD("FSplineMeshParams.StartOffset")); }
+    UE::Math::TVector<double>& EndPosField() { return *GetNativePointerField<UE::Math::TVector<double>*>(this, ASAAPI_CACHED_FIELD("FSplineMeshParams.EndPos")); }
+    UE::Math::TVector2<double>& EndScaleField() { return *GetNativePointerField<UE::Math::TVector2<double>*>(this, ASAAPI_CACHED_FIELD("FSplineMeshParams.EndScale")); }
+    UE::Math::TVector<double>& EndTangentField() { return *GetNativePointerField<UE::Math::TVector<double>*>(this, ASAAPI_CACHED_FIELD("FSplineMeshParams.EndTangent")); }
+    UE::Math::TVector2<double>& EndOffsetField() { return *GetNativePointerField<UE::Math::TVector2<double>*>(this, ASAAPI_CACHED_FIELD("FSplineMeshParams.EndOffset")); }
+    float& NaniteClusterBoundsScaleField() { return *GetNativePointerField<float*>(this, ASAAPI_CACHED_FIELD("FSplineMeshParams.NaniteClusterBoundsScale")); }
 };
 static_assert(sizeof(FSplineMeshParams) == 176);
 static_assert(offsetof(FSplineMeshParams, StartPos) == 0);

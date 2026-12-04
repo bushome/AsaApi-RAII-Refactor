@@ -108,11 +108,11 @@ private:
 
 	static FNameEntryId FromValidEName(EName Ename)
 	{
-		return NativeCall<FNameEntryId, EName>(nullptr, "FNameEntryId.FromValidEName(EName)", Ename);
+		return NativeCall<FNameEntryId, EName>(nullptr, ASAAPI_CACHED_FUNCTION("FNameEntryId.FromValidEName(EName)"), Ename);
 	}
 	static FNameEntryId FromValidENamePostInit(EName Ename)
 	{
-		return NativeCall<FNameEntryId, EName>(nullptr, "FNameEntryId.FromValidEName(EName)", Ename);
+		return NativeCall<FNameEntryId, EName>(nullptr, ASAAPI_CACHED_FUNCTION("FNameEntryId.FromValidEName(EName)"), Ename);
 	}
 
 public:
@@ -289,12 +289,12 @@ public:
 	/** Appends name to string. May allocate. */
 	void AppendNameToString(FString& OutString) const
 	{
-		NativeCall<void, FString&>(this, "FNameEntry.AppendNameToString(FString&)", OutString);
+		NativeCall<void, FString&>(this, ASAAPI_CACHED_FUNCTION("FNameEntry.AppendNameToString(FString&)"), OutString);
 	}
 
 	/** Appends name to string builder. */
-	void AppendNameToString(TStringBuilderBase<wchar_t>& Out) { NativeCall<void, TStringBuilderBase<wchar_t>&>(this, "FNameEntry.AppendNameToString(TStringBuilderBase<wchar_t>&)", Out); }
-	void AppendNameToString(TStringBuilderBase<char8_t>& Out) { NativeCall<void, TStringBuilderBase<char8_t>&>(this, "FNameEntry.AppendNameToString(TStringBuilderBase<char8_t>&)", Out); }
+	void AppendNameToString(TStringBuilderBase<wchar_t>& Out) { NativeCall<void, TStringBuilderBase<wchar_t>&>(this, ASAAPI_CACHED_FUNCTION("FNameEntry.AppendNameToString(TStringBuilderBase<wchar_t>&)"), Out); }
+	void AppendNameToString(TStringBuilderBase<char8_t>& Out) { NativeCall<void, TStringBuilderBase<char8_t>&>(this, ASAAPI_CACHED_FUNCTION("FNameEntry.AppendNameToString(TStringBuilderBase<char8_t>&)"), Out); }
 	
 	// Current counterpart already declared: AppendNameToString.
 
@@ -631,7 +631,7 @@ public:
 	/** Get name without number part as a dynamically allocated string */
 	FString* GetPlainNameString(FString *result) const
 	{
-		return NativeCall<FString*, FString*>(this, "FName.GetPlainNameString()", result);
+		return NativeCall<FString*, FString*>(this, ASAAPI_CACHED_FUNCTION("FName.GetPlainNameString()"), result);
 	}
 
 	/** Convert name without number part into TCHAR buffer and returns string length. Doesn't allocate. */
@@ -672,7 +672,7 @@ public:
 	 */
 	void ToString(FString& Out) const
 	{
-		NativeCall<void, FString*>(this, "FName.ToString(FString&)", &Out);
+		NativeCall<void, FString*>(this, ASAAPI_CACHED_FUNCTION("FName.ToString(FString&)"), &Out);
 	}
 
 	/**
@@ -1003,7 +1003,7 @@ public:
 
 	FName(const char* Name, EFindName FindType = FNAME_Add)
 	{
-		NativeCall<void, const char*, EFindName>(this, "FName.FName(char*,EFindName)", Name, FindType);
+		NativeCall<void, const char*, EFindName>(this, ASAAPI_CACHED_FUNCTION("FName.FName(char*,EFindName)"), Name, FindType);
 	}
 
 

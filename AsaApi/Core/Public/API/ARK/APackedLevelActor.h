@@ -12,6 +12,6 @@ public:
 	static UClass* StaticClass() { return AsaApi::ResolveClass("APackedLevelActor"); }
 	static UClass* GetPrivateStaticClass() { return AsaApi::ResolveClass("APackedLevelActor"); }
 
-	bool IsLoadingEnabled() { return NativeCall<bool>(this, "APackedLevelActor.IsLoadingEnabled()"); }
-	void Serialize(FArchive& Ar) { NativeCall<void, FArchive&>(this, "APackedLevelActor.Serialize(FArchive&)", Ar); }
+	bool IsLoadingEnabled() { return NativeCall<bool>(this, ASAAPI_CACHED_FUNCTION("APackedLevelActor.IsLoadingEnabled()")); }
+	void Serialize(FArchive& Ar) { NativeCall<void, FArchive&>(this, ASAAPI_CACHED_FUNCTION("APackedLevelActor.Serialize(FArchive&)"), Ar); }
 };

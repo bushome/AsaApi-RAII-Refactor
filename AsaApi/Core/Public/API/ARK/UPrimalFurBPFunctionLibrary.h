@@ -12,5 +12,5 @@ public:
 	static UClass* StaticClass() { return AsaApi::ResolveClass("UPrimalFurBPFunctionLibrary"); }
 	static UClass* GetPrivateStaticClass() { return AsaApi::ResolveClass("UPrimalFurBPFunctionLibrary"); }
 
-	static float CalculateCameraData(UActorComponent* FurComp, bool& InAnyFrustrumRet) { return NativeCall<float, UActorComponent*, bool&>(nullptr, "UPrimalFurBPFunctionLibrary.CalculateCameraData(UActorComponent*,bool&)", FurComp, InAnyFrustrumRet); }
+	static float CalculateCameraData(UActorComponent* FurComp, bool& InAnyFrustrumRet) { return NativeCall<float, UActorComponent*, bool&>(nullptr, ASAAPI_CACHED_FUNCTION("UPrimalFurBPFunctionLibrary.CalculateCameraData(UActorComponent*,bool&)"), FurComp, InAnyFrustrumRet); }
 };

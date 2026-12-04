@@ -176,33 +176,33 @@ struct UObjectBaseUtility : UObjectBase
 	//bool IsA<class ULinkerPlaceholderFunction>() { return NativeCall<bool>(this, "UObjectBaseUtility.IsA<class ULinkerPlaceholderFunction>()"); }
 	//bool IsA<class UFunction>() { return NativeCall<bool>(this, "UObjectBaseUtility.IsA<class UFunction>()"); }
 	//bool IsA<class UStruct>() { return NativeCall<bool>(this, "UObjectBaseUtility.IsA<class UStruct>()"); }
-	FPackageFileVersion* GetLinkerUEVersion(FPackageFileVersion* result) { return NativeCall<FPackageFileVersion*, FPackageFileVersion*>(this, "UObjectBaseUtility.GetLinkerUEVersion()", result); }
-	static __int64 GetLinkerCustomVersion() { return NativeCall<__int64>(nullptr, "UObjectBaseUtility.GetLinkerCustomVersion(FGuid)"); }
+	FPackageFileVersion* GetLinkerUEVersion(FPackageFileVersion* result) { return NativeCall<FPackageFileVersion*, FPackageFileVersion*>(this, ASAAPI_CACHED_FUNCTION("UObjectBaseUtility.GetLinkerUEVersion()"), result); }
+	static __int64 GetLinkerCustomVersion() { return NativeCall<__int64>(nullptr, ASAAPI_CACHED_FUNCTION("UObjectBaseUtility.GetLinkerCustomVersion(FGuid)")); }
 	//bool IsA<class UField>() { return NativeCall<bool>(this, "UObjectBaseUtility.IsA<class UField>()"); }
 	//UClass* GetTypedOuter<class UClass>() { return NativeCall<UClass*>(this, "UObjectBaseUtility.GetTypedOuter<class UClass>()"); }
 
-	FString* GetPathName(FString* result, const UObject* StopOuter) { return NativeCall<FString*, FString*, const UObject*>(this, "UObjectBaseUtility.GetPathName(UObject*)", result, StopOuter); }
-	void GetPathName(const UObject* StopOuter, TStringBuilderBase<wchar_t>& ResultString) { NativeCall<void, const UObject*, TStringBuilderBase<wchar_t>&>(this, "UObjectBaseUtility.GetPathName(UObject*,TStringBuilderBase<wchar_t>&)", StopOuter, ResultString); }
-	void GetPathName(const UObject* StopOuter, TStringBuilderBase<wchar_t>* ResultString) const { NativeCall<void, const UObject*, TStringBuilderBase<wchar_t>*>(this, "UObjectBaseUtility.GetPathName(UObject*,TStringBuilderBase<wchar_t>&)", StopOuter, ResultString); }
-	void GetPathName(const UObject* StopOuter, FString& ResultString) const { NativeCall<void, const UObject*, FString&>(this, "UObjectBaseUtility.GetPathName(UObject*,FString&)", StopOuter, ResultString); }
+	FString* GetPathName(FString* result, const UObject* StopOuter) { return NativeCall<FString*, FString*, const UObject*>(this, ASAAPI_CACHED_FUNCTION("UObjectBaseUtility.GetPathName(UObject*)"), result, StopOuter); }
+	void GetPathName(const UObject* StopOuter, TStringBuilderBase<wchar_t>& ResultString) { NativeCall<void, const UObject*, TStringBuilderBase<wchar_t>&>(this, ASAAPI_CACHED_FUNCTION("UObjectBaseUtility.GetPathName(UObject*,TStringBuilderBase<wchar_t>&)"), StopOuter, ResultString); }
+	void GetPathName(const UObject* StopOuter, TStringBuilderBase<wchar_t>* ResultString) const { NativeCall<void, const UObject*, TStringBuilderBase<wchar_t>*>(this, ASAAPI_CACHED_FUNCTION("UObjectBaseUtility.GetPathName(UObject*,TStringBuilderBase<wchar_t>&)"), StopOuter, ResultString); }
+	void GetPathName(const UObject* StopOuter, FString& ResultString) const { NativeCall<void, const UObject*, FString&>(this, ASAAPI_CACHED_FUNCTION("UObjectBaseUtility.GetPathName(UObject*,FString&)"), StopOuter, ResultString); }
 
 	//FString* GetFullName(FString* result, const UObject* StopOuter, EObjectFullNameFlags Flags) { return NativeCall<FString*, FString*, const UObject*, EObjectFullNameFlags>(this, "UObjectBaseUtility.GetFullName(FString&,UObject*,EObjectFullNameFlags)", result, StopOuter, Flags); }
 	//void GetFullName(const UObject* StopOuter, FString* ResultString, EObjectFullNameFlags Flags) { NativeCall<void, const UObject*, FString*, EObjectFullNameFlags>(this, "UObjectBaseUtility.GetFullName(UObject*,FString&,EObjectFullNameFlags)", StopOuter, ResultString, Flags); }
-	FString* GetFullGroupName(FString* result, bool bStartWithOuter) { return NativeCall<FString*, FString*, bool>(this, "UObjectBaseUtility.GetFullGroupName(bool)", result, bStartWithOuter); }
-	UObject* GetOutermostObject() { return NativeCall<UObject*>(this, "UObjectBaseUtility.GetOutermostObject()"); }
-	UPackage* GetPackage() { return NativeCall<UPackage*>(this, "UObjectBaseUtility.GetPackage()"); }
-	bool MarkPackageDirty() { return NativeCall<bool>(this, "UObjectBaseUtility.MarkPackageDirty(bool)"); }
+	FString* GetFullGroupName(FString* result, bool bStartWithOuter) { return NativeCall<FString*, FString*, bool>(this, ASAAPI_CACHED_FUNCTION("UObjectBaseUtility.GetFullGroupName(bool)"), result, bStartWithOuter); }
+	UObject* GetOutermostObject() { return NativeCall<UObject*>(this, ASAAPI_CACHED_FUNCTION("UObjectBaseUtility.GetOutermostObject()")); }
+	UPackage* GetPackage() { return NativeCall<UPackage*>(this, ASAAPI_CACHED_FUNCTION("UObjectBaseUtility.GetPackage()")); }
+	bool MarkPackageDirty() { return NativeCall<bool>(this, ASAAPI_CACHED_FUNCTION("UObjectBaseUtility.MarkPackageDirty(bool)")); }
 	//bool IsTemplate(EObjectFlags TemplateTypes) { return NativeCall<bool, EObjectFlags>(this, "UObjectBaseUtility.IsTemplate(EObjectFlags)", TemplateTypes); }
-	UObject* GetTypedOuter(UClass* Target) { return NativeCall<UObject*, UClass*>(this, "UObjectBaseUtility.GetTypedOuter(UClass*)", Target); }
-	bool IsIn(const UObject* SomeOuter) { return NativeCall<bool, const UObject*>(this, "UObjectBaseUtility.IsIn(UObject*)", SomeOuter); }
-	bool IsInPackage(const UPackage* SomePackage) { return NativeCall<bool, const UPackage*>(this, "UObjectBaseUtility.IsInPackage(UPackage*)", SomePackage); }
-	void* GetInterfaceAddress(UClass* InterfaceClass) { return NativeCall<void*, UClass*>(this, "UObjectBaseUtility.GetInterfaceAddress(UClass*)", InterfaceClass); }
-	bool IsDefaultSubobject() { return NativeCall<bool>(this, "UObjectBaseUtility.IsDefaultSubobject()"); }
-	void AddToCluster(UObjectBaseUtility* ClusterRootOrObjectFromCluster, bool bAddAsMutableObject) { NativeCall<void, UObjectBaseUtility*, bool>(this, "UObjectBaseUtility.AddToCluster(UObjectBaseUtility*,bool)", ClusterRootOrObjectFromCluster, bAddAsMutableObject); }
-	bool CanBeInCluster() { return NativeCall<bool>(this, "UObjectBaseUtility.CanBeInCluster()"); }
-	void CreateCluster() { NativeCall<void>(this, "UObjectBaseUtility.CreateCluster()"); }
-	FLinkerLoad* GetLinker() { return NativeCall<FLinkerLoad*>(this, "UObjectBaseUtility.GetLinker()"); }
-	int GetLinkerIndex() { return NativeCall<int>(this, "UObjectBaseUtility.GetLinkerIndex()"); }
+	UObject* GetTypedOuter(UClass* Target) { return NativeCall<UObject*, UClass*>(this, ASAAPI_CACHED_FUNCTION("UObjectBaseUtility.GetTypedOuter(UClass*)"), Target); }
+	bool IsIn(const UObject* SomeOuter) { return NativeCall<bool, const UObject*>(this, ASAAPI_CACHED_FUNCTION("UObjectBaseUtility.IsIn(UObject*)"), SomeOuter); }
+	bool IsInPackage(const UPackage* SomePackage) { return NativeCall<bool, const UPackage*>(this, ASAAPI_CACHED_FUNCTION("UObjectBaseUtility.IsInPackage(UPackage*)"), SomePackage); }
+	void* GetInterfaceAddress(UClass* InterfaceClass) { return NativeCall<void*, UClass*>(this, ASAAPI_CACHED_FUNCTION("UObjectBaseUtility.GetInterfaceAddress(UClass*)"), InterfaceClass); }
+	bool IsDefaultSubobject() { return NativeCall<bool>(this, ASAAPI_CACHED_FUNCTION("UObjectBaseUtility.IsDefaultSubobject()")); }
+	void AddToCluster(UObjectBaseUtility* ClusterRootOrObjectFromCluster, bool bAddAsMutableObject) { NativeCall<void, UObjectBaseUtility*, bool>(this, ASAAPI_CACHED_FUNCTION("UObjectBaseUtility.AddToCluster(UObjectBaseUtility*,bool)"), ClusterRootOrObjectFromCluster, bAddAsMutableObject); }
+	bool CanBeInCluster() { return NativeCall<bool>(this, ASAAPI_CACHED_FUNCTION("UObjectBaseUtility.CanBeInCluster()")); }
+	void CreateCluster() { NativeCall<void>(this, ASAAPI_CACHED_FUNCTION("UObjectBaseUtility.CreateCluster()")); }
+	FLinkerLoad* GetLinker() { return NativeCall<FLinkerLoad*>(this, ASAAPI_CACHED_FUNCTION("UObjectBaseUtility.GetLinker()")); }
+	int GetLinkerIndex() { return NativeCall<int>(this, ASAAPI_CACHED_FUNCTION("UObjectBaseUtility.GetLinkerIndex()")); }
 	//UMovieSceneTrack* GetTypedOuter<class UMovieSceneTrack>() { return NativeCall<UMovieSceneTrack*>(this, "UObjectBaseUtility.GetTypedOuter<class UMovieSceneTrack>()"); }
 	//IMovieSceneBlenderSystemSupport* GetImplementingOuter<class IMovieSceneBlenderSystemSupport>() { return NativeCall<IMovieSceneBlenderSystemSupport*>(this, "UObjectBaseUtility.GetImplementingOuter<class IMovieSceneBlenderSystemSupport>()"); }
 	//UMovieScenePropertyTrack* GetTypedOuter<class UMovieScenePropertyTrack>() { return NativeCall<UMovieScenePropertyTrack*>(this, "UObjectBaseUtility.GetTypedOuter<class UMovieScenePropertyTrack>()"); }

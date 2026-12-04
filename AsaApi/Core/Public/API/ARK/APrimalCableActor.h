@@ -5,7 +5,7 @@ struct APrimalCableActor : AActor
 {
 	// Fields
 
-	UPrimalCableComponent*& CableComponentField() { return *GetNativePointerField<UPrimalCableComponent**>(this, "APrimalCableActor.CableComponent"); }
+	UPrimalCableComponent*& CableComponentField() { return *GetNativePointerField<UPrimalCableComponent**>(this, ASAAPI_CACHED_FIELD("APrimalCableActor.CableComponent")); }
 
 	// Bitfields
 

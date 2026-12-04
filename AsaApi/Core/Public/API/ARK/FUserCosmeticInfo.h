@@ -5,7 +5,7 @@ struct FUserCosmeticInfo
 {
 	// Fields
 
-	FString& TribeFlagFileField() { return *GetNativePointerField<FString*>(this, "FUserCosmeticInfo.TribeFlagFile"); }
+	FString& TribeFlagFileField() { return *GetNativePointerField<FString*>(this, ASAAPI_CACHED_FIELD("FUserCosmeticInfo.TribeFlagFile")); }
 
 	// Bitfields
 

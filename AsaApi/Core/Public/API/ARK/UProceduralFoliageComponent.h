@@ -12,7 +12,7 @@ public:
 	static UClass* StaticClass() { return AsaApi::ResolveClass("UProceduralFoliageComponent"); }
 	static UClass* GetPrivateStaticClass() { return AsaApi::ResolveClass("UProceduralFoliageComponent"); }
 
-	float& TileOverlapField() { return *GetNativePointerField<float*>(this, "UProceduralFoliageComponent.TileOverlap"); }
-	FGuid& ProceduralGuidField() { return *GetNativePointerField<FGuid*>(this, "UProceduralFoliageComponent.ProceduralGuid"); }
-	void PostEditImport() { NativeCall<void>(this, "UProceduralFoliageComponent.PostEditImport()"); }
+	float& TileOverlapField() { return *GetNativePointerField<float*>(this, ASAAPI_CACHED_FIELD("UProceduralFoliageComponent.TileOverlap")); }
+	FGuid& ProceduralGuidField() { return *GetNativePointerField<FGuid*>(this, ASAAPI_CACHED_FIELD("UProceduralFoliageComponent.ProceduralGuid")); }
+	void PostEditImport() { NativeCall<void>(this, ASAAPI_CACHED_FUNCTION("UProceduralFoliageComponent.PostEditImport()")); }
 };

@@ -12,5 +12,5 @@ public:
 	static UClass* StaticClass() { return AsaApi::ResolveClass("ABoxReflectionCapture"); }
 	static UClass* GetPrivateStaticClass() { return AsaApi::ResolveClass("ABoxReflectionCapture"); }
 
-	UBoxReflectionCaptureComponent* GetBoxCaptureComponent() { return NativeCall<UBoxReflectionCaptureComponent*>(this, "ABoxReflectionCapture.GetBoxCaptureComponent()"); }
+	UBoxReflectionCaptureComponent* GetBoxCaptureComponent() { return NativeCall<UBoxReflectionCaptureComponent*>(this, ASAAPI_CACHED_FUNCTION("ABoxReflectionCapture.GetBoxCaptureComponent()")); }
 };

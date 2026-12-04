@@ -14,11 +14,11 @@ public:
 
 
 
-	bool ShouldEnforceMilestoneOrder() { return NativeCall<bool>(this, "UProgressionTreeGraph_Milestones.ShouldEnforceMilestoneOrder()"); }
+	bool ShouldEnforceMilestoneOrder() { return NativeCall<bool>(this, ASAAPI_CACHED_FUNCTION("UProgressionTreeGraph_Milestones.ShouldEnforceMilestoneOrder()")); }
 	static UClass* StaticClass() { return AsaApi::ResolveClass("UProgressionTreeGraph_Milestones"); }
 
-	BitFieldValue<bool, unsigned char> bIsMilestoneBoard() { return { this, "UProgressionTreeGraph_Milestones.bIsMilestoneBoard"}; }
-	BitFieldValue<bool, unsigned char> bCheckRequiredMaps() { return { this, "UProgressionTreeGraph_Milestones.bCheckRequiredMaps"}; }
+	BitFieldValue<bool, unsigned char> bIsMilestoneBoard() { return { this, ASAAPI_CACHED_BITFIELD("UProgressionTreeGraph_Milestones.bIsMilestoneBoard")}; }
+	BitFieldValue<bool, unsigned char> bCheckRequiredMaps() { return { this, ASAAPI_CACHED_BITFIELD("UProgressionTreeGraph_Milestones.bCheckRequiredMaps")}; }
 
-	void BPOnMilestoneCompleted(FName MilestoneID, AShooterPlayerController* ForPC) { NativeCall<void, FName, AShooterPlayerController*>(this, "UProgressionTreeGraph_Milestones.BPOnMilestoneCompleted(FName,AShooterPlayerController*)", MilestoneID, ForPC); }
+	void BPOnMilestoneCompleted(FName MilestoneID, AShooterPlayerController* ForPC) { NativeCall<void, FName, AShooterPlayerController*>(this, ASAAPI_CACHED_FUNCTION("UProgressionTreeGraph_Milestones.BPOnMilestoneCompleted(FName,AShooterPlayerController*)"), MilestoneID, ForPC); }
 };

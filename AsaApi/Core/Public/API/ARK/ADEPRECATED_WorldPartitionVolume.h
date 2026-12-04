@@ -12,5 +12,5 @@ public:
 	static UClass* StaticClass() { return AsaApi::ResolveClass("ADEPRECATED_WorldPartitionVolume"); }
 	static UClass* GetPrivateStaticClass() { return AsaApi::ResolveClass("ADEPRECATED_WorldPartitionVolume"); }
 
-	bool IsEditorOnly() { return NativeCall<bool>(this, "ADEPRECATED_WorldPartitionVolume.IsEditorOnly()"); }
+	bool IsEditorOnly() { return NativeCall<bool>(this, ASAAPI_CACHED_FUNCTION("ADEPRECATED_WorldPartitionVolume.IsEditorOnly()")); }
 };

@@ -11,6 +11,6 @@ public:
 	AInternalToolFrameworkActor& operator=(const AInternalToolFrameworkActor&) = delete;
 	static UClass* GetPrivateStaticClass() { return AsaApi::ResolveClass("AInternalToolFrameworkActor"); }
 
-	bool& bIsSelectableInEditorField() { return *GetNativePointerField<bool*>(this, "AInternalToolFrameworkActor.bIsSelectableInEditor"); }
+	bool& bIsSelectableInEditorField() { return *GetNativePointerField<bool*>(this, ASAAPI_CACHED_FIELD("AInternalToolFrameworkActor.bIsSelectableInEditor")); }
 	static UClass* StaticClass() { return AsaApi::ResolveClass("AInternalToolFrameworkActor"); }
 };

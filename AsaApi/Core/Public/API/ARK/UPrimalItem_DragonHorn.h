@@ -14,9 +14,9 @@ public:
 
 
 
-	void SyncDisplayFromDragonHornBuff(APrimalBuff_DragonHorn* DragonHornBuff) { NativeCall<void, APrimalBuff_DragonHorn*>(this, "UPrimalItem_DragonHorn.SyncDisplayFromDragonHornBuff(APrimalBuff_DragonHorn*)", DragonHornBuff); }
-	void Use(bool bOverridePlayerInput) { NativeCall<void, bool>(this, "UPrimalItem_DragonHorn.Use(bool)", bOverridePlayerInput); }
-	void LocalUse(AShooterPlayerController* ForPC) { NativeCall<void, AShooterPlayerController*>(this, "UPrimalItem_DragonHorn.LocalUse(AShooterPlayerController*)", ForPC); }
-	bool OpenDragonHornRadial(AShooterPlayerController* ForPC) { return NativeCall<bool, AShooterPlayerController*>(this, "UPrimalItem_DragonHorn.OpenDragonHornRadial(AShooterPlayerController*)", ForPC); }
-	bool CanUse(bool bIgnoreCooldown) { return NativeCall<bool, bool>(this, "UPrimalItem_DragonHorn.CanUse(bool)", bIgnoreCooldown); }
+	void SyncDisplayFromDragonHornBuff(APrimalBuff_DragonHorn* DragonHornBuff) { NativeCall<void, APrimalBuff_DragonHorn*>(this, ASAAPI_CACHED_FUNCTION("UPrimalItem_DragonHorn.SyncDisplayFromDragonHornBuff(APrimalBuff_DragonHorn*)"), DragonHornBuff); }
+	void Use(bool bOverridePlayerInput) { NativeCall<void, bool>(this, ASAAPI_CACHED_FUNCTION("UPrimalItem_DragonHorn.Use(bool)"), bOverridePlayerInput); }
+	void LocalUse(AShooterPlayerController* ForPC) { NativeCall<void, AShooterPlayerController*>(this, ASAAPI_CACHED_FUNCTION("UPrimalItem_DragonHorn.LocalUse(AShooterPlayerController*)"), ForPC); }
+	bool OpenDragonHornRadial(AShooterPlayerController* ForPC) { return NativeCall<bool, AShooterPlayerController*>(this, ASAAPI_CACHED_FUNCTION("UPrimalItem_DragonHorn.OpenDragonHornRadial(AShooterPlayerController*)"), ForPC); }
+	bool CanUse(bool bIgnoreCooldown) { return NativeCall<bool, bool>(this, ASAAPI_CACHED_FUNCTION("UPrimalItem_DragonHorn.CanUse(bool)"), bIgnoreCooldown); }
 };

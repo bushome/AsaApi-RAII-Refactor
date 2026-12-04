@@ -30,34 +30,34 @@ struct FHitResult
 {
 	// Fields
 
-	int& FaceIndexField() { return *GetNativePointerField<int*>(this, "FHitResult.FaceIndex"); }
-	float& TimeField() { return *GetNativePointerField<float*>(this, "FHitResult.Time"); }
-	float& DistanceField() { return *GetNativePointerField<float*>(this, "FHitResult.Distance"); }
-	FVector_NetQuantize& LocationField() { return *GetNativePointerField<FVector_NetQuantize*>(this, "FHitResult.Location"); }
-	FVector_NetQuantize& ImpactPointField() { return *GetNativePointerField<FVector_NetQuantize*>(this, "FHitResult.ImpactPoint"); }
-	FVector_NetQuantizeNormal& NormalField() { return *GetNativePointerField<FVector_NetQuantizeNormal*>(this, "FHitResult.Normal"); }
-	FVector_NetQuantizeNormal& ImpactNormalField() { return *GetNativePointerField<FVector_NetQuantizeNormal*>(this, "FHitResult.ImpactNormal"); }
-	FVector_NetQuantize& TraceStartField() { return *GetNativePointerField<FVector_NetQuantize*>(this, "FHitResult.TraceStart"); }
-	FVector_NetQuantize& TraceEndField() { return *GetNativePointerField<FVector_NetQuantize*>(this, "FHitResult.TraceEnd"); }
-	float& PenetrationDepthField() { return *GetNativePointerField<float*>(this, "FHitResult.PenetrationDepth"); }
-	int& MyItemField() { return *GetNativePointerField<int*>(this, "FHitResult.MyItem"); }
-	int& ItemField() { return *GetNativePointerField<int*>(this, "FHitResult.Item"); }
-	TWeakObjectPtr<UPhysicalMaterial>& PhysMaterialField() { return *GetNativePointerField<TWeakObjectPtr<UPhysicalMaterial>*>(this, "FHitResult.PhysMaterial"); }
-	FActorInstanceHandle& HitObjectHandleField() { return *GetNativePointerField<FActorInstanceHandle*>(this, "FHitResult.HitObjectHandle"); }
-	TWeakObjectPtr<UPrimitiveComponent>& ComponentField() { return *GetNativePointerField<TWeakObjectPtr<UPrimitiveComponent>*>(this, "FHitResult.Component"); }
-	FName& BoneNameField() { return *GetNativePointerField<FName*>(this, "FHitResult.BoneName"); }
-	FName& MyBoneNameField() { return *GetNativePointerField<FName*>(this, "FHitResult.MyBoneName"); }
+	int& FaceIndexField() { return *GetNativePointerField<int*>(this, ASAAPI_CACHED_FIELD("FHitResult.FaceIndex")); }
+	float& TimeField() { return *GetNativePointerField<float*>(this, ASAAPI_CACHED_FIELD("FHitResult.Time")); }
+	float& DistanceField() { return *GetNativePointerField<float*>(this, ASAAPI_CACHED_FIELD("FHitResult.Distance")); }
+	FVector_NetQuantize& LocationField() { return *GetNativePointerField<FVector_NetQuantize*>(this, ASAAPI_CACHED_FIELD("FHitResult.Location")); }
+	FVector_NetQuantize& ImpactPointField() { return *GetNativePointerField<FVector_NetQuantize*>(this, ASAAPI_CACHED_FIELD("FHitResult.ImpactPoint")); }
+	FVector_NetQuantizeNormal& NormalField() { return *GetNativePointerField<FVector_NetQuantizeNormal*>(this, ASAAPI_CACHED_FIELD("FHitResult.Normal")); }
+	FVector_NetQuantizeNormal& ImpactNormalField() { return *GetNativePointerField<FVector_NetQuantizeNormal*>(this, ASAAPI_CACHED_FIELD("FHitResult.ImpactNormal")); }
+	FVector_NetQuantize& TraceStartField() { return *GetNativePointerField<FVector_NetQuantize*>(this, ASAAPI_CACHED_FIELD("FHitResult.TraceStart")); }
+	FVector_NetQuantize& TraceEndField() { return *GetNativePointerField<FVector_NetQuantize*>(this, ASAAPI_CACHED_FIELD("FHitResult.TraceEnd")); }
+	float& PenetrationDepthField() { return *GetNativePointerField<float*>(this, ASAAPI_CACHED_FIELD("FHitResult.PenetrationDepth")); }
+	int& MyItemField() { return *GetNativePointerField<int*>(this, ASAAPI_CACHED_FIELD("FHitResult.MyItem")); }
+	int& ItemField() { return *GetNativePointerField<int*>(this, ASAAPI_CACHED_FIELD("FHitResult.Item")); }
+	TWeakObjectPtr<UPhysicalMaterial>& PhysMaterialField() { return *GetNativePointerField<TWeakObjectPtr<UPhysicalMaterial>*>(this, ASAAPI_CACHED_FIELD("FHitResult.PhysMaterial")); }
+	FActorInstanceHandle& HitObjectHandleField() { return *GetNativePointerField<FActorInstanceHandle*>(this, ASAAPI_CACHED_FIELD("FHitResult.HitObjectHandle")); }
+	TWeakObjectPtr<UPrimitiveComponent>& ComponentField() { return *GetNativePointerField<TWeakObjectPtr<UPrimitiveComponent>*>(this, ASAAPI_CACHED_FIELD("FHitResult.Component")); }
+	FName& BoneNameField() { return *GetNativePointerField<FName*>(this, ASAAPI_CACHED_FIELD("FHitResult.BoneName")); }
+	FName& MyBoneNameField() { return *GetNativePointerField<FName*>(this, ASAAPI_CACHED_FIELD("FHitResult.MyBoneName")); }
 
 	// Bitfields
 
-	BitFieldValue<bool, unsigned __int32> bBlockingHit() { return { this, "FHitResult.bBlockingHit" }; }
-	BitFieldValue<bool, unsigned __int32> bStartPenetrating() { return { this, "FHitResult.bStartPenetrating" }; }
-	BitFieldValue<bool, unsigned __int32> bVolatileCollision() { return { this, "FHitResult.bVolatileCollision" }; }
+	BitFieldValue<bool, unsigned __int32> bBlockingHit() { return { this, ASAAPI_CACHED_BITFIELD("FHitResult.bBlockingHit") }; }
+	BitFieldValue<bool, unsigned __int32> bStartPenetrating() { return { this, ASAAPI_CACHED_BITFIELD("FHitResult.bStartPenetrating") }; }
+	BitFieldValue<bool, unsigned __int32> bVolatileCollision() { return { this, ASAAPI_CACHED_BITFIELD("FHitResult.bVolatileCollision") }; }
 
 	// Functions
 
 // 	static FHitResult* GetReversedHit(FHitResult* result, const FHitResult* Hit) { return NativeCall<FHitResult*, FHitResult*, const FHitResult*>(nullptr, "FHitResult.GetReversedHit(FHitResult&)", result, Hit); }
 // FUNCTION MISSING: FHitResult.GetReversedHit(FHitResult&)
 	static UScriptStruct* StaticStruct() { return FindScriptStruct<FHitResult>(); }
-	bool NetSerialize(FArchive* Ar, UPackageMap* Map, bool* bOutSuccess) { return NativeCall<bool, FArchive*, UPackageMap*, bool*>(this, "FHitResult.NetSerialize(FArchive&,UPackageMap*,bool&)", Ar, Map, bOutSuccess); }
+	bool NetSerialize(FArchive* Ar, UPackageMap* Map, bool* bOutSuccess) { return NativeCall<bool, FArchive*, UPackageMap*, bool*>(this, ASAAPI_CACHED_FUNCTION("FHitResult.NetSerialize(FArchive&,UPackageMap*,bool&)"), Ar, Map, bOutSuccess); }
 };

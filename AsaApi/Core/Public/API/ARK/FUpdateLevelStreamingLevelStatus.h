@@ -14,12 +14,12 @@ public:
     bool bNewShouldBlockOnLoad = false;
     bool bNewShouldBlockOnUnload = false;
     FUpdateLevelStreamingLevelStatus() = default;
-    FName& PackageNameField() { return *GetNativePointerField<FName*>(this, "FUpdateLevelStreamingLevelStatus.PackageName"); }
-    int& LODIndexField() { return *GetNativePointerField<int*>(this, "FUpdateLevelStreamingLevelStatus.LODIndex"); }
-    bool& bNewShouldBeLoadedField() { return *GetNativePointerField<bool*>(this, "FUpdateLevelStreamingLevelStatus.bNewShouldBeLoaded"); }
-    bool& bNewShouldBeVisibleField() { return *GetNativePointerField<bool*>(this, "FUpdateLevelStreamingLevelStatus.bNewShouldBeVisible"); }
-    bool& bNewShouldBlockOnLoadField() { return *GetNativePointerField<bool*>(this, "FUpdateLevelStreamingLevelStatus.bNewShouldBlockOnLoad"); }
-    bool& bNewShouldBlockOnUnloadField() { return *GetNativePointerField<bool*>(this, "FUpdateLevelStreamingLevelStatus.bNewShouldBlockOnUnload"); }
+    FName& PackageNameField() { return *GetNativePointerField<FName*>(this, ASAAPI_CACHED_FIELD("FUpdateLevelStreamingLevelStatus.PackageName")); }
+    int& LODIndexField() { return *GetNativePointerField<int*>(this, ASAAPI_CACHED_FIELD("FUpdateLevelStreamingLevelStatus.LODIndex")); }
+    bool& bNewShouldBeLoadedField() { return *GetNativePointerField<bool*>(this, ASAAPI_CACHED_FIELD("FUpdateLevelStreamingLevelStatus.bNewShouldBeLoaded")); }
+    bool& bNewShouldBeVisibleField() { return *GetNativePointerField<bool*>(this, ASAAPI_CACHED_FIELD("FUpdateLevelStreamingLevelStatus.bNewShouldBeVisible")); }
+    bool& bNewShouldBlockOnLoadField() { return *GetNativePointerField<bool*>(this, ASAAPI_CACHED_FIELD("FUpdateLevelStreamingLevelStatus.bNewShouldBlockOnLoad")); }
+    bool& bNewShouldBlockOnUnloadField() { return *GetNativePointerField<bool*>(this, ASAAPI_CACHED_FIELD("FUpdateLevelStreamingLevelStatus.bNewShouldBlockOnUnload")); }
 };
 static_assert(sizeof(FUpdateLevelStreamingLevelStatus) == 16);
 static_assert(offsetof(FUpdateLevelStreamingLevelStatus, PackageName) == 0);

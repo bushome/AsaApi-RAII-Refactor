@@ -12,5 +12,5 @@ public:
 	static UClass* GetPrivateStaticClass() { return AsaApi::ResolveClass("ALandscapeGizmoActor"); }
 
 	static UClass* StaticClass() { return AsaApi::ResolveClass("ALandscapeGizmoActor"); }
-	bool IsLevelBoundsRelevant() { return NativeCall<bool>(this, "ALandscapeGizmoActor.IsLevelBoundsRelevant()"); }
+	bool IsLevelBoundsRelevant() { return NativeCall<bool>(this, ASAAPI_CACHED_FUNCTION("ALandscapeGizmoActor.IsLevelBoundsRelevant()")); }
 };

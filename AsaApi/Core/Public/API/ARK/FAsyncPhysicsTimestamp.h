@@ -10,8 +10,8 @@ public:
     int ServerFrame = INDEX_NONE;
     int LocalFrame = INDEX_NONE;
     FAsyncPhysicsTimestamp() = default;
-    int& ServerFrameField() { return *GetNativePointerField<int*>(this, "FAsyncPhysicsTimestamp.ServerFrame"); }
-    int& LocalFrameField() { return *GetNativePointerField<int*>(this, "FAsyncPhysicsTimestamp.LocalFrame"); }
+    int& ServerFrameField() { return *GetNativePointerField<int*>(this, ASAAPI_CACHED_FIELD("FAsyncPhysicsTimestamp.ServerFrame")); }
+    int& LocalFrameField() { return *GetNativePointerField<int*>(this, ASAAPI_CACHED_FIELD("FAsyncPhysicsTimestamp.LocalFrame")); }
 };
 static_assert(sizeof(FAsyncPhysicsTimestamp) == 8);
 static_assert(offsetof(FAsyncPhysicsTimestamp, ServerFrame) == 0);

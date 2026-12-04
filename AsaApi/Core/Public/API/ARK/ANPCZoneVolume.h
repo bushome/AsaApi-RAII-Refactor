@@ -12,20 +12,20 @@ public:
 	static UClass* StaticClass() { return AsaApi::ResolveClass("ANPCZoneVolume"); }
 	static UClass* GetPrivateStaticClass() { return AsaApi::ResolveClass("ANPCZoneVolume"); }
 
-	float& HibernatedCountWeightsField() { return *GetNativePointerField<float*>(this, "ANPCZoneVolume.HibernatedCountWeights"); }
-	TArray<TWeakObjectPtr<APrimalDinoCharacter, FWeakObjectPtr>, TSizedDefaultAllocator<32> >& OverlappedDinosField() { return *GetNativePointerField<TArray<TWeakObjectPtr<APrimalDinoCharacter, FWeakObjectPtr>, TSizedDefaultAllocator<32> >*>(this, "ANPCZoneVolume.OverlappedDinos"); }
-	float& CountWeightsField() { return *GetNativePointerField<float*>(this, "ANPCZoneVolume.CountWeights"); }
-	BitFieldValue<bool, unsigned __int32> bOnlyCountWaterDinos() { return { this, "ANPCZoneVolume.bOnlyCountWaterDinos"}; }
-	BitFieldValue<bool, unsigned __int32> bOnlyCountLandDinos() { return { this, "ANPCZoneVolume.bOnlyCountLandDinos"}; }
-	BitFieldValue<bool, unsigned __int32> bDoHigherQualityLedgeDetection() { return { this, "ANPCZoneVolume.bDoHigherQualityLedgeDetection"}; }
-	BitFieldValue<bool, unsigned __int32> bCountTamedDinos() { return { this, "ANPCZoneVolume.bCountTamedDinos"}; }
-	void OnBeginOverlap(AActor* OverlappedActor, AActor* Actor) { NativeCall<void, AActor*, AActor*>(this, "ANPCZoneVolume.OnBeginOverlap(AActor*,AActor*)", OverlappedActor, Actor); }
-	void OnEndOverlap(AActor* OverlappedActor, AActor* Actor) { NativeCall<void, AActor*, AActor*>(this, "ANPCZoneVolume.OnEndOverlap(AActor*,AActor*)", OverlappedActor, Actor); }
-	void BeginPlay() { NativeCall<void>(this, "ANPCZoneVolume.BeginPlay()"); }
-	void EndPlay(EEndPlayReason::Type EndPlayReason) { NativeCall<void, EEndPlayReason::Type>(this, "ANPCZoneVolume.EndPlay(EEndPlayReason::Type)", EndPlayReason); }
-	TArray<APrimalDinoCharacter*, TSizedDefaultAllocator<32> >* GetOverlappedDinos(TArray<APrimalDinoCharacter*, TSizedDefaultAllocator<32> >* result) { return NativeCall<TArray<APrimalDinoCharacter*, TSizedDefaultAllocator<32> >*, TArray<APrimalDinoCharacter*, TSizedDefaultAllocator<32> >*>(this, "ANPCZoneVolume.GetOverlappedDinos()", result); }
-	void ResyncWithHibernationManager() { NativeCall<void>(this, "ANPCZoneVolume.ResyncWithHibernationManager()"); }
-	UObject* _getUObject() { return NativeCall<UObject*>(this, "ANPCZoneVolume._getUObject()"); }
-	void OnDeserializedByGame(EOnDeserializationType::Type DeserializationType) { NativeCall<void, EOnDeserializationType::Type>(this, "ANPCZoneVolume.OnDeserializedByGame(EOnDeserializationType::Type)", DeserializationType); }
-	int GetNumNPCTouching() { return NativeCall<int>(this, "ANPCZoneVolume.GetNumNPCTouching()"); }
+	float& HibernatedCountWeightsField() { return *GetNativePointerField<float*>(this, ASAAPI_CACHED_FIELD("ANPCZoneVolume.HibernatedCountWeights")); }
+	TArray<TWeakObjectPtr<APrimalDinoCharacter, FWeakObjectPtr>, TSizedDefaultAllocator<32> >& OverlappedDinosField() { return *GetNativePointerField<TArray<TWeakObjectPtr<APrimalDinoCharacter, FWeakObjectPtr>, TSizedDefaultAllocator<32> >*>(this, ASAAPI_CACHED_FIELD("ANPCZoneVolume.OverlappedDinos")); }
+	float& CountWeightsField() { return *GetNativePointerField<float*>(this, ASAAPI_CACHED_FIELD("ANPCZoneVolume.CountWeights")); }
+	BitFieldValue<bool, unsigned __int32> bOnlyCountWaterDinos() { return { this, ASAAPI_CACHED_BITFIELD("ANPCZoneVolume.bOnlyCountWaterDinos")}; }
+	BitFieldValue<bool, unsigned __int32> bOnlyCountLandDinos() { return { this, ASAAPI_CACHED_BITFIELD("ANPCZoneVolume.bOnlyCountLandDinos")}; }
+	BitFieldValue<bool, unsigned __int32> bDoHigherQualityLedgeDetection() { return { this, ASAAPI_CACHED_BITFIELD("ANPCZoneVolume.bDoHigherQualityLedgeDetection")}; }
+	BitFieldValue<bool, unsigned __int32> bCountTamedDinos() { return { this, ASAAPI_CACHED_BITFIELD("ANPCZoneVolume.bCountTamedDinos")}; }
+	void OnBeginOverlap(AActor* OverlappedActor, AActor* Actor) { NativeCall<void, AActor*, AActor*>(this, ASAAPI_CACHED_FUNCTION("ANPCZoneVolume.OnBeginOverlap(AActor*,AActor*)"), OverlappedActor, Actor); }
+	void OnEndOverlap(AActor* OverlappedActor, AActor* Actor) { NativeCall<void, AActor*, AActor*>(this, ASAAPI_CACHED_FUNCTION("ANPCZoneVolume.OnEndOverlap(AActor*,AActor*)"), OverlappedActor, Actor); }
+	void BeginPlay() { NativeCall<void>(this, ASAAPI_CACHED_FUNCTION("ANPCZoneVolume.BeginPlay()")); }
+	void EndPlay(EEndPlayReason::Type EndPlayReason) { NativeCall<void, EEndPlayReason::Type>(this, ASAAPI_CACHED_FUNCTION("ANPCZoneVolume.EndPlay(EEndPlayReason::Type)"), EndPlayReason); }
+	TArray<APrimalDinoCharacter*, TSizedDefaultAllocator<32> >* GetOverlappedDinos(TArray<APrimalDinoCharacter*, TSizedDefaultAllocator<32> >* result) { return NativeCall<TArray<APrimalDinoCharacter*, TSizedDefaultAllocator<32> >*, TArray<APrimalDinoCharacter*, TSizedDefaultAllocator<32> >*>(this, ASAAPI_CACHED_FUNCTION("ANPCZoneVolume.GetOverlappedDinos()"), result); }
+	void ResyncWithHibernationManager() { NativeCall<void>(this, ASAAPI_CACHED_FUNCTION("ANPCZoneVolume.ResyncWithHibernationManager()")); }
+	UObject* _getUObject() { return NativeCall<UObject*>(this, ASAAPI_CACHED_FUNCTION("ANPCZoneVolume._getUObject()")); }
+	void OnDeserializedByGame(EOnDeserializationType::Type DeserializationType) { NativeCall<void, EOnDeserializationType::Type>(this, ASAAPI_CACHED_FUNCTION("ANPCZoneVolume.OnDeserializedByGame(EOnDeserializationType::Type)"), DeserializationType); }
+	int GetNumNPCTouching() { return NativeCall<int>(this, ASAAPI_CACHED_FUNCTION("ANPCZoneVolume.GetNumNPCTouching()")); }
 };

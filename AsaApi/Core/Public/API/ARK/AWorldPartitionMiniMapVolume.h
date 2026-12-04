@@ -12,5 +12,5 @@ public:
 	static UClass* StaticClass() { return AsaApi::ResolveClass("AWorldPartitionMiniMapVolume"); }
 	static UClass* GetPrivateStaticClass() { return AsaApi::ResolveClass("AWorldPartitionMiniMapVolume"); }
 
-	bool IsEditorOnly() { return NativeCall<bool>(this, "AWorldPartitionMiniMapVolume.IsEditorOnly()"); }
+	bool IsEditorOnly() { return NativeCall<bool>(this, ASAAPI_CACHED_FUNCTION("AWorldPartitionMiniMapVolume.IsEditorOnly()")); }
 };

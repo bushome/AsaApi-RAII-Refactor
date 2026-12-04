@@ -10,8 +10,8 @@ public:
     unsigned char ObjectState = 0;
     bool bIsAnchored = true;
     FClusterUnionReplicatedData() = default;
-    unsigned char& ObjectStateField() { return *GetNativePointerField<unsigned char*>(this, "FClusterUnionReplicatedData.ObjectState"); }
-    bool& bIsAnchoredField() { return *GetNativePointerField<bool*>(this, "FClusterUnionReplicatedData.bIsAnchored"); }
+    unsigned char& ObjectStateField() { return *GetNativePointerField<unsigned char*>(this, ASAAPI_CACHED_FIELD("FClusterUnionReplicatedData.ObjectState")); }
+    bool& bIsAnchoredField() { return *GetNativePointerField<bool*>(this, ASAAPI_CACHED_FIELD("FClusterUnionReplicatedData.bIsAnchored")); }
 };
 static_assert(sizeof(FClusterUnionReplicatedData) == 2);
 static_assert(offsetof(FClusterUnionReplicatedData, ObjectState) == 0);

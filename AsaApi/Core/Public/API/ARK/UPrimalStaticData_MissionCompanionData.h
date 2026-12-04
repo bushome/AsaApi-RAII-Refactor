@@ -12,5 +12,5 @@ public:
 	static UClass* StaticClass() { return AsaApi::ResolveClass("UPrimalStaticData_MissionCompanionData"); }
 	static UClass* GetPrivateStaticClass() { return AsaApi::ResolveClass("UPrimalStaticData_MissionCompanionData"); }
 
-	FPointOfInterestData_ForCompanion& MissionPointOfInterestDataField() { return *GetNativePointerField<FPointOfInterestData_ForCompanion*>(this, "UPrimalStaticData_MissionCompanionData.MissionPointOfInterestData"); }
+	FPointOfInterestData_ForCompanion& MissionPointOfInterestDataField() { return *GetNativePointerField<FPointOfInterestData_ForCompanion*>(this, ASAAPI_CACHED_FIELD("UPrimalStaticData_MissionCompanionData.MissionPointOfInterestData")); }
 };

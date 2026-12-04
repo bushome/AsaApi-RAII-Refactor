@@ -1839,7 +1839,7 @@ public:
 	 */
 	UE_NODISCARD FString TrimStartAndEnd() const&
 	{
-		return NativeCall<FString>(this, "FString.TrimStartAndEnd()");
+		return NativeCall<FString>(this, ASAAPI_CACHED_FUNCTION("FString.TrimStartAndEnd()"));
 	}
 
 	/**
@@ -2183,7 +2183,7 @@ public:
 	 */
 	void ReplaceCharWithEscapedCharInline( const TArray<TCHAR>* Chars = nullptr )
 	{
-		NativeCall<void, const TArray<TCHAR>*>(this, "FString.ReplaceCharWithEscapedCharInline(TArray<wchar_t,TSizedDefaultAllocator<32>>*)", Chars);
+		NativeCall<void, const TArray<TCHAR>*>(this, ASAAPI_CACHED_FUNCTION("FString.ReplaceCharWithEscapedCharInline(TArray<wchar_t,TSizedDefaultAllocator<32>>*)"), Chars);
 	}
 
 	/**
@@ -2279,7 +2279,7 @@ public:
 	// To allow more efficient memory handling, automatically adds one for the string termination.
 	FORCEINLINE void Reserve(int32 CharacterCount)
 	{
-		NativeCall<void, int32>(this, "FString.Reserve(int)", CharacterCount);
+		NativeCall<void, int32>(this, ASAAPI_CACHED_FUNCTION("FString.Reserve(int)"), CharacterCount);
 	}
 
 	/**

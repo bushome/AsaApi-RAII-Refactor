@@ -13,8 +13,8 @@ public:
     FNavLocation() : Location(FVector::ZeroVector), NodeRef(NavNodeRef(0)) {}
     explicit FNavLocation(const FVector& InLocation, NavNodeRef InNodeRef = NavNodeRef(0)) 
 		: Location(InLocation), NodeRef(InNodeRef) {}
-    UE::Math::TVector<double>& LocationField() { return *GetNativePointerField<UE::Math::TVector<double>*>(this, "FNavLocation.Location"); }
-    unsigned __int64& NodeRefField() { return *GetNativePointerField<unsigned __int64*>(this, "FNavLocation.NodeRef"); }
+    UE::Math::TVector<double>& LocationField() { return *GetNativePointerField<UE::Math::TVector<double>*>(this, ASAAPI_CACHED_FIELD("FNavLocation.Location")); }
+    unsigned __int64& NodeRefField() { return *GetNativePointerField<unsigned __int64*>(this, ASAAPI_CACHED_FIELD("FNavLocation.NodeRef")); }
 };
 static_assert(sizeof(FNavLocation) == 32);
 static_assert(offsetof(FNavLocation, Location) == 0);

@@ -12,6 +12,6 @@ public:
 	static UClass* StaticClass() { return AsaApi::ResolveClass("UNavigationGraphNodeComponent"); }
 	static UClass* GetPrivateStaticClass() { return AsaApi::ResolveClass("UNavigationGraphNodeComponent"); }
 
-	FNavGraphNode& NodeField() { return *GetNativePointerField<FNavGraphNode*>(this, "UNavigationGraphNodeComponent.Node"); }
-	void BeginDestroy() { NativeCall<void>(this, "UNavigationGraphNodeComponent.BeginDestroy()"); }
+	FNavGraphNode& NodeField() { return *GetNativePointerField<FNavGraphNode*>(this, ASAAPI_CACHED_FIELD("UNavigationGraphNodeComponent.Node")); }
+	void BeginDestroy() { NativeCall<void>(this, ASAAPI_CACHED_FUNCTION("UNavigationGraphNodeComponent.BeginDestroy()")); }
 };

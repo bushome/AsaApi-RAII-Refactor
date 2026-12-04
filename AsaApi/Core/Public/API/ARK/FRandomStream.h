@@ -13,12 +13,12 @@ public:
 		: InitialSeed(0)
 		, Seed(0)
 	{ }
-    int& InitialSeedField() { return *GetNativePointerField<int*>(this, "FRandomStream.InitialSeed"); }
-    unsigned int& SeedField() { return *GetNativePointerField<unsigned int*>(this, "FRandomStream.Seed"); }
-    UE::Math::TVector<double>* GetUnitVector(UE::Math::TVector<double>* result) { return NativeCall<UE::Math::TVector<double>*, UE::Math::TVector<double>*>(this, "FRandomStream.GetUnitVector()", result); }
-    void Initialize(FName InName) { NativeCall<void, FName>(this, "FRandomStream.Initialize(FName)", InName); }
-    UE::Math::TVector<double>* VRandCone(UE::Math::TVector<double>* result, const UE::Math::TVector<double>& Dir, float HorizontalConeHalfAngleRad, float VerticalConeHalfAngleRad) { return NativeCall<UE::Math::TVector<double>*, UE::Math::TVector<double>*, const UE::Math::TVector<double>&, float, float>(this, "FRandomStream.VRandCone(UE::Math::TVector<double>&,float,float)", result, Dir, HorizontalConeHalfAngleRad, VerticalConeHalfAngleRad); }
-    UE::Math::TVector<double>* VRandCone(UE::Math::TVector<double>* result, const UE::Math::TVector<double>& Dir, float ConeHalfAngleRad) { return NativeCall<UE::Math::TVector<double>*, UE::Math::TVector<double>*, const UE::Math::TVector<double>&, float>(this, "FRandomStream.VRandCone(UE::Math::TVector<double>&,float)", result, Dir, ConeHalfAngleRad); }
+    int& InitialSeedField() { return *GetNativePointerField<int*>(this, ASAAPI_CACHED_FIELD("FRandomStream.InitialSeed")); }
+    unsigned int& SeedField() { return *GetNativePointerField<unsigned int*>(this, ASAAPI_CACHED_FIELD("FRandomStream.Seed")); }
+    UE::Math::TVector<double>* GetUnitVector(UE::Math::TVector<double>* result) { return NativeCall<UE::Math::TVector<double>*, UE::Math::TVector<double>*>(this, ASAAPI_CACHED_FUNCTION("FRandomStream.GetUnitVector()"), result); }
+    void Initialize(FName InName) { NativeCall<void, FName>(this, ASAAPI_CACHED_FUNCTION("FRandomStream.Initialize(FName)"), InName); }
+    UE::Math::TVector<double>* VRandCone(UE::Math::TVector<double>* result, const UE::Math::TVector<double>& Dir, float HorizontalConeHalfAngleRad, float VerticalConeHalfAngleRad) { return NativeCall<UE::Math::TVector<double>*, UE::Math::TVector<double>*, const UE::Math::TVector<double>&, float, float>(this, ASAAPI_CACHED_FUNCTION("FRandomStream.VRandCone(UE::Math::TVector<double>&,float,float)"), result, Dir, HorizontalConeHalfAngleRad, VerticalConeHalfAngleRad); }
+    UE::Math::TVector<double>* VRandCone(UE::Math::TVector<double>* result, const UE::Math::TVector<double>& Dir, float ConeHalfAngleRad) { return NativeCall<UE::Math::TVector<double>*, UE::Math::TVector<double>*, const UE::Math::TVector<double>&, float>(this, ASAAPI_CACHED_FUNCTION("FRandomStream.VRandCone(UE::Math::TVector<double>&,float)"), result, Dir, ConeHalfAngleRad); }
 };
 static_assert(sizeof(FRandomStream) == 8);
 static_assert(offsetof(FRandomStream, InitialSeed) == 0);

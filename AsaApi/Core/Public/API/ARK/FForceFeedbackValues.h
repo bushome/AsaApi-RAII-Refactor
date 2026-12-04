@@ -17,10 +17,10 @@ public:
 		, RightLarge(0.f)
 		, RightSmall(0.f)
 	{ }
-    float& LeftLargeField() { return *GetNativePointerField<float*>(this, "FForceFeedbackValues.LeftLarge"); }
-    float& LeftSmallField() { return *GetNativePointerField<float*>(this, "FForceFeedbackValues.LeftSmall"); }
-    float& RightLargeField() { return *GetNativePointerField<float*>(this, "FForceFeedbackValues.RightLarge"); }
-    float& RightSmallField() { return *GetNativePointerField<float*>(this, "FForceFeedbackValues.RightSmall"); }
+    float& LeftLargeField() { return *GetNativePointerField<float*>(this, ASAAPI_CACHED_FIELD("FForceFeedbackValues.LeftLarge")); }
+    float& LeftSmallField() { return *GetNativePointerField<float*>(this, ASAAPI_CACHED_FIELD("FForceFeedbackValues.LeftSmall")); }
+    float& RightLargeField() { return *GetNativePointerField<float*>(this, ASAAPI_CACHED_FIELD("FForceFeedbackValues.RightLarge")); }
+    float& RightSmallField() { return *GetNativePointerField<float*>(this, ASAAPI_CACHED_FIELD("FForceFeedbackValues.RightSmall")); }
 };
 static_assert(sizeof(FForceFeedbackValues) == 16);
 static_assert(offsetof(FForceFeedbackValues, LeftLarge) == 0);

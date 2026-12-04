@@ -12,5 +12,5 @@ public:
 	static UClass* StaticClass() { return AsaApi::ResolveClass("UParticleSystemComponentWithSoftRef"); }
 	static UClass* GetPrivateStaticClass() { return AsaApi::ResolveClass("UParticleSystemComponentWithSoftRef"); }
 
-	void ResolveSynchronous() { NativeCall<void>(this, "UParticleSystemComponentWithSoftRef.ResolveSynchronous()"); }
+	void ResolveSynchronous() { NativeCall<void>(this, ASAAPI_CACHED_FUNCTION("UParticleSystemComponentWithSoftRef.ResolveSynchronous()")); }
 };

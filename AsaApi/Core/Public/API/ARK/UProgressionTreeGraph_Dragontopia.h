@@ -12,5 +12,5 @@ public:
 	static UClass* StaticClass() { return AsaApi::ResolveClass("UProgressionTreeGraph_Dragontopia"); }
 	static UClass* GetPrivateStaticClass() { return AsaApi::ResolveClass("UProgressionTreeGraph_Dragontopia"); }
 
-	bool ShouldEnforceMilestoneOrder() { return NativeCall<bool>(this, "UProgressionTreeGraph_Dragontopia.ShouldEnforceMilestoneOrder()"); }
+	bool ShouldEnforceMilestoneOrder() { return NativeCall<bool>(this, ASAAPI_CACHED_FUNCTION("UProgressionTreeGraph_Dragontopia.ShouldEnforceMilestoneOrder()")); }
 };

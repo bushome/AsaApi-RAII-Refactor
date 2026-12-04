@@ -11,9 +11,9 @@ public:
     const FMeshUVChannelInfo * UVChannelData;
     unsigned int PackedRelativeBox;
     FPrimitiveMaterialInfo() : Material(nullptr), UVChannelData(nullptr), PackedRelativeBox(0) {}
-    const UMaterialInterface*& MaterialField() { return *GetNativePointerField<const UMaterialInterface**>(this, "FPrimitiveMaterialInfo.Material"); }
-    const FMeshUVChannelInfo*& UVChannelDataField() { return *GetNativePointerField<const FMeshUVChannelInfo**>(this, "FPrimitiveMaterialInfo.UVChannelData"); }
-    unsigned int& PackedRelativeBoxField() { return *GetNativePointerField<unsigned int*>(this, "FPrimitiveMaterialInfo.PackedRelativeBox"); }
+    const UMaterialInterface*& MaterialField() { return *GetNativePointerField<const UMaterialInterface**>(this, ASAAPI_CACHED_FIELD("FPrimitiveMaterialInfo.Material")); }
+    const FMeshUVChannelInfo*& UVChannelDataField() { return *GetNativePointerField<const FMeshUVChannelInfo**>(this, ASAAPI_CACHED_FIELD("FPrimitiveMaterialInfo.UVChannelData")); }
+    unsigned int& PackedRelativeBoxField() { return *GetNativePointerField<unsigned int*>(this, ASAAPI_CACHED_FIELD("FPrimitiveMaterialInfo.PackedRelativeBox")); }
 };
 static_assert(sizeof(FPrimitiveMaterialInfo) == 24);
 static_assert(offsetof(FPrimitiveMaterialInfo, Material) == 0);

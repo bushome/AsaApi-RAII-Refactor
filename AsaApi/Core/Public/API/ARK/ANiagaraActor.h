@@ -11,9 +11,9 @@ public:
 	ANiagaraActor& operator=(const ANiagaraActor&) = delete;
 	static UClass* GetPrivateStaticClass() { return AsaApi::ResolveClass("ANiagaraActor"); }
 
-	BitFieldValue<bool, unsigned __int32> bDestroyOnSystemFinish() { return { this, "ANiagaraActor.bDestroyOnSystemFinish"}; }
-	void PostUnregisterAllComponents() { NativeCall<void>(this, "ANiagaraActor.PostUnregisterAllComponents()"); }
+	BitFieldValue<bool, unsigned __int32> bDestroyOnSystemFinish() { return { this, ASAAPI_CACHED_BITFIELD("ANiagaraActor.bDestroyOnSystemFinish")}; }
+	void PostUnregisterAllComponents() { NativeCall<void>(this, ASAAPI_CACHED_FUNCTION("ANiagaraActor.PostUnregisterAllComponents()")); }
 	static UClass* StaticClass() { return AsaApi::ResolveClass("ANiagaraActor"); }
-	void PostRegisterAllComponents() { NativeCall<void>(this, "ANiagaraActor.PostRegisterAllComponents()"); }
-	void SetDestroyOnSystemFinish(bool bShouldDestroyOnSystemFinish) { NativeCall<void, bool>(this, "ANiagaraActor.SetDestroyOnSystemFinish(bool)", bShouldDestroyOnSystemFinish); }
+	void PostRegisterAllComponents() { NativeCall<void>(this, ASAAPI_CACHED_FUNCTION("ANiagaraActor.PostRegisterAllComponents()")); }
+	void SetDestroyOnSystemFinish(bool bShouldDestroyOnSystemFinish) { NativeCall<void, bool>(this, ASAAPI_CACHED_FUNCTION("ANiagaraActor.SetDestroyOnSystemFinish(bool)"), bShouldDestroyOnSystemFinish); }
 };

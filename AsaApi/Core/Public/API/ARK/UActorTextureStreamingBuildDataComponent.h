@@ -12,5 +12,5 @@ public:
 	static UClass* StaticClass() { return AsaApi::ResolveClass("UActorTextureStreamingBuildDataComponent"); }
 	static UClass* GetPrivateStaticClass() { return AsaApi::ResolveClass("UActorTextureStreamingBuildDataComponent"); }
 
-	bool IsEditorOnly() { return NativeCall<bool>(this, "UActorTextureStreamingBuildDataComponent.IsEditorOnly()"); }
+	bool IsEditorOnly() { return NativeCall<bool>(this, ASAAPI_CACHED_FUNCTION("UActorTextureStreamingBuildDataComponent.IsEditorOnly()")); }
 };

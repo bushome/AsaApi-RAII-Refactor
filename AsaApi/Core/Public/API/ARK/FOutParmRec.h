@@ -11,9 +11,9 @@ public:
     unsigned char * PropAddr;
     FOutParmRec * NextOutParm;
     FOutParmRec() = default;
-    FProperty*& PropertyField() { return *GetNativePointerField<FProperty**>(this, "FOutParmRec.Property"); }
-    unsigned char*& PropAddrField() { return *GetNativePointerField<unsigned char**>(this, "FOutParmRec.PropAddr"); }
-    FOutParmRec*& NextOutParmField() { return *GetNativePointerField<FOutParmRec**>(this, "FOutParmRec.NextOutParm"); }
+    FProperty*& PropertyField() { return *GetNativePointerField<FProperty**>(this, ASAAPI_CACHED_FIELD("FOutParmRec.Property")); }
+    unsigned char*& PropAddrField() { return *GetNativePointerField<unsigned char**>(this, ASAAPI_CACHED_FIELD("FOutParmRec.PropAddr")); }
+    FOutParmRec*& NextOutParmField() { return *GetNativePointerField<FOutParmRec**>(this, ASAAPI_CACHED_FIELD("FOutParmRec.NextOutParm")); }
 };
 static_assert(sizeof(FOutParmRec) == 24);
 static_assert(offsetof(FOutParmRec, Property) == 0);

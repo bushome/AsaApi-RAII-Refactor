@@ -12,5 +12,5 @@ public:
 	static UClass* GetPrivateStaticClass() { return AsaApi::ResolveClass("ASpotLight"); }
 
 	static UClass* StaticClass() { return AsaApi::ResolveClass("ASpotLight"); }
-	void PostLoad() { NativeCall<void>(this, "ASpotLight.PostLoad()"); }
+	void PostLoad() { NativeCall<void>(this, ASAAPI_CACHED_FUNCTION("ASpotLight.PostLoad()")); }
 };

@@ -12,5 +12,5 @@ public:
 	static UClass* StaticClass() { return AsaApi::ResolveClass("AZoneShape"); }
 	static UClass* GetPrivateStaticClass() { return AsaApi::ResolveClass("AZoneShape"); }
 
-	bool IsEditorOnly() { return NativeCall<bool>(this, "AZoneShape.IsEditorOnly()"); }
+	bool IsEditorOnly() { return NativeCall<bool>(this, ASAAPI_CACHED_FUNCTION("AZoneShape.IsEditorOnly()")); }
 };

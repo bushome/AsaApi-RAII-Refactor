@@ -5,8 +5,8 @@ struct FEngramCustomFolder
 {
 	// Fields
 
-	FString& FolderNameField() { return *GetNativePointerField<FString*>(this, "FEngramCustomFolder.FolderName"); }
-	TArray<TSubclassOf<UPrimalItem>, TSizedDefaultAllocator<32> >& EngramCustomFolderItemClassesField() { return *GetNativePointerField<TArray<TSubclassOf<UPrimalItem>, TSizedDefaultAllocator<32> >*>(this, "FEngramCustomFolder.EngramCustomFolderItemClasses"); }
+	FString& FolderNameField() { return *GetNativePointerField<FString*>(this, ASAAPI_CACHED_FIELD("FEngramCustomFolder.FolderName")); }
+	TArray<TSubclassOf<UPrimalItem>, TSizedDefaultAllocator<32> >& EngramCustomFolderItemClassesField() { return *GetNativePointerField<TArray<TSubclassOf<UPrimalItem>, TSizedDefaultAllocator<32> >*>(this, ASAAPI_CACHED_FIELD("FEngramCustomFolder.EngramCustomFolderItemClasses")); }
 
 	// Bitfields
 

@@ -12,6 +12,6 @@ public:
 	static UClass* StaticClass() { return AsaApi::ResolveClass("ULightmassPortalComponent"); }
 	static UClass* GetPrivateStaticClass() { return AsaApi::ResolveClass("ULightmassPortalComponent"); }
 
-	void CreateRenderState_Concurrent(FRegisterComponentContext* Context) { NativeCall<void, FRegisterComponentContext*>(this, "ULightmassPortalComponent.CreateRenderState_Concurrent(FRegisterComponentContext*)", Context); }
-	void SendRenderTransform_Concurrent() { NativeCall<void>(this, "ULightmassPortalComponent.SendRenderTransform_Concurrent()"); }
+	void CreateRenderState_Concurrent(FRegisterComponentContext* Context) { NativeCall<void, FRegisterComponentContext*>(this, ASAAPI_CACHED_FUNCTION("ULightmassPortalComponent.CreateRenderState_Concurrent(FRegisterComponentContext*)"), Context); }
+	void SendRenderTransform_Concurrent() { NativeCall<void>(this, ASAAPI_CACHED_FUNCTION("ULightmassPortalComponent.SendRenderTransform_Concurrent()")); }
 };

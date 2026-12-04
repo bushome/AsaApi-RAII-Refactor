@@ -18,7 +18,7 @@ public:
     explicit TSoftClassPtr(const FString& Path)
     {
         TSubclassOf<UObject> result;
-        NativeCall<TSubclassOf<UObject>*, TSubclassOf<UObject>*, const FString*>(nullptr, "UVictoryCore.StringReferenceToClass(FString&)", &result, &Path);
+        NativeCall<TSubclassOf<UObject>*, TSubclassOf<UObject>*, const FString*>(nullptr, ASAAPI_CACHED_FUNCTION("UVictoryCore.StringReferenceToClass(FString&)"), &result, &Path);
         if (result.uClass)
             SoftObjectPtr = FSoftObjectPtr(static_cast<const UObject*>(result.uClass));
         else

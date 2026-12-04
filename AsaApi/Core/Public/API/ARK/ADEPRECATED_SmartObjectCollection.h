@@ -12,6 +12,6 @@ public:
 	static UClass* StaticClass() { return AsaApi::ResolveClass("ADEPRECATED_SmartObjectCollection"); }
 	static UClass* GetPrivateStaticClass() { return AsaApi::ResolveClass("ADEPRECATED_SmartObjectCollection"); }
 
-	bool& bRegisteredField() { return *GetNativePointerField<bool*>(this, "ADEPRECATED_SmartObjectCollection.bRegistered"); }
-	void PostLoad() { NativeCall<void>(this, "ADEPRECATED_SmartObjectCollection.PostLoad()"); }
+	bool& bRegisteredField() { return *GetNativePointerField<bool*>(this, ASAAPI_CACHED_FIELD("ADEPRECATED_SmartObjectCollection.bRegistered")); }
+	void PostLoad() { NativeCall<void>(this, ASAAPI_CACHED_FUNCTION("ADEPRECATED_SmartObjectCollection.PostLoad()")); }
 };

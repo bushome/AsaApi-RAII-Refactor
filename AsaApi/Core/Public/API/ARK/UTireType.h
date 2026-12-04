@@ -12,5 +12,5 @@ public:
 	UTireType& operator=(const UTireType&) = delete;
 	static UClass* StaticClass() { return AsaApi::ResolveClass("UTireType"); }
 	static UClass* GetPrivateStaticClass() { return AsaApi::ResolveClass("UTireType"); }
-	float& FrictionScaleField() { return *GetNativePointerField<float*>(this, "UTireType.FrictionScale"); }
+	float& FrictionScaleField() { return *GetNativePointerField<float*>(this, ASAAPI_CACHED_FIELD("UTireType.FrictionScale")); }
 };

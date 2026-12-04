@@ -12,21 +12,21 @@ public:
 	static UClass* StaticClass() { return AsaApi::ResolveClass("ANiagaraPreviewGrid"); }
 	static UClass* GetPrivateStaticClass() { return AsaApi::ResolveClass("ANiagaraPreviewGrid"); }
 
-	float& SpacingXField() { return *GetNativePointerField<float*>(this, "ANiagaraPreviewGrid.SpacingX"); }
-	float& SpacingYField() { return *GetNativePointerField<float*>(this, "ANiagaraPreviewGrid.SpacingY"); }
-	int& NumXField() { return *GetNativePointerField<int*>(this, "ANiagaraPreviewGrid.NumX"); }
-	int& NumYField() { return *GetNativePointerField<int*>(this, "ANiagaraPreviewGrid.NumY"); }
-	BitFieldValue<bool, unsigned __int32> bPreviewDirty() { return { this, "ANiagaraPreviewGrid.bPreviewDirty"}; }
-	BitFieldValue<bool, unsigned __int32> bPreviewActive() { return { this, "ANiagaraPreviewGrid.bPreviewActive"}; }
-	void TickPreviews() { NativeCall<void>(this, "ANiagaraPreviewGrid.TickPreviews()"); }
-	void PostLoad() { NativeCall<void>(this, "ANiagaraPreviewGrid.PostLoad()"); }
-	void GeneratePreviews() { NativeCall<void>(this, "ANiagaraPreviewGrid.GeneratePreviews()"); }
-	void SetPaused(bool bPaused) { NativeCall<void, bool>(this, "ANiagaraPreviewGrid.SetPaused(bool)", bPaused); }
-	void TickActor(float DeltaTime, ELevelTick TickType, FActorTickFunction& ThisTickFunction) { NativeCall<void, float, ELevelTick, FActorTickFunction&>(this, "ANiagaraPreviewGrid.TickActor(float,ELevelTick,FActorTickFunction&)", DeltaTime, TickType, ThisTickFunction); }
-	void BeginDestroy() { NativeCall<void>(this, "ANiagaraPreviewGrid.BeginDestroy()"); }
-	void DestroyPreviews() { NativeCall<void>(this, "ANiagaraPreviewGrid.DestroyPreviews()"); }
-	void ActivatePreviews(bool bReset) { NativeCall<void, bool>(this, "ANiagaraPreviewGrid.ActivatePreviews(bool)", bReset); }
-	void DeactivatePreviews() { NativeCall<void>(this, "ANiagaraPreviewGrid.DeactivatePreviews()"); }
-	void GetPreviews(TArray<UNiagaraComponent*, TSizedDefaultAllocator<32> >& OutPreviews) { NativeCall<void, TArray<UNiagaraComponent*, TSizedDefaultAllocator<32> >&>(this, "ANiagaraPreviewGrid.GetPreviews(TArray<UNiagaraComponent*,TSizedDefaultAllocator<32>>&)", OutPreviews); }
-	bool ShouldTickIfViewportsOnly() { return NativeCall<bool>(this, "ANiagaraPreviewGrid.ShouldTickIfViewportsOnly()"); }
+	float& SpacingXField() { return *GetNativePointerField<float*>(this, ASAAPI_CACHED_FIELD("ANiagaraPreviewGrid.SpacingX")); }
+	float& SpacingYField() { return *GetNativePointerField<float*>(this, ASAAPI_CACHED_FIELD("ANiagaraPreviewGrid.SpacingY")); }
+	int& NumXField() { return *GetNativePointerField<int*>(this, ASAAPI_CACHED_FIELD("ANiagaraPreviewGrid.NumX")); }
+	int& NumYField() { return *GetNativePointerField<int*>(this, ASAAPI_CACHED_FIELD("ANiagaraPreviewGrid.NumY")); }
+	BitFieldValue<bool, unsigned __int32> bPreviewDirty() { return { this, ASAAPI_CACHED_BITFIELD("ANiagaraPreviewGrid.bPreviewDirty")}; }
+	BitFieldValue<bool, unsigned __int32> bPreviewActive() { return { this, ASAAPI_CACHED_BITFIELD("ANiagaraPreviewGrid.bPreviewActive")}; }
+	void TickPreviews() { NativeCall<void>(this, ASAAPI_CACHED_FUNCTION("ANiagaraPreviewGrid.TickPreviews()")); }
+	void PostLoad() { NativeCall<void>(this, ASAAPI_CACHED_FUNCTION("ANiagaraPreviewGrid.PostLoad()")); }
+	void GeneratePreviews() { NativeCall<void>(this, ASAAPI_CACHED_FUNCTION("ANiagaraPreviewGrid.GeneratePreviews()")); }
+	void SetPaused(bool bPaused) { NativeCall<void, bool>(this, ASAAPI_CACHED_FUNCTION("ANiagaraPreviewGrid.SetPaused(bool)"), bPaused); }
+	void TickActor(float DeltaTime, ELevelTick TickType, FActorTickFunction& ThisTickFunction) { NativeCall<void, float, ELevelTick, FActorTickFunction&>(this, ASAAPI_CACHED_FUNCTION("ANiagaraPreviewGrid.TickActor(float,ELevelTick,FActorTickFunction&)"), DeltaTime, TickType, ThisTickFunction); }
+	void BeginDestroy() { NativeCall<void>(this, ASAAPI_CACHED_FUNCTION("ANiagaraPreviewGrid.BeginDestroy()")); }
+	void DestroyPreviews() { NativeCall<void>(this, ASAAPI_CACHED_FUNCTION("ANiagaraPreviewGrid.DestroyPreviews()")); }
+	void ActivatePreviews(bool bReset) { NativeCall<void, bool>(this, ASAAPI_CACHED_FUNCTION("ANiagaraPreviewGrid.ActivatePreviews(bool)"), bReset); }
+	void DeactivatePreviews() { NativeCall<void>(this, ASAAPI_CACHED_FUNCTION("ANiagaraPreviewGrid.DeactivatePreviews()")); }
+	void GetPreviews(TArray<UNiagaraComponent*, TSizedDefaultAllocator<32> >& OutPreviews) { NativeCall<void, TArray<UNiagaraComponent*, TSizedDefaultAllocator<32> >&>(this, ASAAPI_CACHED_FUNCTION("ANiagaraPreviewGrid.GetPreviews(TArray<UNiagaraComponent*,TSizedDefaultAllocator<32>>&)"), OutPreviews); }
+	bool ShouldTickIfViewportsOnly() { return NativeCall<bool>(this, ASAAPI_CACHED_FUNCTION("ANiagaraPreviewGrid.ShouldTickIfViewportsOnly()")); }
 };

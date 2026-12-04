@@ -12,5 +12,5 @@ public:
 	static UClass* StaticClass() { return AsaApi::ResolveClass("ASphereReflectionCapture"); }
 	static UClass* GetPrivateStaticClass() { return AsaApi::ResolveClass("ASphereReflectionCapture"); }
 
-	USphereReflectionCaptureComponent* GetSphereCaptureComponent() { return NativeCall<USphereReflectionCaptureComponent*>(this, "ASphereReflectionCapture.GetSphereCaptureComponent()"); }
+	USphereReflectionCaptureComponent* GetSphereCaptureComponent() { return NativeCall<USphereReflectionCaptureComponent*>(this, ASAAPI_CACHED_FUNCTION("ASphereReflectionCapture.GetSphereCaptureComponent()")); }
 };

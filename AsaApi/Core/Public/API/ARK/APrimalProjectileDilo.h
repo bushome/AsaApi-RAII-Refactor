@@ -14,6 +14,6 @@ struct APrimalProjectileDilo : AShooterProjectile
 	// static UClass* StaticClass();
 	static UClass* StaticClass() { return AsaApi::ResolveClass("APrimalProjectileDilo"); }
 
-	void BeginPlay() { NativeCall<void>(this, "APrimalProjectileDilo.BeginPlay()"); }
+	void BeginPlay() { NativeCall<void>(this, ASAAPI_CACHED_FUNCTION("APrimalProjectileDilo.BeginPlay()")); }
 	static UClass* GetPrivateStaticClass() { return AsaApi::ResolveClass("APrimalProjectileDilo"); }
 };

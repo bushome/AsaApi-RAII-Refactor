@@ -12,11 +12,11 @@ public:
 	static UClass* StaticClass() { return AsaApi::ResolveClass("UGameplayCameraParameterSetterComponent"); }
 	static UClass* GetPrivateStaticClass() { return AsaApi::ResolveClass("UGameplayCameraParameterSetterComponent"); }
 
-	FCameraRigAssetReference& CameraRigReferenceField() { return *GetNativePointerField<FCameraRigAssetReference*>(this, "UGameplayCameraParameterSetterComponent.CameraRigReference"); }
-	float& BlendInTimeField() { return *GetNativePointerField<float*>(this, "UGameplayCameraParameterSetterComponent.BlendInTime"); }
-	float& BlendOutTimeField() { return *GetNativePointerField<float*>(this, "UGameplayCameraParameterSetterComponent.BlendOutTime"); }
-	void StopParameterSetters(bool bImmediately) { NativeCall<void, bool>(this, "UGameplayCameraParameterSetterComponent.StopParameterSetters(bool)", bImmediately); }
-	void BeginPlay() { NativeCall<void>(this, "UGameplayCameraParameterSetterComponent.BeginPlay()"); }
-	void StartParameterSetters() { NativeCall<void>(this, "UGameplayCameraParameterSetterComponent.StartParameterSetters()"); }
-	void EndPlay(EEndPlayReason::Type EndPlayReason) { NativeCall<void, EEndPlayReason::Type>(this, "UGameplayCameraParameterSetterComponent.EndPlay(EEndPlayReason::Type)", EndPlayReason); }
+	FCameraRigAssetReference& CameraRigReferenceField() { return *GetNativePointerField<FCameraRigAssetReference*>(this, ASAAPI_CACHED_FIELD("UGameplayCameraParameterSetterComponent.CameraRigReference")); }
+	float& BlendInTimeField() { return *GetNativePointerField<float*>(this, ASAAPI_CACHED_FIELD("UGameplayCameraParameterSetterComponent.BlendInTime")); }
+	float& BlendOutTimeField() { return *GetNativePointerField<float*>(this, ASAAPI_CACHED_FIELD("UGameplayCameraParameterSetterComponent.BlendOutTime")); }
+	void StopParameterSetters(bool bImmediately) { NativeCall<void, bool>(this, ASAAPI_CACHED_FUNCTION("UGameplayCameraParameterSetterComponent.StopParameterSetters(bool)"), bImmediately); }
+	void BeginPlay() { NativeCall<void>(this, ASAAPI_CACHED_FUNCTION("UGameplayCameraParameterSetterComponent.BeginPlay()")); }
+	void StartParameterSetters() { NativeCall<void>(this, ASAAPI_CACHED_FUNCTION("UGameplayCameraParameterSetterComponent.StartParameterSetters()")); }
+	void EndPlay(EEndPlayReason::Type EndPlayReason) { NativeCall<void, EEndPlayReason::Type>(this, ASAAPI_CACHED_FUNCTION("UGameplayCameraParameterSetterComponent.EndPlay(EEndPlayReason::Type)"), EndPlayReason); }
 };

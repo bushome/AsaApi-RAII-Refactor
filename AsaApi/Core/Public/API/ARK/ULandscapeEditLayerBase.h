@@ -12,12 +12,12 @@ public:
 	ULandscapeEditLayerBase& operator=(const ULandscapeEditLayerBase&) = delete;
 	static UClass* StaticClass() { return AsaApi::ResolveClass("ULandscapeEditLayerBase"); }
 	static UClass* GetPrivateStaticClass() { return AsaApi::ResolveClass("ULandscapeEditLayerBase"); }
-	bool NeedsPersistentTextures() { return NativeCall<bool>(this, "ULandscapeEditLayerBase.NeedsPersistentTextures()"); }
-	bool SupportsMultiple() { return NativeCall<bool>(this, "ULandscapeEditLayerBase.SupportsMultiple()"); }
-	void OnLayerRemoved() { NativeCall<void>(this, "ULandscapeEditLayerBase.OnLayerRemoved()"); }
-	bool SupportsCollapsingTo() { return NativeCall<bool>(this, "ULandscapeEditLayerBase.SupportsCollapsingTo()"); }
-	bool SupportsBlueprintBrushes() { return NativeCall<bool>(this, "ULandscapeEditLayerBase.SupportsBlueprintBrushes()"); }
-	bool SupportsEditingTools() { return NativeCall<bool>(this, "ULandscapeEditLayerBase.SupportsEditingTools()"); }
-	FString* GetDefaultName(FString* result) { return NativeCall<FString*, FString*>(this, "ULandscapeEditLayerBase.GetDefaultName()", result); }
-	bool SupportsBeingCollapsedAway() { return NativeCall<bool>(this, "ULandscapeEditLayerBase.SupportsBeingCollapsedAway()"); }
+	bool NeedsPersistentTextures() { return NativeCall<bool>(this, ASAAPI_CACHED_FUNCTION("ULandscapeEditLayerBase.NeedsPersistentTextures()")); }
+	bool SupportsMultiple() { return NativeCall<bool>(this, ASAAPI_CACHED_FUNCTION("ULandscapeEditLayerBase.SupportsMultiple()")); }
+	void OnLayerRemoved() { NativeCall<void>(this, ASAAPI_CACHED_FUNCTION("ULandscapeEditLayerBase.OnLayerRemoved()")); }
+	bool SupportsCollapsingTo() { return NativeCall<bool>(this, ASAAPI_CACHED_FUNCTION("ULandscapeEditLayerBase.SupportsCollapsingTo()")); }
+	bool SupportsBlueprintBrushes() { return NativeCall<bool>(this, ASAAPI_CACHED_FUNCTION("ULandscapeEditLayerBase.SupportsBlueprintBrushes()")); }
+	bool SupportsEditingTools() { return NativeCall<bool>(this, ASAAPI_CACHED_FUNCTION("ULandscapeEditLayerBase.SupportsEditingTools()")); }
+	FString* GetDefaultName(FString* result) { return NativeCall<FString*, FString*>(this, ASAAPI_CACHED_FUNCTION("ULandscapeEditLayerBase.GetDefaultName()"), result); }
+	bool SupportsBeingCollapsedAway() { return NativeCall<bool>(this, ASAAPI_CACHED_FUNCTION("ULandscapeEditLayerBase.SupportsBeingCollapsedAway()")); }
 };

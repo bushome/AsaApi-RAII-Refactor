@@ -9,9 +9,9 @@ struct FDinoBaseLevelWeightEntry
 
 	// Fields
 
-	float& EntryWeightField() { return *GetNativePointerField<float*>(this, "FDinoBaseLevelWeightEntry.EntryWeight"); }
-	float& BaseLevelMinRangeField() { return *GetNativePointerField<float*>(this, "FDinoBaseLevelWeightEntry.BaseLevelMinRange"); }
-	float& BaseLevelMaxRangeField() { return *GetNativePointerField<float*>(this, "FDinoBaseLevelWeightEntry.BaseLevelMaxRange"); }
+	float& EntryWeightField() { return *GetNativePointerField<float*>(this, ASAAPI_CACHED_FIELD("FDinoBaseLevelWeightEntry.EntryWeight")); }
+	float& BaseLevelMinRangeField() { return *GetNativePointerField<float*>(this, ASAAPI_CACHED_FIELD("FDinoBaseLevelWeightEntry.BaseLevelMinRange")); }
+	float& BaseLevelMaxRangeField() { return *GetNativePointerField<float*>(this, ASAAPI_CACHED_FIELD("FDinoBaseLevelWeightEntry.BaseLevelMaxRange")); }
 
 	// Bitfields
 

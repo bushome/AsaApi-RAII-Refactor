@@ -17,16 +17,16 @@ public:
     bool operator==(const UWorldProxy& Other) const { return WorldField() == Other.WorldField(); }
     operator UWorld*() const
     {
-        checkSlow(NativeCall<bool>(nullptr, "Global.IsInGameThread()"));
+        checkSlow(NativeCall<bool>(nullptr, ASAAPI_CACHED_FUNCTION("Global.IsInGameThread()")));
         return WorldField();
     }
     UWorld* GetReference()
     {
-        checkSlow(NativeCall<bool>(nullptr, "Global.IsInGameThread()"));
+        checkSlow(NativeCall<bool>(nullptr, ASAAPI_CACHED_FUNCTION("Global.IsInGameThread()")));
         return WorldField();
     }
-    UWorld*& WorldField() { return *GetNativePointerField<UWorld**>(this, "UWorldProxy.World"); }
-    UWorld* const& WorldField() const { return *GetNativePointerField<UWorld* const*>(this, "UWorldProxy.World"); }
+    UWorld*& WorldField() { return *GetNativePointerField<UWorld**>(this, ASAAPI_CACHED_FIELD("UWorldProxy.World")); }
+    UWorld* const& WorldField() const { return *GetNativePointerField<UWorld* const*>(this, ASAAPI_CACHED_FIELD("UWorldProxy.World")); }
 private:
     UWorld* World;
 };

@@ -14,5 +14,5 @@ public:
 
 
 
-	bool IsPrimalDinoStatusComponent() { return NativeCall<bool>(this, "UPrimalDinoStatusComponent.IsPrimalDinoStatusComponent()"); }
+	bool IsPrimalDinoStatusComponent() { return NativeCall<bool>(this, ASAAPI_CACHED_FUNCTION("UPrimalDinoStatusComponent.IsPrimalDinoStatusComponent()")); }
 };

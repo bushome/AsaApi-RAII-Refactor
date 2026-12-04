@@ -11,7 +11,7 @@ public:
 	USpectatorPawnMovement& operator=(const USpectatorPawnMovement&) = delete;
 	static UClass* GetPrivateStaticClass() { return AsaApi::ResolveClass("USpectatorPawnMovement"); }
 
-	BitFieldValue<bool, unsigned __int32> bIgnoreTimeDilation() { return { this, "USpectatorPawnMovement.bIgnoreTimeDilation"}; }
+	BitFieldValue<bool, unsigned __int32> bIgnoreTimeDilation() { return { this, ASAAPI_CACHED_BITFIELD("USpectatorPawnMovement.bIgnoreTimeDilation")}; }
 	static UClass* StaticClass() { return AsaApi::ResolveClass("USpectatorPawnMovement"); }
-	void TickComponent(float DeltaTime, ELevelTick TickType, FActorComponentTickFunction* ThisTickFunction) { NativeCall<void, float, ELevelTick, FActorComponentTickFunction*>(this, "USpectatorPawnMovement.TickComponent(float,ELevelTick,FActorComponentTickFunction*)", DeltaTime, TickType, ThisTickFunction); }
+	void TickComponent(float DeltaTime, ELevelTick TickType, FActorComponentTickFunction* ThisTickFunction) { NativeCall<void, float, ELevelTick, FActorComponentTickFunction*>(this, ASAAPI_CACHED_FUNCTION("USpectatorPawnMovement.TickComponent(float,ELevelTick,FActorComponentTickFunction*)"), DeltaTime, TickType, ThisTickFunction); }
 };

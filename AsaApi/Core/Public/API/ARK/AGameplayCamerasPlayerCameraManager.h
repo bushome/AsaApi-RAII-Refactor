@@ -12,16 +12,16 @@ public:
 	static UClass* StaticClass() { return AsaApi::ResolveClass("AGameplayCamerasPlayerCameraManager"); }
 	static UClass* GetPrivateStaticClass() { return AsaApi::ResolveClass("AGameplayCamerasPlayerCameraManager"); }
 
-	bool& bOverrideViewRotationModeField() { return *GetNativePointerField<bool*>(this, "AGameplayCamerasPlayerCameraManager.bOverrideViewRotationMode"); }
-	bool& bIsSettingNewViewTargetField() { return *GetNativePointerField<bool*>(this, "AGameplayCamerasPlayerCameraManager.bIsSettingNewViewTarget"); }
-	void ProcessViewRotation(float DeltaTime, UE::Math::TRotator<double>& OutViewRotation, UE::Math::TRotator<double>& OutDeltaRot) { NativeCall<void, float, UE::Math::TRotator<double>&, UE::Math::TRotator<double>&>(this, "AGameplayCamerasPlayerCameraManager.ProcessViewRotation(float,UE::Math::TRotator<double>&,UE::Math::TRotator<double>&)", DeltaTime, OutViewRotation, OutDeltaRot); }
-	UObject* _getUObject() { return NativeCall<UObject*>(this, "AGameplayCamerasPlayerCameraManager._getUObject()"); }
-	static void AddReferencedObjects(UObject* InThis, FReferenceCollector& Collector) { NativeCall<void, UObject*, FReferenceCollector&>(nullptr, "AGameplayCamerasPlayerCameraManager.AddReferencedObjects(UObject*,FReferenceCollector&)", InThis, Collector); }
-	void DoUpdateCamera(float DeltaTime) { NativeCall<void, float>(this, "AGameplayCamerasPlayerCameraManager.DoUpdateCamera(float)", DeltaTime); }
-	void InitializeFor(APlayerController* PlayerController) { NativeCall<void, APlayerController*>(this, "AGameplayCamerasPlayerCameraManager.InitializeFor(APlayerController*)", PlayerController); }
-	void OnContextStackChanged() { NativeCall<void>(this, "AGameplayCamerasPlayerCameraManager.OnContextStackChanged()"); }
-	void BeginDestroy() { NativeCall<void>(this, "AGameplayCamerasPlayerCameraManager.BeginDestroy()"); }
-	void EnsureNullContext() { NativeCall<void>(this, "AGameplayCamerasPlayerCameraManager.EnsureNullContext()"); }
-	void DisplayDebug(UCanvas* Canvas, const FDebugDisplayInfo& DebugDisplay, float& YL, float& YPos) { NativeCall<void, UCanvas*, const FDebugDisplayInfo&, float&, float&>(this, "AGameplayCamerasPlayerCameraManager.DisplayDebug(UCanvas*,FDebugDisplayInfo&,float&,float&)", Canvas, DebugDisplay, YL, YPos); }
-	UObject* GetAsObject() { return NativeCall<UObject*>(this, "AGameplayCamerasPlayerCameraManager.GetAsObject()"); }
+	bool& bOverrideViewRotationModeField() { return *GetNativePointerField<bool*>(this, ASAAPI_CACHED_FIELD("AGameplayCamerasPlayerCameraManager.bOverrideViewRotationMode")); }
+	bool& bIsSettingNewViewTargetField() { return *GetNativePointerField<bool*>(this, ASAAPI_CACHED_FIELD("AGameplayCamerasPlayerCameraManager.bIsSettingNewViewTarget")); }
+	void ProcessViewRotation(float DeltaTime, UE::Math::TRotator<double>& OutViewRotation, UE::Math::TRotator<double>& OutDeltaRot) { NativeCall<void, float, UE::Math::TRotator<double>&, UE::Math::TRotator<double>&>(this, ASAAPI_CACHED_FUNCTION("AGameplayCamerasPlayerCameraManager.ProcessViewRotation(float,UE::Math::TRotator<double>&,UE::Math::TRotator<double>&)"), DeltaTime, OutViewRotation, OutDeltaRot); }
+	UObject* _getUObject() { return NativeCall<UObject*>(this, ASAAPI_CACHED_FUNCTION("AGameplayCamerasPlayerCameraManager._getUObject()")); }
+	static void AddReferencedObjects(UObject* InThis, FReferenceCollector& Collector) { NativeCall<void, UObject*, FReferenceCollector&>(nullptr, ASAAPI_CACHED_FUNCTION("AGameplayCamerasPlayerCameraManager.AddReferencedObjects(UObject*,FReferenceCollector&)"), InThis, Collector); }
+	void DoUpdateCamera(float DeltaTime) { NativeCall<void, float>(this, ASAAPI_CACHED_FUNCTION("AGameplayCamerasPlayerCameraManager.DoUpdateCamera(float)"), DeltaTime); }
+	void InitializeFor(APlayerController* PlayerController) { NativeCall<void, APlayerController*>(this, ASAAPI_CACHED_FUNCTION("AGameplayCamerasPlayerCameraManager.InitializeFor(APlayerController*)"), PlayerController); }
+	void OnContextStackChanged() { NativeCall<void>(this, ASAAPI_CACHED_FUNCTION("AGameplayCamerasPlayerCameraManager.OnContextStackChanged()")); }
+	void BeginDestroy() { NativeCall<void>(this, ASAAPI_CACHED_FUNCTION("AGameplayCamerasPlayerCameraManager.BeginDestroy()")); }
+	void EnsureNullContext() { NativeCall<void>(this, ASAAPI_CACHED_FUNCTION("AGameplayCamerasPlayerCameraManager.EnsureNullContext()")); }
+	void DisplayDebug(UCanvas* Canvas, const FDebugDisplayInfo& DebugDisplay, float& YL, float& YPos) { NativeCall<void, UCanvas*, const FDebugDisplayInfo&, float&, float&>(this, ASAAPI_CACHED_FUNCTION("AGameplayCamerasPlayerCameraManager.DisplayDebug(UCanvas*,FDebugDisplayInfo&,float&,float&)"), Canvas, DebugDisplay, YL, YPos); }
+	UObject* GetAsObject() { return NativeCall<UObject*>(this, ASAAPI_CACHED_FUNCTION("AGameplayCamerasPlayerCameraManager.GetAsObject()")); }
 };

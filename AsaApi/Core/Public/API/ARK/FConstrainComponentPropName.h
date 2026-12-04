@@ -9,7 +9,7 @@ struct FConstrainComponentPropName
 public:
     FName ComponentName;
     FConstrainComponentPropName() = default;
-    FName& ComponentNameField() { return *GetNativePointerField<FName*>(this, "FConstrainComponentPropName.ComponentName"); }
+    FName& ComponentNameField() { return *GetNativePointerField<FName*>(this, ASAAPI_CACHED_FIELD("FConstrainComponentPropName.ComponentName")); }
 };
 static_assert(sizeof(FConstrainComponentPropName) == 8);
 static_assert(offsetof(FConstrainComponentPropName, ComponentName) == 0);

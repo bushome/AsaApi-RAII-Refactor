@@ -12,12 +12,12 @@ public:
 	static UClass* StaticClass() { return AsaApi::ResolveClass("UDrawFrustumComponent"); }
 	static UClass* GetPrivateStaticClass() { return AsaApi::ResolveClass("UDrawFrustumComponent"); }
 
-	bool& bFrustumEnabledField() { return *GetNativePointerField<bool*>(this, "UDrawFrustumComponent.bFrustumEnabled"); }
-	FColor& FrustumColorField() { return *GetNativePointerField<FColor*>(this, "UDrawFrustumComponent.FrustumColor"); }
-	float& FrustumAngleField() { return *GetNativePointerField<float*>(this, "UDrawFrustumComponent.FrustumAngle"); }
-	float& FrustumAspectRatioField() { return *GetNativePointerField<float*>(this, "UDrawFrustumComponent.FrustumAspectRatio"); }
-	float& FrustumStartDistField() { return *GetNativePointerField<float*>(this, "UDrawFrustumComponent.FrustumStartDist"); }
-	float& FrustumEndDistField() { return *GetNativePointerField<float*>(this, "UDrawFrustumComponent.FrustumEndDist"); }
-	FPrimitiveSceneProxy* CreateSceneProxy() { return NativeCall<FPrimitiveSceneProxy*>(this, "UDrawFrustumComponent.CreateSceneProxy()"); }
-	bool GetIgnoreBoundsForEditorFocus() { return NativeCall<bool>(this, "UDrawFrustumComponent.GetIgnoreBoundsForEditorFocus()"); }
+	bool& bFrustumEnabledField() { return *GetNativePointerField<bool*>(this, ASAAPI_CACHED_FIELD("UDrawFrustumComponent.bFrustumEnabled")); }
+	FColor& FrustumColorField() { return *GetNativePointerField<FColor*>(this, ASAAPI_CACHED_FIELD("UDrawFrustumComponent.FrustumColor")); }
+	float& FrustumAngleField() { return *GetNativePointerField<float*>(this, ASAAPI_CACHED_FIELD("UDrawFrustumComponent.FrustumAngle")); }
+	float& FrustumAspectRatioField() { return *GetNativePointerField<float*>(this, ASAAPI_CACHED_FIELD("UDrawFrustumComponent.FrustumAspectRatio")); }
+	float& FrustumStartDistField() { return *GetNativePointerField<float*>(this, ASAAPI_CACHED_FIELD("UDrawFrustumComponent.FrustumStartDist")); }
+	float& FrustumEndDistField() { return *GetNativePointerField<float*>(this, ASAAPI_CACHED_FIELD("UDrawFrustumComponent.FrustumEndDist")); }
+	FPrimitiveSceneProxy* CreateSceneProxy() { return NativeCall<FPrimitiveSceneProxy*>(this, ASAAPI_CACHED_FUNCTION("UDrawFrustumComponent.CreateSceneProxy()")); }
+	bool GetIgnoreBoundsForEditorFocus() { return NativeCall<bool>(this, ASAAPI_CACHED_FUNCTION("UDrawFrustumComponent.GetIgnoreBoundsForEditorFocus()")); }
 };

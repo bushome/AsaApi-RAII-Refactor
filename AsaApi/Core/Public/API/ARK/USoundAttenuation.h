@@ -12,5 +12,5 @@ public:
 	USoundAttenuation& operator=(const USoundAttenuation&) = delete;
 	static UClass* StaticClass() { return AsaApi::ResolveClass("USoundAttenuation"); }
 	static UClass* GetPrivateStaticClass() { return AsaApi::ResolveClass("USoundAttenuation"); }
-	FSoundAttenuationSettings& AttenuationField() { return *GetNativePointerField<FSoundAttenuationSettings*>(this, "USoundAttenuation.Attenuation"); }
+	FSoundAttenuationSettings& AttenuationField() { return *GetNativePointerField<FSoundAttenuationSettings*>(this, ASAAPI_CACHED_FIELD("USoundAttenuation.Attenuation")); }
 };

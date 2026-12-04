@@ -12,26 +12,26 @@ public:
 	static UClass* StaticClass() { return AsaApi::ResolveClass("UMarketTradeLogPanelWidget"); }
 	static UClass* GetPrivateStaticClass() { return AsaApi::ResolveClass("UMarketTradeLogPanelWidget"); }
 
-	UUI_Market*& MarketUIField() { return *GetNativePointerField<UUI_Market**>(this, "UMarketTradeLogPanelWidget.MarketUI"); }
-	APrimalStructureMarket*& MarketRefField() { return *GetNativePointerField<APrimalStructureMarket**>(this, "UMarketTradeLogPanelWidget.MarketRef"); }
-	UDataListPanel*& TradeLogDataListField() { return *GetNativePointerField<UDataListPanel**>(this, "UMarketTradeLogPanelWidget.TradeLogDataList"); }
-	UComboBoxString*& OrderTypeFilterComboBoxField() { return *GetNativePointerField<UComboBoxString**>(this, "UMarketTradeLogPanelWidget.OrderTypeFilterComboBox"); }
-	UComboBoxString*& SortComboBoxField() { return *GetNativePointerField<UComboBoxString**>(this, "UMarketTradeLogPanelWidget.SortComboBox"); }
-	UEditableTextBox*& SearchBoxField() { return *GetNativePointerField<UEditableTextBox**>(this, "UMarketTradeLogPanelWidget.SearchBox"); }
-	FName& TradeLogDataListNameField() { return *GetNativePointerField<FName*>(this, "UMarketTradeLogPanelWidget.TradeLogDataListName"); }
-	FName& OrderTypeFilterComboBoxNameField() { return *GetNativePointerField<FName*>(this, "UMarketTradeLogPanelWidget.OrderTypeFilterComboBoxName"); }
-	FName& SortComboBoxNameField() { return *GetNativePointerField<FName*>(this, "UMarketTradeLogPanelWidget.SortComboBoxName"); }
-	FName& SearchBoxNameField() { return *GetNativePointerField<FName*>(this, "UMarketTradeLogPanelWidget.SearchBoxName"); }
-	TArray<UMarketTradeLogEntryObject*, TSizedDefaultAllocator<32> >& EntryPoolField() { return *GetNativePointerField<TArray<UMarketTradeLogEntryObject*, TSizedDefaultAllocator<32> >*>(this, "UMarketTradeLogPanelWidget.EntryPool"); }
-	void OnSearchTextChanged(const FText& Text) { NativeCall<void, const FText&>(this, "UMarketTradeLogPanelWidget.OnSearchTextChanged(FText&)", Text); }
-	void BPInit() { NativeCall<void>(this, "UMarketTradeLogPanelWidget.BPInit()"); }
-	void Init(UUI_Market* InMarketUI) { NativeCall<void, UUI_Market*>(this, "UMarketTradeLogPanelWidget.Init(UUI_Market*)", InMarketUI); }
-	void BPSetupMarket() { NativeCall<void>(this, "UMarketTradeLogPanelWidget.BPSetupMarket()"); }
-	void OnTradeLogStartReceiving() { NativeCall<void>(this, "UMarketTradeLogPanelWidget.OnTradeLogStartReceiving()"); }
-	void OnTradeLogReceived() { NativeCall<void>(this, "UMarketTradeLogPanelWidget.OnTradeLogReceived()"); }
-	UObject* GetObject() { return NativeCall<UObject*>(this, "UMarketTradeLogPanelWidget.GetObject()"); }
-	void ShowItems() { NativeCall<void>(this, "UMarketTradeLogPanelWidget.ShowItems()"); }
-	UObject* _getUObject() { return NativeCall<UObject*>(this, "UMarketTradeLogPanelWidget._getUObject()"); }
-	void SetupMarket(APrimalStructureMarket* TheMarket) { NativeCall<void, APrimalStructureMarket*>(this, "UMarketTradeLogPanelWidget.SetupMarket(APrimalStructureMarket*)", TheMarket); }
-	void RefreshItemList() { NativeCall<void>(this, "UMarketTradeLogPanelWidget.RefreshItemList()"); }
+	UUI_Market*& MarketUIField() { return *GetNativePointerField<UUI_Market**>(this, ASAAPI_CACHED_FIELD("UMarketTradeLogPanelWidget.MarketUI")); }
+	APrimalStructureMarket*& MarketRefField() { return *GetNativePointerField<APrimalStructureMarket**>(this, ASAAPI_CACHED_FIELD("UMarketTradeLogPanelWidget.MarketRef")); }
+	UDataListPanel*& TradeLogDataListField() { return *GetNativePointerField<UDataListPanel**>(this, ASAAPI_CACHED_FIELD("UMarketTradeLogPanelWidget.TradeLogDataList")); }
+	UComboBoxString*& OrderTypeFilterComboBoxField() { return *GetNativePointerField<UComboBoxString**>(this, ASAAPI_CACHED_FIELD("UMarketTradeLogPanelWidget.OrderTypeFilterComboBox")); }
+	UComboBoxString*& SortComboBoxField() { return *GetNativePointerField<UComboBoxString**>(this, ASAAPI_CACHED_FIELD("UMarketTradeLogPanelWidget.SortComboBox")); }
+	UEditableTextBox*& SearchBoxField() { return *GetNativePointerField<UEditableTextBox**>(this, ASAAPI_CACHED_FIELD("UMarketTradeLogPanelWidget.SearchBox")); }
+	FName& TradeLogDataListNameField() { return *GetNativePointerField<FName*>(this, ASAAPI_CACHED_FIELD("UMarketTradeLogPanelWidget.TradeLogDataListName")); }
+	FName& OrderTypeFilterComboBoxNameField() { return *GetNativePointerField<FName*>(this, ASAAPI_CACHED_FIELD("UMarketTradeLogPanelWidget.OrderTypeFilterComboBoxName")); }
+	FName& SortComboBoxNameField() { return *GetNativePointerField<FName*>(this, ASAAPI_CACHED_FIELD("UMarketTradeLogPanelWidget.SortComboBoxName")); }
+	FName& SearchBoxNameField() { return *GetNativePointerField<FName*>(this, ASAAPI_CACHED_FIELD("UMarketTradeLogPanelWidget.SearchBoxName")); }
+	TArray<UMarketTradeLogEntryObject*, TSizedDefaultAllocator<32> >& EntryPoolField() { return *GetNativePointerField<TArray<UMarketTradeLogEntryObject*, TSizedDefaultAllocator<32> >*>(this, ASAAPI_CACHED_FIELD("UMarketTradeLogPanelWidget.EntryPool")); }
+	void OnSearchTextChanged(const FText& Text) { NativeCall<void, const FText&>(this, ASAAPI_CACHED_FUNCTION("UMarketTradeLogPanelWidget.OnSearchTextChanged(FText&)"), Text); }
+	void BPInit() { NativeCall<void>(this, ASAAPI_CACHED_FUNCTION("UMarketTradeLogPanelWidget.BPInit()")); }
+	void Init(UUI_Market* InMarketUI) { NativeCall<void, UUI_Market*>(this, ASAAPI_CACHED_FUNCTION("UMarketTradeLogPanelWidget.Init(UUI_Market*)"), InMarketUI); }
+	void BPSetupMarket() { NativeCall<void>(this, ASAAPI_CACHED_FUNCTION("UMarketTradeLogPanelWidget.BPSetupMarket()")); }
+	void OnTradeLogStartReceiving() { NativeCall<void>(this, ASAAPI_CACHED_FUNCTION("UMarketTradeLogPanelWidget.OnTradeLogStartReceiving()")); }
+	void OnTradeLogReceived() { NativeCall<void>(this, ASAAPI_CACHED_FUNCTION("UMarketTradeLogPanelWidget.OnTradeLogReceived()")); }
+	UObject* GetObject() { return NativeCall<UObject*>(this, ASAAPI_CACHED_FUNCTION("UMarketTradeLogPanelWidget.GetObject()")); }
+	void ShowItems() { NativeCall<void>(this, ASAAPI_CACHED_FUNCTION("UMarketTradeLogPanelWidget.ShowItems()")); }
+	UObject* _getUObject() { return NativeCall<UObject*>(this, ASAAPI_CACHED_FUNCTION("UMarketTradeLogPanelWidget._getUObject()")); }
+	void SetupMarket(APrimalStructureMarket* TheMarket) { NativeCall<void, APrimalStructureMarket*>(this, ASAAPI_CACHED_FUNCTION("UMarketTradeLogPanelWidget.SetupMarket(APrimalStructureMarket*)"), TheMarket); }
+	void RefreshItemList() { NativeCall<void>(this, ASAAPI_CACHED_FUNCTION("UMarketTradeLogPanelWidget.RefreshItemList()")); }
 };

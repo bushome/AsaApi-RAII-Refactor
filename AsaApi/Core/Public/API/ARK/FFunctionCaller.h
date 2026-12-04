@@ -5,7 +5,7 @@ struct FFunctionCaller
 {
 	// Fields
 
-	FName& FunctionNameField() { return *GetNativePointerField<FName*>(this, "FFunctionCaller.FunctionName"); }
+	FName& FunctionNameField() { return *GetNativePointerField<FName*>(this, ASAAPI_CACHED_FIELD("FFunctionCaller.FunctionName")); }
 
 	// Bitfields
 

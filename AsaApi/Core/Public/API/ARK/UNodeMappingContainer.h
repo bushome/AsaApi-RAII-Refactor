@@ -12,5 +12,5 @@ public:
 	UNodeMappingContainer& operator=(const UNodeMappingContainer&) = delete;
 	static UClass* StaticClass() { return AsaApi::ResolveClass("UNodeMappingContainer"); }
 	static UClass* GetPrivateStaticClass() { return AsaApi::ResolveClass("UNodeMappingContainer"); }
-	UE::Math::TTransform<double>* GetSourceToTargetTransform(UE::Math::TTransform<double>* result, const FName& SourceNode) { return NativeCall<UE::Math::TTransform<double>*, UE::Math::TTransform<double>*, const FName&>(this, "UNodeMappingContainer.GetSourceToTargetTransform(FName&)", result, SourceNode); }
+	UE::Math::TTransform<double>* GetSourceToTargetTransform(UE::Math::TTransform<double>* result, const FName& SourceNode) { return NativeCall<UE::Math::TTransform<double>*, UE::Math::TTransform<double>*, const FName&>(this, ASAAPI_CACHED_FUNCTION("UNodeMappingContainer.GetSourceToTargetTransform(FName&)"), result, SourceNode); }
 };

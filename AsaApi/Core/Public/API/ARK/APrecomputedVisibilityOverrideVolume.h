@@ -12,5 +12,5 @@ public:
 	static UClass* StaticClass() { return AsaApi::ResolveClass("APrecomputedVisibilityOverrideVolume"); }
 	static UClass* GetPrivateStaticClass() { return AsaApi::ResolveClass("APrecomputedVisibilityOverrideVolume"); }
 
-	TArray<FName, TSizedDefaultAllocator<32> >& OverrideInvisibleLevelsField() { return *GetNativePointerField<TArray<FName, TSizedDefaultAllocator<32> >*>(this, "APrecomputedVisibilityOverrideVolume.OverrideInvisibleLevels"); }
+	TArray<FName, TSizedDefaultAllocator<32> >& OverrideInvisibleLevelsField() { return *GetNativePointerField<TArray<FName, TSizedDefaultAllocator<32> >*>(this, ASAAPI_CACHED_FIELD("APrecomputedVisibilityOverrideVolume.OverrideInvisibleLevels")); }
 };

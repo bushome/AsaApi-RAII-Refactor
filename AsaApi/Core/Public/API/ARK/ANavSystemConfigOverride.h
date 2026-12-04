@@ -12,10 +12,10 @@ public:
 	static UClass* StaticClass() { return AsaApi::ResolveClass("ANavSystemConfigOverride"); }
 	static UClass* GetPrivateStaticClass() { return AsaApi::ResolveClass("ANavSystemConfigOverride"); }
 
-	ENavSystemOverridePolicy& OverridePolicyField() { return *GetNativePointerField<ENavSystemOverridePolicy*>(this, "ANavSystemConfigOverride.OverridePolicy"); }
-	BitFieldValue<bool, unsigned char> bLoadOnClient() { return { this, "ANavSystemConfigOverride.bLoadOnClient"}; }
-	void BeginPlay() { NativeCall<void>(this, "ANavSystemConfigOverride.BeginPlay()"); }
-	void AppendToNavSystem(UNavigationSystemBase& PrevNavSys) { NativeCall<void, UNavigationSystemBase&>(this, "ANavSystemConfigOverride.AppendToNavSystem(UNavigationSystemBase&)", PrevNavSys); }
-	void PostInitProperties() { NativeCall<void>(this, "ANavSystemConfigOverride.PostInitProperties()"); }
-	void OverrideNavSystem() { NativeCall<void>(this, "ANavSystemConfigOverride.OverrideNavSystem()"); }
+	ENavSystemOverridePolicy& OverridePolicyField() { return *GetNativePointerField<ENavSystemOverridePolicy*>(this, ASAAPI_CACHED_FIELD("ANavSystemConfigOverride.OverridePolicy")); }
+	BitFieldValue<bool, unsigned char> bLoadOnClient() { return { this, ASAAPI_CACHED_BITFIELD("ANavSystemConfigOverride.bLoadOnClient")}; }
+	void BeginPlay() { NativeCall<void>(this, ASAAPI_CACHED_FUNCTION("ANavSystemConfigOverride.BeginPlay()")); }
+	void AppendToNavSystem(UNavigationSystemBase& PrevNavSys) { NativeCall<void, UNavigationSystemBase&>(this, ASAAPI_CACHED_FUNCTION("ANavSystemConfigOverride.AppendToNavSystem(UNavigationSystemBase&)"), PrevNavSys); }
+	void PostInitProperties() { NativeCall<void>(this, ASAAPI_CACHED_FUNCTION("ANavSystemConfigOverride.PostInitProperties()")); }
+	void OverrideNavSystem() { NativeCall<void>(this, ASAAPI_CACHED_FUNCTION("ANavSystemConfigOverride.OverrideNavSystem()")); }
 };

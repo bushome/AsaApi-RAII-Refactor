@@ -12,5 +12,5 @@ public:
 	ULocalMessage& operator=(const ULocalMessage&) = delete;
 	static UClass* StaticClass() { return AsaApi::ResolveClass("ULocalMessage"); }
 	static UClass* GetPrivateStaticClass() { return AsaApi::ResolveClass("ULocalMessage"); }
-	void ClientReceive(const FClientReceiveData& ClientData) { NativeCall<void, const FClientReceiveData&>(this, "ULocalMessage.ClientReceive(FClientReceiveData&)", ClientData); }
+	void ClientReceive(const FClientReceiveData& ClientData) { NativeCall<void, const FClientReceiveData&>(this, ASAAPI_CACHED_FUNCTION("ULocalMessage.ClientReceive(FClientReceiveData&)"), ClientData); }
 };

@@ -12,7 +12,7 @@ public:
 	static UClass* StaticClass() { return AsaApi::ResolveClass("UShooterGraphNode_DormantSpatialGrid"); }
 	static UClass* GetPrivateStaticClass() { return AsaApi::ResolveClass("UShooterGraphNode_DormantSpatialGrid"); }
 
-	void NotifyActorRemoved(AActor* Actor) { NativeCall<void, AActor*>(this, "UShooterGraphNode_DormantSpatialGrid.NotifyActorRemoved(AActor*)", Actor); }
-	void GatherActorListsForConnection(const FConnectionGatherActorListParameters& Params) { NativeCall<void, const FConnectionGatherActorListParameters&>(this, "UShooterGraphNode_DormantSpatialGrid.GatherActorListsForConnection(FConnectionGatherActorListParameters&)", Params); }
-	void HandleDormantDestroy(const FConnectionGatherActorListParameters& Params, FActorRepListRefView& ActiveList, FActorRepListRefView& DestroyList) { NativeCall<void, const FConnectionGatherActorListParameters&, FActorRepListRefView&, FActorRepListRefView&>(this, "UShooterGraphNode_DormantSpatialGrid.HandleDormantDestroy(FConnectionGatherActorListParameters&,FActorRepListRefView&,FActorRepListRefView&)", Params, ActiveList, DestroyList); }
+	void NotifyActorRemoved(AActor* Actor) { NativeCall<void, AActor*>(this, ASAAPI_CACHED_FUNCTION("UShooterGraphNode_DormantSpatialGrid.NotifyActorRemoved(AActor*)"), Actor); }
+	void GatherActorListsForConnection(const FConnectionGatherActorListParameters& Params) { NativeCall<void, const FConnectionGatherActorListParameters&>(this, ASAAPI_CACHED_FUNCTION("UShooterGraphNode_DormantSpatialGrid.GatherActorListsForConnection(FConnectionGatherActorListParameters&)"), Params); }
+	void HandleDormantDestroy(const FConnectionGatherActorListParameters& Params, FActorRepListRefView& ActiveList, FActorRepListRefView& DestroyList) { NativeCall<void, const FConnectionGatherActorListParameters&, FActorRepListRefView&, FActorRepListRefView&>(this, ASAAPI_CACHED_FUNCTION("UShooterGraphNode_DormantSpatialGrid.HandleDormantDestroy(FConnectionGatherActorListParameters&,FActorRepListRefView&,FActorRepListRefView&)"), Params, ActiveList, DestroyList); }
 };

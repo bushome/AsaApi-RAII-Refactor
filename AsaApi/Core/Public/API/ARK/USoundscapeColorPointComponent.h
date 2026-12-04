@@ -12,7 +12,7 @@ public:
 	static UClass* StaticClass() { return AsaApi::ResolveClass("USoundscapeColorPointComponent"); }
 	static UClass* GetPrivateStaticClass() { return AsaApi::ResolveClass("USoundscapeColorPointComponent"); }
 
-	FGameplayTag& ColorPointField() { return *GetNativePointerField<FGameplayTag*>(this, "USoundscapeColorPointComponent.ColorPoint"); }
-	void BeginPlay() { NativeCall<void>(this, "USoundscapeColorPointComponent.BeginPlay()"); }
-	void EndPlay(EEndPlayReason::Type EndPlayReason) { NativeCall<void, EEndPlayReason::Type>(this, "USoundscapeColorPointComponent.EndPlay(EEndPlayReason::Type)", EndPlayReason); }
+	FGameplayTag& ColorPointField() { return *GetNativePointerField<FGameplayTag*>(this, ASAAPI_CACHED_FIELD("USoundscapeColorPointComponent.ColorPoint")); }
+	void BeginPlay() { NativeCall<void>(this, ASAAPI_CACHED_FUNCTION("USoundscapeColorPointComponent.BeginPlay()")); }
+	void EndPlay(EEndPlayReason::Type EndPlayReason) { NativeCall<void, EEndPlayReason::Type>(this, ASAAPI_CACHED_FUNCTION("USoundscapeColorPointComponent.EndPlay(EEndPlayReason::Type)"), EndPlayReason); }
 };

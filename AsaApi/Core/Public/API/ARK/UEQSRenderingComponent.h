@@ -12,6 +12,6 @@ public:
 	static UClass* StaticClass() { return AsaApi::ResolveClass("UEQSRenderingComponent"); }
 	static UClass* GetPrivateStaticClass() { return AsaApi::ResolveClass("UEQSRenderingComponent"); }
 
-	FString& DrawFlagNameField() { return *GetNativePointerField<FString*>(this, "UEQSRenderingComponent.DrawFlagName"); }
-	BitFieldValue<bool, unsigned __int32> bDrawOnlyWhenSelected() { return { this, "UEQSRenderingComponent.bDrawOnlyWhenSelected"}; }
+	FString& DrawFlagNameField() { return *GetNativePointerField<FString*>(this, ASAAPI_CACHED_FIELD("UEQSRenderingComponent.DrawFlagName")); }
+	BitFieldValue<bool, unsigned __int32> bDrawOnlyWhenSelected() { return { this, ASAAPI_CACHED_BITFIELD("UEQSRenderingComponent.bDrawOnlyWhenSelected")}; }
 };

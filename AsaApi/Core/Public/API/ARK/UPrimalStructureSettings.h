@@ -13,9 +13,9 @@ public:
 	static UClass* StaticClass() { return AsaApi::ResolveClass("UPrimalStructureSettings"); }
 	static UClass* GetPrivateStaticClass() { return AsaApi::ResolveClass("UPrimalStructureSettings"); }
 
-	float& DecayDestructionPeriodMultiplierField() { return *GetNativePointerField<float*>(this, "UPrimalStructureSettings.DecayDestructionPeriodMultiplier"); }
+	float& DecayDestructionPeriodMultiplierField() { return *GetNativePointerField<float*>(this, ASAAPI_CACHED_FIELD("UPrimalStructureSettings.DecayDestructionPeriodMultiplier")); }
 
 
 
-	FName& TierTagField() { return *GetNativePointerField<FName*>(this, "UPrimalStructureSettings.TierTag"); }
+	FName& TierTagField() { return *GetNativePointerField<FName*>(this, ASAAPI_CACHED_FIELD("UPrimalStructureSettings.TierTag")); }
 };

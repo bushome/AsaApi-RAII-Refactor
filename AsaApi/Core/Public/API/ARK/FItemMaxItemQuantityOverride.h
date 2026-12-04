@@ -5,8 +5,8 @@ struct FItemMaxItemQuantityOverride
 {
 	// Fields
 
-	TSubclassOf<UPrimalItem>& ItemClassField() { return *GetNativePointerField<TSubclassOf<UPrimalItem>*>(this, "FItemMaxItemQuantityOverride.ItemClass"); }
-	FMaxItemQuantityOverride& QuantityField() { return *GetNativePointerField<FMaxItemQuantityOverride*>(this, "FItemMaxItemQuantityOverride.Quantity"); }
+	TSubclassOf<UPrimalItem>& ItemClassField() { return *GetNativePointerField<TSubclassOf<UPrimalItem>*>(this, ASAAPI_CACHED_FIELD("FItemMaxItemQuantityOverride.ItemClass")); }
+	FMaxItemQuantityOverride& QuantityField() { return *GetNativePointerField<FMaxItemQuantityOverride*>(this, ASAAPI_CACHED_FIELD("FItemMaxItemQuantityOverride.Quantity")); }
 
 	// Bitfields
 

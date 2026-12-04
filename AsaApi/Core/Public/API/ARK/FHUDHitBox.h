@@ -13,14 +13,14 @@ public:
     bool bConsumesInput;
     int Priority;
     FHUDHitBox() = delete;
-    FHUDHitBox( FVector2D InCoords, FVector2D InSize, const FName& InName, bool bInConsumesInput, int32 InPriority ) { NativeCall<void, FVector2D, FVector2D, const FName &, bool, int>(this, "FHUDHitBox.FHUDHitBox(UE::Math::TVector2<double>,UE::Math::TVector2<double>,FName&,bool,int)", InCoords, InSize, InName, bInConsumesInput, InPriority); }
-    UE::Math::TVector2<double>& CoordsField() { return *GetNativePointerField<UE::Math::TVector2<double>*>(this, "FHUDHitBox.Coords"); }
-    UE::Math::TVector2<double>& SizeField() { return *GetNativePointerField<UE::Math::TVector2<double>*>(this, "FHUDHitBox.Size"); }
-    FName& NameField() { return *GetNativePointerField<FName*>(this, "FHUDHitBox.Name"); }
-    bool& bConsumesInputField() { return *GetNativePointerField<bool*>(this, "FHUDHitBox.bConsumesInput"); }
-    int& PriorityField() { return *GetNativePointerField<int*>(this, "FHUDHitBox.Priority"); }
-    bool Contains(UE::Math::TVector2<double>* InCoords) { if (!InCoords) throw std::invalid_argument("Null native value parameter"); return NativeCall<bool, UE :: Math :: TVector2 < double >>(this, "FHUDHitBox.Contains(UE::Math::TVector2<double>)", *InCoords); }
-    void Draw(FCanvas* InCanvas, const FLinearColor& InColor) { NativeCall<void, FCanvas*, const FLinearColor&>(this, "FHUDHitBox.Draw(FCanvas*,FLinearColor&)", InCanvas, InColor); }
+    FHUDHitBox( FVector2D InCoords, FVector2D InSize, const FName& InName, bool bInConsumesInput, int32 InPriority ) { NativeCall<void, FVector2D, FVector2D, const FName &, bool, int>(this, ASAAPI_CACHED_FUNCTION("FHUDHitBox.FHUDHitBox(UE::Math::TVector2<double>,UE::Math::TVector2<double>,FName&,bool,int)"), InCoords, InSize, InName, bInConsumesInput, InPriority); }
+    UE::Math::TVector2<double>& CoordsField() { return *GetNativePointerField<UE::Math::TVector2<double>*>(this, ASAAPI_CACHED_FIELD("FHUDHitBox.Coords")); }
+    UE::Math::TVector2<double>& SizeField() { return *GetNativePointerField<UE::Math::TVector2<double>*>(this, ASAAPI_CACHED_FIELD("FHUDHitBox.Size")); }
+    FName& NameField() { return *GetNativePointerField<FName*>(this, ASAAPI_CACHED_FIELD("FHUDHitBox.Name")); }
+    bool& bConsumesInputField() { return *GetNativePointerField<bool*>(this, ASAAPI_CACHED_FIELD("FHUDHitBox.bConsumesInput")); }
+    int& PriorityField() { return *GetNativePointerField<int*>(this, ASAAPI_CACHED_FIELD("FHUDHitBox.Priority")); }
+    bool Contains(UE::Math::TVector2<double>* InCoords) { if (!InCoords) throw std::invalid_argument("Null native value parameter"); return NativeCall<bool, UE :: Math :: TVector2 < double >>(this, ASAAPI_CACHED_FUNCTION("FHUDHitBox.Contains(UE::Math::TVector2<double>)"), *InCoords); }
+    void Draw(FCanvas* InCanvas, const FLinearColor& InColor) { NativeCall<void, FCanvas*, const FLinearColor&>(this, ASAAPI_CACHED_FUNCTION("FHUDHitBox.Draw(FCanvas*,FLinearColor&)"), InCanvas, InColor); }
 };
 static_assert(sizeof(FHUDHitBox) == 48);
 static_assert(offsetof(FHUDHitBox, Coords) == 0);

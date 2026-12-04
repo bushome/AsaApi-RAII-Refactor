@@ -12,8 +12,8 @@ public:
 	static UClass* StaticClass() { return AsaApi::ResolveClass("UPrimalDinoMeshComponent"); }
 	static UClass* GetPrivateStaticClass() { return AsaApi::ResolveClass("UPrimalDinoMeshComponent"); }
 
-	unsigned char& bUpdateBoundsWhenStationaryField() { return *GetNativePointerField<unsigned char*>(this, "UPrimalDinoMeshComponent.bUpdateBoundsWhenStationary"); }
-	UE::Math::TVector<double>& CachedRootBonePositionField() { return *GetNativePointerField<UE::Math::TVector<double>*>(this, "UPrimalDinoMeshComponent.CachedRootBonePosition"); }
-	void OnComponentCreated() { NativeCall<void>(this, "UPrimalDinoMeshComponent.OnComponentCreated()"); }
-	void SetAnimUpdateParameters(FAnimUpdateRateParameters* ForParams) { NativeCall<void, FAnimUpdateRateParameters*>(this, "UPrimalDinoMeshComponent.SetAnimUpdateParameters(FAnimUpdateRateParameters*)", ForParams); }
+	unsigned char& bUpdateBoundsWhenStationaryField() { return *GetNativePointerField<unsigned char*>(this, ASAAPI_CACHED_FIELD("UPrimalDinoMeshComponent.bUpdateBoundsWhenStationary")); }
+	UE::Math::TVector<double>& CachedRootBonePositionField() { return *GetNativePointerField<UE::Math::TVector<double>*>(this, ASAAPI_CACHED_FIELD("UPrimalDinoMeshComponent.CachedRootBonePosition")); }
+	void OnComponentCreated() { NativeCall<void>(this, ASAAPI_CACHED_FUNCTION("UPrimalDinoMeshComponent.OnComponentCreated()")); }
+	void SetAnimUpdateParameters(FAnimUpdateRateParameters* ForParams) { NativeCall<void, FAnimUpdateRateParameters*>(this, ASAAPI_CACHED_FUNCTION("UPrimalDinoMeshComponent.SetAnimUpdateParameters(FAnimUpdateRateParameters*)"), ForParams); }
 };

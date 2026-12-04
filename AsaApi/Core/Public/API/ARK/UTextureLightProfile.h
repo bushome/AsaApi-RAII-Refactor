@@ -12,6 +12,6 @@ public:
 	UTextureLightProfile& operator=(const UTextureLightProfile&) = delete;
 	static UClass* StaticClass() { return AsaApi::ResolveClass("UTextureLightProfile"); }
 	static UClass* GetPrivateStaticClass() { return AsaApi::ResolveClass("UTextureLightProfile"); }
-	float& BrightnessField() { return *GetNativePointerField<float*>(this, "UTextureLightProfile.Brightness"); }
-	float& TextureMultiplierField() { return *GetNativePointerField<float*>(this, "UTextureLightProfile.TextureMultiplier"); }
+	float& BrightnessField() { return *GetNativePointerField<float*>(this, ASAAPI_CACHED_FIELD("UTextureLightProfile.Brightness")); }
+	float& TextureMultiplierField() { return *GetNativePointerField<float*>(this, ASAAPI_CACHED_FIELD("UTextureLightProfile.TextureMultiplier")); }
 };

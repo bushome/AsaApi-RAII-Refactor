@@ -12,11 +12,11 @@ public:
 	static UClass* StaticClass() { return AsaApi::ResolveClass("UGrassInstancedStaticMeshComponent"); }
 	static UClass* GetPrivateStaticClass() { return AsaApi::ResolveClass("UGrassInstancedStaticMeshComponent"); }
 
-	FPrimitiveSceneProxy* CreateSceneProxy() { return NativeCall<FPrimitiveSceneProxy*>(this, "UGrassInstancedStaticMeshComponent.CreateSceneProxy()"); }
-	bool SupportsWorldPositionOffsetVelocity() { return NativeCall<bool>(this, "UGrassInstancedStaticMeshComponent.SupportsWorldPositionOffsetVelocity()"); }
-	int GetNumRenderInstances() { return NativeCall<int>(this, "UGrassInstancedStaticMeshComponent.GetNumRenderInstances()"); }
-	void BuildTreeAsync() { NativeCall<void>(this, "UGrassInstancedStaticMeshComponent.BuildTreeAsync()"); }
-	void BuildComponentInstanceData(EShaderPlatform InShaderPlatform, FInstanceUpdateComponentDesc& OutData) { NativeCall<void, EShaderPlatform, FInstanceUpdateComponentDesc&>(this, "UGrassInstancedStaticMeshComponent.BuildComponentInstanceData(EShaderPlatform,FInstanceUpdateComponentDesc&)", InShaderPlatform, OutData); }
-	void BuildComponentInstanceData(ERHIFeatureLevel::Type FeatureLevel, FInstanceUpdateComponentDesc& OutData) { NativeCall<void, ERHIFeatureLevel::Type, FInstanceUpdateComponentDesc&>(this, "UGrassInstancedStaticMeshComponent.BuildComponentInstanceData(ERHIFeatureLevel::Type,FInstanceUpdateComponentDesc&)", FeatureLevel, OutData); }
-	void BuildTree() { NativeCall<void>(this, "UGrassInstancedStaticMeshComponent.BuildTree()"); }
+	FPrimitiveSceneProxy* CreateSceneProxy() { return NativeCall<FPrimitiveSceneProxy*>(this, ASAAPI_CACHED_FUNCTION("UGrassInstancedStaticMeshComponent.CreateSceneProxy()")); }
+	bool SupportsWorldPositionOffsetVelocity() { return NativeCall<bool>(this, ASAAPI_CACHED_FUNCTION("UGrassInstancedStaticMeshComponent.SupportsWorldPositionOffsetVelocity()")); }
+	int GetNumRenderInstances() { return NativeCall<int>(this, ASAAPI_CACHED_FUNCTION("UGrassInstancedStaticMeshComponent.GetNumRenderInstances()")); }
+	void BuildTreeAsync() { NativeCall<void>(this, ASAAPI_CACHED_FUNCTION("UGrassInstancedStaticMeshComponent.BuildTreeAsync()")); }
+	void BuildComponentInstanceData(EShaderPlatform InShaderPlatform, FInstanceUpdateComponentDesc& OutData) { NativeCall<void, EShaderPlatform, FInstanceUpdateComponentDesc&>(this, ASAAPI_CACHED_FUNCTION("UGrassInstancedStaticMeshComponent.BuildComponentInstanceData(EShaderPlatform,FInstanceUpdateComponentDesc&)"), InShaderPlatform, OutData); }
+	void BuildComponentInstanceData(ERHIFeatureLevel::Type FeatureLevel, FInstanceUpdateComponentDesc& OutData) { NativeCall<void, ERHIFeatureLevel::Type, FInstanceUpdateComponentDesc&>(this, ASAAPI_CACHED_FUNCTION("UGrassInstancedStaticMeshComponent.BuildComponentInstanceData(ERHIFeatureLevel::Type,FInstanceUpdateComponentDesc&)"), FeatureLevel, OutData); }
+	void BuildTree() { NativeCall<void>(this, ASAAPI_CACHED_FUNCTION("UGrassInstancedStaticMeshComponent.BuildTree()")); }
 };

@@ -5,10 +5,10 @@ struct FEngramEntryOverride
 {
 	// Fields
 
-	FString& EngramClassNameField() { return *GetNativePointerField<FString*>(this, "FEngramEntryOverride.EngramClassName"); }
-	int& EngramIndexField() { return *GetNativePointerField<int*>(this, "FEngramEntryOverride.EngramIndex"); }
-	int& EngramPointsCostField() { return *GetNativePointerField<int*>(this, "FEngramEntryOverride.EngramPointsCost"); }
-	int& EngramLevelRequirementField() { return *GetNativePointerField<int*>(this, "FEngramEntryOverride.EngramLevelRequirement"); }
+	FString& EngramClassNameField() { return *GetNativePointerField<FString*>(this, ASAAPI_CACHED_FIELD("FEngramEntryOverride.EngramClassName")); }
+	int& EngramIndexField() { return *GetNativePointerField<int*>(this, ASAAPI_CACHED_FIELD("FEngramEntryOverride.EngramIndex")); }
+	int& EngramPointsCostField() { return *GetNativePointerField<int*>(this, ASAAPI_CACHED_FIELD("FEngramEntryOverride.EngramPointsCost")); }
+	int& EngramLevelRequirementField() { return *GetNativePointerField<int*>(this, ASAAPI_CACHED_FIELD("FEngramEntryOverride.EngramLevelRequirement")); }
 
 	// Bitfields
 

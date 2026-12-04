@@ -12,5 +12,5 @@ public:
 	UExternalDataLayerAsset& operator=(const UExternalDataLayerAsset&) = delete;
 	static UClass* StaticClass() { return AsaApi::ResolveClass("UExternalDataLayerAsset"); }
 	static UClass* GetPrivateStaticClass() { return AsaApi::ResolveClass("UExternalDataLayerAsset"); }
-	FExternalDataLayerUID& UIDField() { return *GetNativePointerField<FExternalDataLayerUID*>(this, "UExternalDataLayerAsset.UID"); }
+	FExternalDataLayerUID& UIDField() { return *GetNativePointerField<FExternalDataLayerUID*>(this, ASAAPI_CACHED_FIELD("UExternalDataLayerAsset.UID")); }
 };

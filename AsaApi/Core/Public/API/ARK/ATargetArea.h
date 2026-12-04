@@ -12,8 +12,8 @@ public:
 	static UClass* StaticClass() { return AsaApi::ResolveClass("ATargetArea"); }
 	static UClass* GetPrivateStaticClass() { return AsaApi::ResolveClass("ATargetArea"); }
 
-	float& RadiusField() { return *GetNativePointerField<float*>(this, "ATargetArea.Radius"); }
-	USphereComponent*& MySphereComponentField() { return *GetNativePointerField<USphereComponent**>(this, "ATargetArea.MySphereComponent"); }
-	void Tick(float DeltaSeconds) { NativeCall<void, float>(this, "ATargetArea.Tick(float)", DeltaSeconds); }
-	void BeginPlay() { NativeCall<void>(this, "ATargetArea.BeginPlay()"); }
+	float& RadiusField() { return *GetNativePointerField<float*>(this, ASAAPI_CACHED_FIELD("ATargetArea.Radius")); }
+	USphereComponent*& MySphereComponentField() { return *GetNativePointerField<USphereComponent**>(this, ASAAPI_CACHED_FIELD("ATargetArea.MySphereComponent")); }
+	void Tick(float DeltaSeconds) { NativeCall<void, float>(this, ASAAPI_CACHED_FUNCTION("ATargetArea.Tick(float)"), DeltaSeconds); }
+	void BeginPlay() { NativeCall<void>(this, ASAAPI_CACHED_FUNCTION("ATargetArea.BeginPlay()")); }
 };

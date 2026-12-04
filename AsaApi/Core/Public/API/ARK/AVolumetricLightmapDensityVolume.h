@@ -12,5 +12,5 @@ public:
 	static UClass* StaticClass() { return AsaApi::ResolveClass("AVolumetricLightmapDensityVolume"); }
 	static UClass* GetPrivateStaticClass() { return AsaApi::ResolveClass("AVolumetricLightmapDensityVolume"); }
 
-	FInt32Interval& AllowedMipLevelRangeField() { return *GetNativePointerField<FInt32Interval*>(this, "AVolumetricLightmapDensityVolume.AllowedMipLevelRange"); }
+	FInt32Interval& AllowedMipLevelRangeField() { return *GetNativePointerField<FInt32Interval*>(this, ASAAPI_CACHED_FIELD("AVolumetricLightmapDensityVolume.AllowedMipLevelRange")); }
 };

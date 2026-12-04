@@ -12,10 +12,10 @@ public:
 	static UClass* StaticClass() { return AsaApi::ResolveClass("AGameplayCueNotify_BurstLatent"); }
 	static UClass* GetPrivateStaticClass() { return AsaApi::ResolveClass("AGameplayCueNotify_BurstLatent"); }
 
-	FGameplayCueNotify_SpawnCondition& DefaultSpawnConditionField() { return *GetNativePointerField<FGameplayCueNotify_SpawnCondition*>(this, "AGameplayCueNotify_BurstLatent.DefaultSpawnCondition"); }
-	FGameplayCueNotify_PlacementInfo& DefaultPlacementInfoField() { return *GetNativePointerField<FGameplayCueNotify_PlacementInfo*>(this, "AGameplayCueNotify_BurstLatent.DefaultPlacementInfo"); }
-	FGameplayCueNotify_BurstEffects& BurstEffectsField() { return *GetNativePointerField<FGameplayCueNotify_BurstEffects*>(this, "AGameplayCueNotify_BurstLatent.BurstEffects"); }
-	FGameplayCueNotify_SpawnResult& BurstSpawnResultsField() { return *GetNativePointerField<FGameplayCueNotify_SpawnResult*>(this, "AGameplayCueNotify_BurstLatent.BurstSpawnResults"); }
-	bool Recycle() { return NativeCall<bool>(this, "AGameplayCueNotify_BurstLatent.Recycle()"); }
-	bool OnExecute_Implementation(AActor* Target, const FGameplayCueParameters& Parameters) { return NativeCall<bool, AActor*, const FGameplayCueParameters&>(this, "AGameplayCueNotify_BurstLatent.OnExecute_Implementation(AActor*,FGameplayCueParameters&)", Target, Parameters); }
+	FGameplayCueNotify_SpawnCondition& DefaultSpawnConditionField() { return *GetNativePointerField<FGameplayCueNotify_SpawnCondition*>(this, ASAAPI_CACHED_FIELD("AGameplayCueNotify_BurstLatent.DefaultSpawnCondition")); }
+	FGameplayCueNotify_PlacementInfo& DefaultPlacementInfoField() { return *GetNativePointerField<FGameplayCueNotify_PlacementInfo*>(this, ASAAPI_CACHED_FIELD("AGameplayCueNotify_BurstLatent.DefaultPlacementInfo")); }
+	FGameplayCueNotify_BurstEffects& BurstEffectsField() { return *GetNativePointerField<FGameplayCueNotify_BurstEffects*>(this, ASAAPI_CACHED_FIELD("AGameplayCueNotify_BurstLatent.BurstEffects")); }
+	FGameplayCueNotify_SpawnResult& BurstSpawnResultsField() { return *GetNativePointerField<FGameplayCueNotify_SpawnResult*>(this, ASAAPI_CACHED_FIELD("AGameplayCueNotify_BurstLatent.BurstSpawnResults")); }
+	bool Recycle() { return NativeCall<bool>(this, ASAAPI_CACHED_FUNCTION("AGameplayCueNotify_BurstLatent.Recycle()")); }
+	bool OnExecute_Implementation(AActor* Target, const FGameplayCueParameters& Parameters) { return NativeCall<bool, AActor*, const FGameplayCueParameters&>(this, ASAAPI_CACHED_FUNCTION("AGameplayCueNotify_BurstLatent.OnExecute_Implementation(AActor*,FGameplayCueParameters&)"), Target, Parameters); }
 };

@@ -12,9 +12,9 @@ public:
 	UObjectRedirector& operator=(const UObjectRedirector&) = delete;
 	static UClass* StaticClass() { return AsaApi::ResolveClass("UObjectRedirector"); }
 	static UClass* GetPrivateStaticClass() { return AsaApi::ResolveClass("UObjectRedirector"); }
-	UObject*& DestinationObjectField() { return *GetNativePointerField<UObject**>(this, "UObjectRedirector.DestinationObject"); }
-	bool HasNonEditorOnlyReferences() { return NativeCall<bool>(this, "UObjectRedirector.HasNonEditorOnlyReferences()"); }
-	static void StaticRegisterNativesUObjectRedirector() { NativeCall<void>(nullptr, "UObjectRedirector.StaticRegisterNativesUObjectRedirector()"); }
-	void Serialize(FArchive& Ar) { NativeCall<void, FArchive&>(this, "UObjectRedirector.Serialize(FArchive&)", Ar); }
-	bool NeedsLoadForEditorGame() { return NativeCall<bool>(this, "UObjectRedirector.NeedsLoadForEditorGame()"); }
+	UObject*& DestinationObjectField() { return *GetNativePointerField<UObject**>(this, ASAAPI_CACHED_FIELD("UObjectRedirector.DestinationObject")); }
+	bool HasNonEditorOnlyReferences() { return NativeCall<bool>(this, ASAAPI_CACHED_FUNCTION("UObjectRedirector.HasNonEditorOnlyReferences()")); }
+	static void StaticRegisterNativesUObjectRedirector() { NativeCall<void>(nullptr, ASAAPI_CACHED_FUNCTION("UObjectRedirector.StaticRegisterNativesUObjectRedirector()")); }
+	void Serialize(FArchive& Ar) { NativeCall<void, FArchive&>(this, ASAAPI_CACHED_FUNCTION("UObjectRedirector.Serialize(FArchive&)"), Ar); }
+	bool NeedsLoadForEditorGame() { return NativeCall<bool>(this, ASAAPI_CACHED_FUNCTION("UObjectRedirector.NeedsLoadForEditorGame()")); }
 };

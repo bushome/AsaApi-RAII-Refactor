@@ -12,9 +12,9 @@ public:
 	static UClass* StaticClass() { return AsaApi::ResolveClass("ULiveLinkComponent"); }
 	static UClass* GetPrivateStaticClass() { return AsaApi::ResolveClass("ULiveLinkComponent"); }
 
-	FLiveLinkTickSignature& OnLiveLinkUpdatedField() { return *GetNativePointerField<FLiveLinkTickSignature*>(this, "ULiveLinkComponent.OnLiveLinkUpdated"); }
-	bool& bIsDirtyField() { return *GetNativePointerField<bool*>(this, "ULiveLinkComponent.bIsDirty"); }
-	ILiveLinkClient*& LiveLinkClientField() { return *GetNativePointerField<ILiveLinkClient**>(this, "ULiveLinkComponent.LiveLinkClient"); }
-	void TickComponent(float DeltaTime, ELevelTick TickType, FActorComponentTickFunction* ThisTickFunction) { NativeCall<void, float, ELevelTick, FActorComponentTickFunction*>(this, "ULiveLinkComponent.TickComponent(float,ELevelTick,FActorComponentTickFunction*)", DeltaTime, TickType, ThisTickFunction); }
-	void OnRegister() { NativeCall<void>(this, "ULiveLinkComponent.OnRegister()"); }
+	FLiveLinkTickSignature& OnLiveLinkUpdatedField() { return *GetNativePointerField<FLiveLinkTickSignature*>(this, ASAAPI_CACHED_FIELD("ULiveLinkComponent.OnLiveLinkUpdated")); }
+	bool& bIsDirtyField() { return *GetNativePointerField<bool*>(this, ASAAPI_CACHED_FIELD("ULiveLinkComponent.bIsDirty")); }
+	ILiveLinkClient*& LiveLinkClientField() { return *GetNativePointerField<ILiveLinkClient**>(this, ASAAPI_CACHED_FIELD("ULiveLinkComponent.LiveLinkClient")); }
+	void TickComponent(float DeltaTime, ELevelTick TickType, FActorComponentTickFunction* ThisTickFunction) { NativeCall<void, float, ELevelTick, FActorComponentTickFunction*>(this, ASAAPI_CACHED_FUNCTION("ULiveLinkComponent.TickComponent(float,ELevelTick,FActorComponentTickFunction*)"), DeltaTime, TickType, ThisTickFunction); }
+	void OnRegister() { NativeCall<void>(this, ASAAPI_CACHED_FUNCTION("ULiveLinkComponent.OnRegister()")); }
 };

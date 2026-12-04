@@ -12,5 +12,5 @@ public:
 	static UClass* StaticClass() { return AsaApi::ResolveClass("ANiagaraPreviewBase"); }
 	static UClass* GetPrivateStaticClass() { return AsaApi::ResolveClass("ANiagaraPreviewBase"); }
 
-	bool ShouldTickIfViewportsOnly() { return NativeCall<bool>(this, "ANiagaraPreviewBase.ShouldTickIfViewportsOnly()"); }
+	bool ShouldTickIfViewportsOnly() { return NativeCall<bool>(this, ASAAPI_CACHED_FUNCTION("ANiagaraPreviewBase.ShouldTickIfViewportsOnly()")); }
 };

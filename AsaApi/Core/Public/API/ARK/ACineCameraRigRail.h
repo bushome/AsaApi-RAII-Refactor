@@ -12,36 +12,36 @@ public:
 	static UClass* StaticClass() { return AsaApi::ResolveClass("ACineCameraRigRail"); }
 	static UClass* GetPrivateStaticClass() { return AsaApi::ResolveClass("ACineCameraRigRail"); }
 
-	bool& bUseAbsolutePositionField() { return *GetNativePointerField<bool*>(this, "ACineCameraRigRail.bUseAbsolutePosition"); }
-	float& AbsolutePositionOnRailField() { return *GetNativePointerField<float*>(this, "ACineCameraRigRail.AbsolutePositionOnRail"); }
-	bool& bUsePointRotationField() { return *GetNativePointerField<bool*>(this, "ACineCameraRigRail.bUsePointRotation"); }
-	bool& bDisplaySpeedHeatmapField() { return *GetNativePointerField<bool*>(this, "ACineCameraRigRail.bDisplaySpeedHeatmap"); }
-	int& SpeedSampleCountPerSegmentField() { return *GetNativePointerField<int*>(this, "ACineCameraRigRail.SpeedSampleCountPerSegment"); }
-	bool& bAttachLocationXField() { return *GetNativePointerField<bool*>(this, "ACineCameraRigRail.bAttachLocationX"); }
-	bool& bAttachLocationYField() { return *GetNativePointerField<bool*>(this, "ACineCameraRigRail.bAttachLocationY"); }
-	bool& bAttachLocationZField() { return *GetNativePointerField<bool*>(this, "ACineCameraRigRail.bAttachLocationZ"); }
-	bool& bAttachRotationXField() { return *GetNativePointerField<bool*>(this, "ACineCameraRigRail.bAttachRotationX"); }
-	bool& bAttachRotationYField() { return *GetNativePointerField<bool*>(this, "ACineCameraRigRail.bAttachRotationY"); }
-	bool& bAttachRotationZField() { return *GetNativePointerField<bool*>(this, "ACineCameraRigRail.bAttachRotationZ"); }
-	bool& bInheritFocalLengthField() { return *GetNativePointerField<bool*>(this, "ACineCameraRigRail.bInheritFocalLength"); }
-	bool& bInheritApertureField() { return *GetNativePointerField<bool*>(this, "ACineCameraRigRail.bInheritAperture"); }
-	bool& bInheritFocusDistanceField() { return *GetNativePointerField<bool*>(this, "ACineCameraRigRail.bInheritFocusDistance"); }
-	float& SpeedField() { return *GetNativePointerField<float*>(this, "ACineCameraRigRail.Speed"); }
-	bool& bPlayField() { return *GetNativePointerField<bool*>(this, "ACineCameraRigRail.bPlay"); }
-	bool& bReverseField() { return *GetNativePointerField<bool*>(this, "ACineCameraRigRail.bReverse"); }
-	bool& bLoopField() { return *GetNativePointerField<bool*>(this, "ACineCameraRigRail.bLoop"); }
-	bool& bCompensateTimeScaleField() { return *GetNativePointerField<bool*>(this, "ACineCameraRigRail.bCompensateTimeScale"); }
-	float& SpeedProgressField() { return *GetNativePointerField<float*>(this, "ACineCameraRigRail.SpeedProgress"); }
-	bool& bBounceForwardField() { return *GetNativePointerField<bool*>(this, "ACineCameraRigRail.bBounceForward"); }
-	void UpdateSpeedHeatmap() { NativeCall<void>(this, "ACineCameraRigRail.UpdateSpeedHeatmap()"); }
-	void UpdateSplineMeshMID() { NativeCall<void>(this, "ACineCameraRigRail.UpdateSplineMeshMID()"); }
-	void DriveByParam(float DeltaTime) { NativeCall<void, float>(this, "ACineCameraRigRail.DriveByParam(float)", DeltaTime); }
-	void SetMIDParameters() { NativeCall<void>(this, "ACineCameraRigRail.SetMIDParameters()"); }
-	float LastPositionValue() { return NativeCall<float>(this, "ACineCameraRigRail.LastPositionValue()"); }
-	void Tick(float DeltaTime) { NativeCall<void, float>(this, "ACineCameraRigRail.Tick(float)", DeltaTime); }
-	void PostLoad() { NativeCall<void>(this, "ACineCameraRigRail.PostLoad()"); }
-	void UpdateRailComponents() { NativeCall<void>(this, "ACineCameraRigRail.UpdateRailComponents()"); }
-	void UpdateSpeedProgress() { NativeCall<void>(this, "ACineCameraRigRail.UpdateSpeedProgress()"); }
-	void OnSplineEdited() { NativeCall<void>(this, "ACineCameraRigRail.OnSplineEdited()"); }
-	UE::Math::TVector<double>* GetVelocityAtPosition(UE::Math::TVector<double>* result, float InPosition, float delta) { return NativeCall<UE::Math::TVector<double>*, UE::Math::TVector<double>*, float, float>(this, "ACineCameraRigRail.GetVelocityAtPosition(float,float)", result, InPosition, delta); }
+	bool& bUseAbsolutePositionField() { return *GetNativePointerField<bool*>(this, ASAAPI_CACHED_FIELD("ACineCameraRigRail.bUseAbsolutePosition")); }
+	float& AbsolutePositionOnRailField() { return *GetNativePointerField<float*>(this, ASAAPI_CACHED_FIELD("ACineCameraRigRail.AbsolutePositionOnRail")); }
+	bool& bUsePointRotationField() { return *GetNativePointerField<bool*>(this, ASAAPI_CACHED_FIELD("ACineCameraRigRail.bUsePointRotation")); }
+	bool& bDisplaySpeedHeatmapField() { return *GetNativePointerField<bool*>(this, ASAAPI_CACHED_FIELD("ACineCameraRigRail.bDisplaySpeedHeatmap")); }
+	int& SpeedSampleCountPerSegmentField() { return *GetNativePointerField<int*>(this, ASAAPI_CACHED_FIELD("ACineCameraRigRail.SpeedSampleCountPerSegment")); }
+	bool& bAttachLocationXField() { return *GetNativePointerField<bool*>(this, ASAAPI_CACHED_FIELD("ACineCameraRigRail.bAttachLocationX")); }
+	bool& bAttachLocationYField() { return *GetNativePointerField<bool*>(this, ASAAPI_CACHED_FIELD("ACineCameraRigRail.bAttachLocationY")); }
+	bool& bAttachLocationZField() { return *GetNativePointerField<bool*>(this, ASAAPI_CACHED_FIELD("ACineCameraRigRail.bAttachLocationZ")); }
+	bool& bAttachRotationXField() { return *GetNativePointerField<bool*>(this, ASAAPI_CACHED_FIELD("ACineCameraRigRail.bAttachRotationX")); }
+	bool& bAttachRotationYField() { return *GetNativePointerField<bool*>(this, ASAAPI_CACHED_FIELD("ACineCameraRigRail.bAttachRotationY")); }
+	bool& bAttachRotationZField() { return *GetNativePointerField<bool*>(this, ASAAPI_CACHED_FIELD("ACineCameraRigRail.bAttachRotationZ")); }
+	bool& bInheritFocalLengthField() { return *GetNativePointerField<bool*>(this, ASAAPI_CACHED_FIELD("ACineCameraRigRail.bInheritFocalLength")); }
+	bool& bInheritApertureField() { return *GetNativePointerField<bool*>(this, ASAAPI_CACHED_FIELD("ACineCameraRigRail.bInheritAperture")); }
+	bool& bInheritFocusDistanceField() { return *GetNativePointerField<bool*>(this, ASAAPI_CACHED_FIELD("ACineCameraRigRail.bInheritFocusDistance")); }
+	float& SpeedField() { return *GetNativePointerField<float*>(this, ASAAPI_CACHED_FIELD("ACineCameraRigRail.Speed")); }
+	bool& bPlayField() { return *GetNativePointerField<bool*>(this, ASAAPI_CACHED_FIELD("ACineCameraRigRail.bPlay")); }
+	bool& bReverseField() { return *GetNativePointerField<bool*>(this, ASAAPI_CACHED_FIELD("ACineCameraRigRail.bReverse")); }
+	bool& bLoopField() { return *GetNativePointerField<bool*>(this, ASAAPI_CACHED_FIELD("ACineCameraRigRail.bLoop")); }
+	bool& bCompensateTimeScaleField() { return *GetNativePointerField<bool*>(this, ASAAPI_CACHED_FIELD("ACineCameraRigRail.bCompensateTimeScale")); }
+	float& SpeedProgressField() { return *GetNativePointerField<float*>(this, ASAAPI_CACHED_FIELD("ACineCameraRigRail.SpeedProgress")); }
+	bool& bBounceForwardField() { return *GetNativePointerField<bool*>(this, ASAAPI_CACHED_FIELD("ACineCameraRigRail.bBounceForward")); }
+	void UpdateSpeedHeatmap() { NativeCall<void>(this, ASAAPI_CACHED_FUNCTION("ACineCameraRigRail.UpdateSpeedHeatmap()")); }
+	void UpdateSplineMeshMID() { NativeCall<void>(this, ASAAPI_CACHED_FUNCTION("ACineCameraRigRail.UpdateSplineMeshMID()")); }
+	void DriveByParam(float DeltaTime) { NativeCall<void, float>(this, ASAAPI_CACHED_FUNCTION("ACineCameraRigRail.DriveByParam(float)"), DeltaTime); }
+	void SetMIDParameters() { NativeCall<void>(this, ASAAPI_CACHED_FUNCTION("ACineCameraRigRail.SetMIDParameters()")); }
+	float LastPositionValue() { return NativeCall<float>(this, ASAAPI_CACHED_FUNCTION("ACineCameraRigRail.LastPositionValue()")); }
+	void Tick(float DeltaTime) { NativeCall<void, float>(this, ASAAPI_CACHED_FUNCTION("ACineCameraRigRail.Tick(float)"), DeltaTime); }
+	void PostLoad() { NativeCall<void>(this, ASAAPI_CACHED_FUNCTION("ACineCameraRigRail.PostLoad()")); }
+	void UpdateRailComponents() { NativeCall<void>(this, ASAAPI_CACHED_FUNCTION("ACineCameraRigRail.UpdateRailComponents()")); }
+	void UpdateSpeedProgress() { NativeCall<void>(this, ASAAPI_CACHED_FUNCTION("ACineCameraRigRail.UpdateSpeedProgress()")); }
+	void OnSplineEdited() { NativeCall<void>(this, ASAAPI_CACHED_FUNCTION("ACineCameraRigRail.OnSplineEdited()")); }
+	UE::Math::TVector<double>* GetVelocityAtPosition(UE::Math::TVector<double>* result, float InPosition, float delta) { return NativeCall<UE::Math::TVector<double>*, UE::Math::TVector<double>*, float, float>(this, ASAAPI_CACHED_FUNCTION("ACineCameraRigRail.GetVelocityAtPosition(float,float)"), result, InPosition, delta); }
 };

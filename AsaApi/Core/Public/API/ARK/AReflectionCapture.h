@@ -11,7 +11,7 @@ public:
 	AReflectionCapture& operator=(const AReflectionCapture&) = delete;
 	static UClass* GetPrivateStaticClass() { return AsaApi::ResolveClass("AReflectionCapture"); }
 
-	void PostLoad() { NativeCall<void>(this, "AReflectionCapture.PostLoad()"); }
-	bool IsLevelBoundsRelevant() { return NativeCall<bool>(this, "AReflectionCapture.IsLevelBoundsRelevant()"); }
+	void PostLoad() { NativeCall<void>(this, ASAAPI_CACHED_FUNCTION("AReflectionCapture.PostLoad()")); }
+	bool IsLevelBoundsRelevant() { return NativeCall<bool>(this, ASAAPI_CACHED_FUNCTION("AReflectionCapture.IsLevelBoundsRelevant()")); }
 	static UClass* StaticClass() { return AsaApi::ResolveClass("AReflectionCapture"); }
 };

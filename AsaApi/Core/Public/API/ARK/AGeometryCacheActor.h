@@ -12,5 +12,5 @@ public:
 	static UClass* StaticClass() { return AsaApi::ResolveClass("AGeometryCacheActor"); }
 	static UClass* GetPrivateStaticClass() { return AsaApi::ResolveClass("AGeometryCacheActor"); }
 
-	UGeometryCacheComponent* GetGeometryCacheComponent() { return NativeCall<UGeometryCacheComponent*>(this, "AGeometryCacheActor.GetGeometryCacheComponent()"); }
+	UGeometryCacheComponent* GetGeometryCacheComponent() { return NativeCall<UGeometryCacheComponent*>(this, ASAAPI_CACHED_FUNCTION("AGeometryCacheActor.GetGeometryCacheComponent()")); }
 };

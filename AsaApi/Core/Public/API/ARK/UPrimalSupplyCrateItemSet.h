@@ -12,5 +12,5 @@ public:
 	static UClass* StaticClass() { return AsaApi::ResolveClass("UPrimalSupplyCrateItemSet"); }
 	static UClass* GetPrivateStaticClass() { return AsaApi::ResolveClass("UPrimalSupplyCrateItemSet"); }
 
-	FSupplyCrateItemSet& ItemSetField() { return *GetNativePointerField<FSupplyCrateItemSet*>(this, "UPrimalSupplyCrateItemSet.ItemSet"); }
+	FSupplyCrateItemSet& ItemSetField() { return *GetNativePointerField<FSupplyCrateItemSet*>(this, ASAAPI_CACHED_FIELD("UPrimalSupplyCrateItemSet.ItemSet")); }
 };

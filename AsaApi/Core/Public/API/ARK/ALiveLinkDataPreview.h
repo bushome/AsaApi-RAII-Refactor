@@ -12,9 +12,9 @@ public:
 	static UClass* StaticClass() { return AsaApi::ResolveClass("ALiveLinkDataPreview"); }
 	static UClass* GetPrivateStaticClass() { return AsaApi::ResolveClass("ALiveLinkDataPreview"); }
 
-	bool& bDrawLabelsField() { return *GetNativePointerField<bool*>(this, "ALiveLinkDataPreview.bDrawLabels"); }
-	bool& bEvaluateLiveLinkField() { return *GetNativePointerField<bool*>(this, "ALiveLinkDataPreview.bEvaluateLiveLink"); }
-	void InitializeSubjects() { NativeCall<void>(this, "ALiveLinkDataPreview.InitializeSubjects()"); }
-	void SetMaterialInstance(ULiveLinkDataPreviewComponent* InDataPreviewComponent) { NativeCall<void, ULiveLinkDataPreviewComponent*>(this, "ALiveLinkDataPreview.SetMaterialInstance(ULiveLinkDataPreviewComponent*)", InDataPreviewComponent); }
-	void Tick(float DeltaTime) { NativeCall<void, float>(this, "ALiveLinkDataPreview.Tick(float)", DeltaTime); }
+	bool& bDrawLabelsField() { return *GetNativePointerField<bool*>(this, ASAAPI_CACHED_FIELD("ALiveLinkDataPreview.bDrawLabels")); }
+	bool& bEvaluateLiveLinkField() { return *GetNativePointerField<bool*>(this, ASAAPI_CACHED_FIELD("ALiveLinkDataPreview.bEvaluateLiveLink")); }
+	void InitializeSubjects() { NativeCall<void>(this, ASAAPI_CACHED_FUNCTION("ALiveLinkDataPreview.InitializeSubjects()")); }
+	void SetMaterialInstance(ULiveLinkDataPreviewComponent* InDataPreviewComponent) { NativeCall<void, ULiveLinkDataPreviewComponent*>(this, ASAAPI_CACHED_FUNCTION("ALiveLinkDataPreview.SetMaterialInstance(ULiveLinkDataPreviewComponent*)"), InDataPreviewComponent); }
+	void Tick(float DeltaTime) { NativeCall<void, float>(this, ASAAPI_CACHED_FUNCTION("ALiveLinkDataPreview.Tick(float)"), DeltaTime); }
 };

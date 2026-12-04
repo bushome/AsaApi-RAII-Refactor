@@ -12,8 +12,8 @@ public:
 	static UClass* StaticClass() { return AsaApi::ResolveClass("ANavMeshBoundsVolume"); }
 	static UClass* GetPrivateStaticClass() { return AsaApi::ResolveClass("ANavMeshBoundsVolume"); }
 
-	FNavAgentSelector& SupportedAgentsField() { return *GetNativePointerField<FNavAgentSelector*>(this, "ANavMeshBoundsVolume.SupportedAgents"); }
-	BitFieldValue<bool, unsigned char> bAllowPhysicsOverlap() { return { this, "ANavMeshBoundsVolume.bAllowPhysicsOverlap"}; }
-	void PostRegisterAllComponents() { NativeCall<void>(this, "ANavMeshBoundsVolume.PostRegisterAllComponents()"); }
-	void PostUnregisterAllComponents() { NativeCall<void>(this, "ANavMeshBoundsVolume.PostUnregisterAllComponents()"); }
+	FNavAgentSelector& SupportedAgentsField() { return *GetNativePointerField<FNavAgentSelector*>(this, ASAAPI_CACHED_FIELD("ANavMeshBoundsVolume.SupportedAgents")); }
+	BitFieldValue<bool, unsigned char> bAllowPhysicsOverlap() { return { this, ASAAPI_CACHED_BITFIELD("ANavMeshBoundsVolume.bAllowPhysicsOverlap")}; }
+	void PostRegisterAllComponents() { NativeCall<void>(this, ASAAPI_CACHED_FUNCTION("ANavMeshBoundsVolume.PostRegisterAllComponents()")); }
+	void PostUnregisterAllComponents() { NativeCall<void>(this, ASAAPI_CACHED_FUNCTION("ANavMeshBoundsVolume.PostUnregisterAllComponents()")); }
 };

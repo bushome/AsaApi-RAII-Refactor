@@ -12,7 +12,7 @@ public:
 	static UClass* StaticClass() { return AsaApi::ResolveClass("UPrimalStaticData_MissionCompanionReactionData"); }
 	static UClass* GetPrivateStaticClass() { return AsaApi::ResolveClass("UPrimalStaticData_MissionCompanionReactionData"); }
 
-	FCompanionReactionData& ReactionData_MissionStartField() { return *GetNativePointerField<FCompanionReactionData*>(this, "UPrimalStaticData_MissionCompanionReactionData.ReactionData_MissionStart"); }
-	FCompanionReactionData& ReactionData_MissionEnd_SuccessField() { return *GetNativePointerField<FCompanionReactionData*>(this, "UPrimalStaticData_MissionCompanionReactionData.ReactionData_MissionEnd_Success"); }
-	FCompanionReactionData& ReactionData_MissionEnd_FailureField() { return *GetNativePointerField<FCompanionReactionData*>(this, "UPrimalStaticData_MissionCompanionReactionData.ReactionData_MissionEnd_Failure"); }
+	FCompanionReactionData& ReactionData_MissionStartField() { return *GetNativePointerField<FCompanionReactionData*>(this, ASAAPI_CACHED_FIELD("UPrimalStaticData_MissionCompanionReactionData.ReactionData_MissionStart")); }
+	FCompanionReactionData& ReactionData_MissionEnd_SuccessField() { return *GetNativePointerField<FCompanionReactionData*>(this, ASAAPI_CACHED_FIELD("UPrimalStaticData_MissionCompanionReactionData.ReactionData_MissionEnd_Success")); }
+	FCompanionReactionData& ReactionData_MissionEnd_FailureField() { return *GetNativePointerField<FCompanionReactionData*>(this, ASAAPI_CACHED_FIELD("UPrimalStaticData_MissionCompanionReactionData.ReactionData_MissionEnd_Failure")); }
 };

@@ -16,14 +16,14 @@ public:
     FName NewClassPackage;
     bool InstanceOnly = false;
     FClassRedirect() = default;
-    FName& ObjectNameField() { return *GetNativePointerField<FName*>(this, "FClassRedirect.ObjectName"); }
-    FName& OldClassNameField() { return *GetNativePointerField<FName*>(this, "FClassRedirect.OldClassName"); }
-    FName& NewClassNameField() { return *GetNativePointerField<FName*>(this, "FClassRedirect.NewClassName"); }
-    FName& OldSubobjNameField() { return *GetNativePointerField<FName*>(this, "FClassRedirect.OldSubobjName"); }
-    FName& NewSubobjNameField() { return *GetNativePointerField<FName*>(this, "FClassRedirect.NewSubobjName"); }
-    FName& NewClassClassField() { return *GetNativePointerField<FName*>(this, "FClassRedirect.NewClassClass"); }
-    FName& NewClassPackageField() { return *GetNativePointerField<FName*>(this, "FClassRedirect.NewClassPackage"); }
-    bool& InstanceOnlyField() { return *GetNativePointerField<bool*>(this, "FClassRedirect.InstanceOnly"); }
+    FName& ObjectNameField() { return *GetNativePointerField<FName*>(this, ASAAPI_CACHED_FIELD("FClassRedirect.ObjectName")); }
+    FName& OldClassNameField() { return *GetNativePointerField<FName*>(this, ASAAPI_CACHED_FIELD("FClassRedirect.OldClassName")); }
+    FName& NewClassNameField() { return *GetNativePointerField<FName*>(this, ASAAPI_CACHED_FIELD("FClassRedirect.NewClassName")); }
+    FName& OldSubobjNameField() { return *GetNativePointerField<FName*>(this, ASAAPI_CACHED_FIELD("FClassRedirect.OldSubobjName")); }
+    FName& NewSubobjNameField() { return *GetNativePointerField<FName*>(this, ASAAPI_CACHED_FIELD("FClassRedirect.NewSubobjName")); }
+    FName& NewClassClassField() { return *GetNativePointerField<FName*>(this, ASAAPI_CACHED_FIELD("FClassRedirect.NewClassClass")); }
+    FName& NewClassPackageField() { return *GetNativePointerField<FName*>(this, ASAAPI_CACHED_FIELD("FClassRedirect.NewClassPackage")); }
+    bool& InstanceOnlyField() { return *GetNativePointerField<bool*>(this, ASAAPI_CACHED_FIELD("FClassRedirect.InstanceOnly")); }
 };
 static_assert(sizeof(FClassRedirect) == 60);
 static_assert(offsetof(FClassRedirect, ObjectName) == 0);

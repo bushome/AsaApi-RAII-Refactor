@@ -12,6 +12,6 @@ public:
 	UDEPRECATED_PhysicalMaterialPropertyBase& operator=(const UDEPRECATED_PhysicalMaterialPropertyBase&) = delete;
 	static UClass* StaticClass() { return AsaApi::ResolveClass("UDEPRECATED_PhysicalMaterialPropertyBase"); }
 	static UClass* GetPrivateStaticClass() { return AsaApi::ResolveClass("UDEPRECATED_PhysicalMaterialPropertyBase"); }
-	EPhysicalSurface ConvertToSurfaceType() { return NativeCall<EPhysicalSurface>(this, "UDEPRECATED_PhysicalMaterialPropertyBase.ConvertToSurfaceType()"); }
-	bool IsAsset() { return NativeCall<bool>(this, "UDEPRECATED_PhysicalMaterialPropertyBase.IsAsset()"); }
+	EPhysicalSurface ConvertToSurfaceType() { return NativeCall<EPhysicalSurface>(this, ASAAPI_CACHED_FUNCTION("UDEPRECATED_PhysicalMaterialPropertyBase.ConvertToSurfaceType()")); }
+	bool IsAsset() { return NativeCall<bool>(this, ASAAPI_CACHED_FUNCTION("UDEPRECATED_PhysicalMaterialPropertyBase.IsAsset()")); }
 };

@@ -5,7 +5,7 @@ struct FCollisionShape
 {
 	// Fields
 
-	ECollisionShape::Type& ShapeTypeField() { return *GetNativePointerField<ECollisionShape::Type*>(this, "FCollisionShape.ShapeType"); }
+	ECollisionShape::Type& ShapeTypeField() { return *GetNativePointerField<ECollisionShape::Type*>(this, ASAAPI_CACHED_FIELD("FCollisionShape.ShapeType")); }
 	//FCollisionShape::<unnamed - tag>::<unnamed - type - Box>&BoxField() { return *GetNativePointerField<FCollisionShape::<unnamed - tag>::<unnamed - type - Box>*>(this, "FCollisionShape.Box"); }
 	//FCollisionShape::<unnamed - tag>::<unnamed - type - Sphere>&SphereField() { return *GetNativePointerField<FCollisionShape::<unnamed - tag>::<unnamed - type - Sphere>*>(this, "FCollisionShape.Sphere"); }
 	//FCollisionShape::<unnamed - tag>::<unnamed - type - Capsule>&CapsuleField() { return *GetNativePointerField<FCollisionShape::<unnamed - tag>::<unnamed - type - Capsule>*>(this, "FCollisionShape.Capsule"); }

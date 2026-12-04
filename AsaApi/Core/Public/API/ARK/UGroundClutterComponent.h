@@ -12,12 +12,12 @@ public:
 	static UClass* StaticClass() { return AsaApi::ResolveClass("UGroundClutterComponent"); }
 	static UClass* GetPrivateStaticClass() { return AsaApi::ResolveClass("UGroundClutterComponent"); }
 
-	int& LayerIDField() { return *GetNativePointerField<int*>(this, "UGroundClutterComponent.LayerID"); }
-	bool& bDrawDebugInfoField() { return *GetNativePointerField<bool*>(this, "UGroundClutterComponent.bDrawDebugInfo"); }
-	bool ShouldCreatePhysicsState() { return NativeCall<bool>(this, "UGroundClutterComponent.ShouldCreatePhysicsState()"); }
-	void OnUnregister() { NativeCall<void>(this, "UGroundClutterComponent.OnUnregister()"); }
-	void OnRegister() { NativeCall<void>(this, "UGroundClutterComponent.OnRegister()"); }
-	bool SupportsStaticLighting() { return NativeCall<bool>(this, "UGroundClutterComponent.SupportsStaticLighting()"); }
-	void PostLoad() { NativeCall<void>(this, "UGroundClutterComponent.PostLoad()"); }
-	FPrimitiveSceneProxy* CreateSceneProxy() { return NativeCall<FPrimitiveSceneProxy*>(this, "UGroundClutterComponent.CreateSceneProxy()"); }
+	int& LayerIDField() { return *GetNativePointerField<int*>(this, ASAAPI_CACHED_FIELD("UGroundClutterComponent.LayerID")); }
+	bool& bDrawDebugInfoField() { return *GetNativePointerField<bool*>(this, ASAAPI_CACHED_FIELD("UGroundClutterComponent.bDrawDebugInfo")); }
+	bool ShouldCreatePhysicsState() { return NativeCall<bool>(this, ASAAPI_CACHED_FUNCTION("UGroundClutterComponent.ShouldCreatePhysicsState()")); }
+	void OnUnregister() { NativeCall<void>(this, ASAAPI_CACHED_FUNCTION("UGroundClutterComponent.OnUnregister()")); }
+	void OnRegister() { NativeCall<void>(this, ASAAPI_CACHED_FUNCTION("UGroundClutterComponent.OnRegister()")); }
+	bool SupportsStaticLighting() { return NativeCall<bool>(this, ASAAPI_CACHED_FUNCTION("UGroundClutterComponent.SupportsStaticLighting()")); }
+	void PostLoad() { NativeCall<void>(this, ASAAPI_CACHED_FUNCTION("UGroundClutterComponent.PostLoad()")); }
+	FPrimitiveSceneProxy* CreateSceneProxy() { return NativeCall<FPrimitiveSceneProxy*>(this, ASAAPI_CACHED_FUNCTION("UGroundClutterComponent.CreateSceneProxy()")); }
 };

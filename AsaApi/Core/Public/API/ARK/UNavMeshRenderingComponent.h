@@ -12,10 +12,10 @@ public:
 	static UClass* StaticClass() { return AsaApi::ResolveClass("UNavMeshRenderingComponent"); }
 	static UClass* GetPrivateStaticClass() { return AsaApi::ResolveClass("UNavMeshRenderingComponent"); }
 
-	FTimerHandle& TimerHandleField() { return *GetNativePointerField<FTimerHandle*>(this, "UNavMeshRenderingComponent.TimerHandle"); }
-	BitFieldValue<bool, unsigned __int32> bCollectNavigationData() { return { this, "UNavMeshRenderingComponent.bCollectNavigationData"}; }
-	BitFieldValue<bool, unsigned __int32> bForceUpdate() { return { this, "UNavMeshRenderingComponent.bForceUpdate"}; }
-	void OnRegister() { NativeCall<void>(this, "UNavMeshRenderingComponent.OnRegister()"); }
-	void OnUnregister() { NativeCall<void>(this, "UNavMeshRenderingComponent.OnUnregister()"); }
-	void GatherData(const ARecastNavMesh& NavMesh, FNavMeshSceneProxyData& OutProxyData) { NativeCall<void, const ARecastNavMesh&, FNavMeshSceneProxyData&>(this, "UNavMeshRenderingComponent.GatherData(ARecastNavMesh&,FNavMeshSceneProxyData&)", NavMesh, OutProxyData); }
+	FTimerHandle& TimerHandleField() { return *GetNativePointerField<FTimerHandle*>(this, ASAAPI_CACHED_FIELD("UNavMeshRenderingComponent.TimerHandle")); }
+	BitFieldValue<bool, unsigned __int32> bCollectNavigationData() { return { this, ASAAPI_CACHED_BITFIELD("UNavMeshRenderingComponent.bCollectNavigationData")}; }
+	BitFieldValue<bool, unsigned __int32> bForceUpdate() { return { this, ASAAPI_CACHED_BITFIELD("UNavMeshRenderingComponent.bForceUpdate")}; }
+	void OnRegister() { NativeCall<void>(this, ASAAPI_CACHED_FUNCTION("UNavMeshRenderingComponent.OnRegister()")); }
+	void OnUnregister() { NativeCall<void>(this, ASAAPI_CACHED_FUNCTION("UNavMeshRenderingComponent.OnUnregister()")); }
+	void GatherData(const ARecastNavMesh& NavMesh, FNavMeshSceneProxyData& OutProxyData) { NativeCall<void, const ARecastNavMesh&, FNavMeshSceneProxyData&>(this, ASAAPI_CACHED_FUNCTION("UNavMeshRenderingComponent.GatherData(ARecastNavMesh&,FNavMeshSceneProxyData&)"), NavMesh, OutProxyData); }
 };

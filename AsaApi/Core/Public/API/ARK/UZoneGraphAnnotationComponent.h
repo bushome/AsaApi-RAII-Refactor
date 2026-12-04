@@ -11,18 +11,18 @@ public:
 	UZoneGraphAnnotationComponent& operator=(const UZoneGraphAnnotationComponent&) = delete;
 	static UClass* GetPrivateStaticClass() { return AsaApi::ResolveClass("UZoneGraphAnnotationComponent"); }
 
-	FDelegateHandle& OnPostZoneGraphDataAddedHandleField() { return *GetNativePointerField<FDelegateHandle*>(this, "UZoneGraphAnnotationComponent.OnPostZoneGraphDataAddedHandle"); }
-	FDelegateHandle& OnPreZoneGraphDataRemovedHandleField() { return *GetNativePointerField<FDelegateHandle*>(this, "UZoneGraphAnnotationComponent.OnPreZoneGraphDataRemovedHandle"); }
-	FDelegateHandle& OnPostWorldInitDelegateHandleField() { return *GetNativePointerField<FDelegateHandle*>(this, "UZoneGraphAnnotationComponent.OnPostWorldInitDelegateHandle"); }
-	bool& bEnableDebugDrawingField() { return *GetNativePointerField<bool*>(this, "UZoneGraphAnnotationComponent.bEnableDebugDrawing"); }
-	void OnPreZoneGraphDataRemoved(const AZoneGraphData* ZoneGraphData) { NativeCall<void, const AZoneGraphData*>(this, "UZoneGraphAnnotationComponent.OnPreZoneGraphDataRemoved(AZoneGraphData*)", ZoneGraphData); }
-	void PostZoneGraphDataAdded(const AZoneGraphData& ZoneGraphData) { NativeCall<void, const AZoneGraphData&>(this, "UZoneGraphAnnotationComponent.PostZoneGraphDataAdded(AZoneGraphData&)", ZoneGraphData); }
-	void TickAnnotation(float DeltaTime, FZoneGraphAnnotationTagContainer& AnnotationTagContainer) { NativeCall<void, float, FZoneGraphAnnotationTagContainer&>(this, "UZoneGraphAnnotationComponent.TickAnnotation(float,FZoneGraphAnnotationTagContainer&)", DeltaTime, AnnotationTagContainer); }
-	void HandleEvents(const FInstancedStructContainer& Events) { NativeCall<void, const FInstancedStructContainer&>(this, "UZoneGraphAnnotationComponent.HandleEvents(FInstancedStructContainer&)", Events); }
-	void OnRegister() { NativeCall<void>(this, "UZoneGraphAnnotationComponent.OnRegister()"); }
-	void OnPostZoneGraphDataAdded(const AZoneGraphData* ZoneGraphData) { NativeCall<void, const AZoneGraphData*>(this, "UZoneGraphAnnotationComponent.OnPostZoneGraphDataAdded(AZoneGraphData*)", ZoneGraphData); }
-	void PreZoneGraphDataRemoved(const AZoneGraphData& ZoneGraphData) { NativeCall<void, const AZoneGraphData&>(this, "UZoneGraphAnnotationComponent.PreZoneGraphDataRemoved(AZoneGraphData&)", ZoneGraphData); }
-	void PostSubsystemsInitialized() { NativeCall<void>(this, "UZoneGraphAnnotationComponent.PostSubsystemsInitialized()"); }
-	void OnUnregister() { NativeCall<void>(this, "UZoneGraphAnnotationComponent.OnUnregister()"); }
+	FDelegateHandle& OnPostZoneGraphDataAddedHandleField() { return *GetNativePointerField<FDelegateHandle*>(this, ASAAPI_CACHED_FIELD("UZoneGraphAnnotationComponent.OnPostZoneGraphDataAddedHandle")); }
+	FDelegateHandle& OnPreZoneGraphDataRemovedHandleField() { return *GetNativePointerField<FDelegateHandle*>(this, ASAAPI_CACHED_FIELD("UZoneGraphAnnotationComponent.OnPreZoneGraphDataRemovedHandle")); }
+	FDelegateHandle& OnPostWorldInitDelegateHandleField() { return *GetNativePointerField<FDelegateHandle*>(this, ASAAPI_CACHED_FIELD("UZoneGraphAnnotationComponent.OnPostWorldInitDelegateHandle")); }
+	bool& bEnableDebugDrawingField() { return *GetNativePointerField<bool*>(this, ASAAPI_CACHED_FIELD("UZoneGraphAnnotationComponent.bEnableDebugDrawing")); }
+	void OnPreZoneGraphDataRemoved(const AZoneGraphData* ZoneGraphData) { NativeCall<void, const AZoneGraphData*>(this, ASAAPI_CACHED_FUNCTION("UZoneGraphAnnotationComponent.OnPreZoneGraphDataRemoved(AZoneGraphData*)"), ZoneGraphData); }
+	void PostZoneGraphDataAdded(const AZoneGraphData& ZoneGraphData) { NativeCall<void, const AZoneGraphData&>(this, ASAAPI_CACHED_FUNCTION("UZoneGraphAnnotationComponent.PostZoneGraphDataAdded(AZoneGraphData&)"), ZoneGraphData); }
+	void TickAnnotation(float DeltaTime, FZoneGraphAnnotationTagContainer& AnnotationTagContainer) { NativeCall<void, float, FZoneGraphAnnotationTagContainer&>(this, ASAAPI_CACHED_FUNCTION("UZoneGraphAnnotationComponent.TickAnnotation(float,FZoneGraphAnnotationTagContainer&)"), DeltaTime, AnnotationTagContainer); }
+	void HandleEvents(const FInstancedStructContainer& Events) { NativeCall<void, const FInstancedStructContainer&>(this, ASAAPI_CACHED_FUNCTION("UZoneGraphAnnotationComponent.HandleEvents(FInstancedStructContainer&)"), Events); }
+	void OnRegister() { NativeCall<void>(this, ASAAPI_CACHED_FUNCTION("UZoneGraphAnnotationComponent.OnRegister()")); }
+	void OnPostZoneGraphDataAdded(const AZoneGraphData* ZoneGraphData) { NativeCall<void, const AZoneGraphData*>(this, ASAAPI_CACHED_FUNCTION("UZoneGraphAnnotationComponent.OnPostZoneGraphDataAdded(AZoneGraphData*)"), ZoneGraphData); }
+	void PreZoneGraphDataRemoved(const AZoneGraphData& ZoneGraphData) { NativeCall<void, const AZoneGraphData&>(this, ASAAPI_CACHED_FUNCTION("UZoneGraphAnnotationComponent.PreZoneGraphDataRemoved(AZoneGraphData&)"), ZoneGraphData); }
+	void PostSubsystemsInitialized() { NativeCall<void>(this, ASAAPI_CACHED_FUNCTION("UZoneGraphAnnotationComponent.PostSubsystemsInitialized()")); }
+	void OnUnregister() { NativeCall<void>(this, ASAAPI_CACHED_FUNCTION("UZoneGraphAnnotationComponent.OnUnregister()")); }
 	static UClass* StaticClass() { return AsaApi::ResolveClass("UZoneGraphAnnotationComponent"); }
 };

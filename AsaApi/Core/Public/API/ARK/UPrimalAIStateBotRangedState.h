@@ -13,17 +13,17 @@ public:
 	static UClass* StaticClass() { return AsaApi::ResolveClass("UPrimalAIStateBotRangedState"); }
 	static UClass* GetPrivateStaticClass() { return AsaApi::ResolveClass("UPrimalAIStateBotRangedState"); }
 
-	bool& bDrawDebugField() { return *GetNativePointerField<bool*>(this, "UPrimalAIStateBotRangedState.bDrawDebug"); }
-	float& ChanceBotWillAimDirectlyAtPlayerField() { return *GetNativePointerField<float*>(this, "UPrimalAIStateBotRangedState.ChanceBotWillAimDirectlyAtPlayer"); }
-	float& ChanceBotWillAimDirectlyAtDinoField() { return *GetNativePointerField<float*>(this, "UPrimalAIStateBotRangedState.ChanceBotWillAimDirectlyAtDino"); }
-	float& ChanceBotWillCompletelyMissPlayerField() { return *GetNativePointerField<float*>(this, "UPrimalAIStateBotRangedState.ChanceBotWillCompletelyMissPlayer"); }
-	float& ChanceBotWillCompletelyMissDinoField() { return *GetNativePointerField<float*>(this, "UPrimalAIStateBotRangedState.ChanceBotWillCompletelyMissDino"); }
-	float& ConeHalfAngleField() { return *GetNativePointerField<float*>(this, "UPrimalAIStateBotRangedState.ConeHalfAngle"); }
-	float& ConeHalfAngleRandRangeField() { return *GetNativePointerField<float*>(this, "UPrimalAIStateBotRangedState.ConeHalfAngleRandRange"); }
-	bool& bUseBPGetSocketLocationField() { return *GetNativePointerField<bool*>(this, "UPrimalAIStateBotRangedState.bUseBPGetSocketLocation"); }
+	bool& bDrawDebugField() { return *GetNativePointerField<bool*>(this, ASAAPI_CACHED_FIELD("UPrimalAIStateBotRangedState.bDrawDebug")); }
+	float& ChanceBotWillAimDirectlyAtPlayerField() { return *GetNativePointerField<float*>(this, ASAAPI_CACHED_FIELD("UPrimalAIStateBotRangedState.ChanceBotWillAimDirectlyAtPlayer")); }
+	float& ChanceBotWillAimDirectlyAtDinoField() { return *GetNativePointerField<float*>(this, ASAAPI_CACHED_FIELD("UPrimalAIStateBotRangedState.ChanceBotWillAimDirectlyAtDino")); }
+	float& ChanceBotWillCompletelyMissPlayerField() { return *GetNativePointerField<float*>(this, ASAAPI_CACHED_FIELD("UPrimalAIStateBotRangedState.ChanceBotWillCompletelyMissPlayer")); }
+	float& ChanceBotWillCompletelyMissDinoField() { return *GetNativePointerField<float*>(this, ASAAPI_CACHED_FIELD("UPrimalAIStateBotRangedState.ChanceBotWillCompletelyMissDino")); }
+	float& ConeHalfAngleField() { return *GetNativePointerField<float*>(this, ASAAPI_CACHED_FIELD("UPrimalAIStateBotRangedState.ConeHalfAngle")); }
+	float& ConeHalfAngleRandRangeField() { return *GetNativePointerField<float*>(this, ASAAPI_CACHED_FIELD("UPrimalAIStateBotRangedState.ConeHalfAngleRandRange")); }
+	bool& bUseBPGetSocketLocationField() { return *GetNativePointerField<bool*>(this, ASAAPI_CACHED_FIELD("UPrimalAIStateBotRangedState.bUseBPGetSocketLocation")); }
 
 
 
-	UE::Math::TVector<double>* BPGetSocketLocation(UE::Math::TVector<double>* result) { return NativeCall<UE::Math::TVector<double>*, UE::Math::TVector<double>*>(this, "UPrimalAIStateBotRangedState.BPGetSocketLocation()", result); }
-	void EndAnimationState(FName CustomEventName, ENetRole Role) { NativeCall<void, FName, ENetRole>(this, "UPrimalAIStateBotRangedState.EndAnimationState(FName,ENetRole)", CustomEventName, Role); }
+	UE::Math::TVector<double>* BPGetSocketLocation(UE::Math::TVector<double>* result) { return NativeCall<UE::Math::TVector<double>*, UE::Math::TVector<double>*>(this, ASAAPI_CACHED_FUNCTION("UPrimalAIStateBotRangedState.BPGetSocketLocation()"), result); }
+	void EndAnimationState(FName CustomEventName, ENetRole Role) { NativeCall<void, FName, ENetRole>(this, ASAAPI_CACHED_FUNCTION("UPrimalAIStateBotRangedState.EndAnimationState(FName,ENetRole)"), CustomEventName, Role); }
 };

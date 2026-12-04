@@ -12,5 +12,5 @@ public:
 	UDistribution& operator=(const UDistribution&) = delete;
 	static UClass* StaticClass() { return AsaApi::ResolveClass("UDistribution"); }
 	static UClass* GetPrivateStaticClass() { return AsaApi::ResolveClass("UDistribution"); }
-	bool IsPostLoadThreadSafe() { return NativeCall<bool>(this, "UDistribution.IsPostLoadThreadSafe()"); }
+	bool IsPostLoadThreadSafe() { return NativeCall<bool>(this, ASAAPI_CACHED_FUNCTION("UDistribution.IsPostLoadThreadSafe()")); }
 };

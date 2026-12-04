@@ -11,10 +11,10 @@ public:
 	ADestroyedMeshActor& operator=(const ADestroyedMeshActor&) = delete;
 	static UClass* GetPrivateStaticClass() { return AsaApi::ResolveClass("ADestroyedMeshActor"); }
 
-	float& TimeToSetNoCollisionField() { return *GetNativePointerField<float*>(this, "ADestroyedMeshActor.TimeToSetNoCollision"); }
-	FName& NoCollisionProfileNameField() { return *GetNativePointerField<FName*>(this, "ADestroyedMeshActor.NoCollisionProfileName"); }
-	FName& DefaultCollisionProfileNameField() { return *GetNativePointerField<FName*>(this, "ADestroyedMeshActor.DefaultCollisionProfileName"); }
-	void BeginPlay() { NativeCall<void>(this, "ADestroyedMeshActor.BeginPlay()"); }
+	float& TimeToSetNoCollisionField() { return *GetNativePointerField<float*>(this, ASAAPI_CACHED_FIELD("ADestroyedMeshActor.TimeToSetNoCollision")); }
+	FName& NoCollisionProfileNameField() { return *GetNativePointerField<FName*>(this, ASAAPI_CACHED_FIELD("ADestroyedMeshActor.NoCollisionProfileName")); }
+	FName& DefaultCollisionProfileNameField() { return *GetNativePointerField<FName*>(this, ASAAPI_CACHED_FIELD("ADestroyedMeshActor.DefaultCollisionProfileName")); }
+	void BeginPlay() { NativeCall<void>(this, ASAAPI_CACHED_FUNCTION("ADestroyedMeshActor.BeginPlay()")); }
 	static UClass* StaticClass() { return AsaApi::ResolveClass("ADestroyedMeshActor"); }
-	void SetNoCollisionProfile() { NativeCall<void>(this, "ADestroyedMeshActor.SetNoCollisionProfile()"); }
+	void SetNoCollisionProfile() { NativeCall<void>(this, ASAAPI_CACHED_FUNCTION("ADestroyedMeshActor.SetNoCollisionProfile()")); }
 };

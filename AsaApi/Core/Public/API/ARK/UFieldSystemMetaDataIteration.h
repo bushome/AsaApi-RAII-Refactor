@@ -12,6 +12,6 @@ public:
 	static UClass* StaticClass() { return AsaApi::ResolveClass("UFieldSystemMetaDataIteration"); }
 	static UClass* GetPrivateStaticClass() { return AsaApi::ResolveClass("UFieldSystemMetaDataIteration"); }
 
-	int& IterationsField() { return *GetNativePointerField<int*>(this, "UFieldSystemMetaDataIteration.Iterations"); }
-	FFieldSystemMetaData* NewMetaData() { return NativeCall<FFieldSystemMetaData*>(this, "UFieldSystemMetaDataIteration.NewMetaData()"); }
+	int& IterationsField() { return *GetNativePointerField<int*>(this, ASAAPI_CACHED_FIELD("UFieldSystemMetaDataIteration.Iterations")); }
+	FFieldSystemMetaData* NewMetaData() { return NativeCall<FFieldSystemMetaData*>(this, ASAAPI_CACHED_FUNCTION("UFieldSystemMetaDataIteration.NewMetaData()")); }
 };

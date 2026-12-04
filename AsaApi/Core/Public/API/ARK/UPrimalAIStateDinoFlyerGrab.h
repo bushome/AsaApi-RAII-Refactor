@@ -15,10 +15,10 @@ public:
 
 
 
-	void OnBegin(UPrimalAIState* InParentState) { NativeCall<void, UPrimalAIState*>(this, "UPrimalAIStateDinoFlyerGrab.OnBegin(UPrimalAIState*)", InParentState); }
+	void OnBegin(UPrimalAIState* InParentState) { NativeCall<void, UPrimalAIState*>(this, ASAAPI_CACHED_FUNCTION("UPrimalAIStateDinoFlyerGrab.OnBegin(UPrimalAIState*)"), InParentState); }
 
-	APrimalCharacter*& FirstHitField() { return *GetNativePointerField<APrimalCharacter**>(this, "UPrimalAIStateDinoFlyerGrab.FirstHit"); }
+	APrimalCharacter*& FirstHitField() { return *GetNativePointerField<APrimalCharacter**>(this, ASAAPI_CACHED_FIELD("UPrimalAIStateDinoFlyerGrab.FirstHit")); }
 
-	void StartAnimationState(FName CustomEventName, ENetRole Role) { NativeCall<void, FName, ENetRole>(this, "UPrimalAIStateDinoFlyerGrab.StartAnimationState(FName,ENetRole)", CustomEventName, Role); }
-	void OnHitActor(const FHitResult& HitResult) { NativeCall<void, const FHitResult&>(this, "UPrimalAIStateDinoFlyerGrab.OnHitActor(FHitResult&)", HitResult); }
+	void StartAnimationState(FName CustomEventName, ENetRole Role) { NativeCall<void, FName, ENetRole>(this, ASAAPI_CACHED_FUNCTION("UPrimalAIStateDinoFlyerGrab.StartAnimationState(FName,ENetRole)"), CustomEventName, Role); }
+	void OnHitActor(const FHitResult& HitResult) { NativeCall<void, const FHitResult&>(this, ASAAPI_CACHED_FUNCTION("UPrimalAIStateDinoFlyerGrab.OnHitActor(FHitResult&)"), HitResult); }
 };

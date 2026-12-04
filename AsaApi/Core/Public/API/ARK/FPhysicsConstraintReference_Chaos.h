@@ -9,7 +9,7 @@ class FPhysicsConstraintReference_Chaos
 public:
     Chaos :: FConstraintBase * Constraint;
     FPhysicsConstraintReference_Chaos() = delete;
-    bool IsValid() { return NativeCall<bool>(this, "FPhysicsConstraintReference_Chaos.IsValid()"); }
+    bool IsValid() { return NativeCall<bool>(this, ASAAPI_CACHED_FUNCTION("FPhysicsConstraintReference_Chaos.IsValid()")); }
 };
 static_assert(sizeof(FPhysicsConstraintReference_Chaos) == 8);
 static_assert(offsetof(FPhysicsConstraintReference_Chaos, Constraint) == 0);

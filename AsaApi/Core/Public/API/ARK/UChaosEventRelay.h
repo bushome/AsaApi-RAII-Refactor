@@ -12,9 +12,9 @@ public:
 	UChaosEventRelay& operator=(const UChaosEventRelay&) = delete;
 	static UClass* StaticClass() { return AsaApi::ResolveClass("UChaosEventRelay"); }
 	static UClass* GetPrivateStaticClass() { return AsaApi::ResolveClass("UChaosEventRelay"); }
-	FCollisionEventSignature& OnCollisionEventField() { return *GetNativePointerField<FCollisionEventSignature*>(this, "UChaosEventRelay.OnCollisionEvent"); }
-	FBreakEventSignature& OnBreakEventField() { return *GetNativePointerField<FBreakEventSignature*>(this, "UChaosEventRelay.OnBreakEvent"); }
-	FRemovalEventSignature& OnRemovalEventField() { return *GetNativePointerField<FRemovalEventSignature*>(this, "UChaosEventRelay.OnRemovalEvent"); }
-	FCrumblingEventSignature& OnCrumblingEventField() { return *GetNativePointerField<FCrumblingEventSignature*>(this, "UChaosEventRelay.OnCrumblingEvent"); }
-	FTrailingEventSignature& OnTrailingEventField() { return *GetNativePointerField<FTrailingEventSignature*>(this, "UChaosEventRelay.OnTrailingEvent"); }
+	FCollisionEventSignature& OnCollisionEventField() { return *GetNativePointerField<FCollisionEventSignature*>(this, ASAAPI_CACHED_FIELD("UChaosEventRelay.OnCollisionEvent")); }
+	FBreakEventSignature& OnBreakEventField() { return *GetNativePointerField<FBreakEventSignature*>(this, ASAAPI_CACHED_FIELD("UChaosEventRelay.OnBreakEvent")); }
+	FRemovalEventSignature& OnRemovalEventField() { return *GetNativePointerField<FRemovalEventSignature*>(this, ASAAPI_CACHED_FIELD("UChaosEventRelay.OnRemovalEvent")); }
+	FCrumblingEventSignature& OnCrumblingEventField() { return *GetNativePointerField<FCrumblingEventSignature*>(this, ASAAPI_CACHED_FIELD("UChaosEventRelay.OnCrumblingEvent")); }
+	FTrailingEventSignature& OnTrailingEventField() { return *GetNativePointerField<FTrailingEventSignature*>(this, ASAAPI_CACHED_FIELD("UChaosEventRelay.OnTrailingEvent")); }
 };

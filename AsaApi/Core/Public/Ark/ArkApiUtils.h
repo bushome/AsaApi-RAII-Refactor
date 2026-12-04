@@ -832,7 +832,7 @@ namespace AsaApi
 		 */
 		FORCEINLINE std::shared_ptr<MessagingManager> GetMessagingManager() const
 		{
-			return GetMessagingManagerInternal(GetDllName());
+			return GetMessagingManagerInternal(GetCachedDllName());
 		}
 
 		/**
@@ -844,7 +844,7 @@ namespace AsaApi
 		FORCEINLINE std::shared_ptr<T> GetMessagingManagerCasted() const
 		{
 			static_assert(std::is_base_of<MessagingManager, T>::value, "T must inherit from MessagingManager");
-			return std::static_pointer_cast<T>(GetMessagingManagerInternal(GetDllName()));
+			return std::static_pointer_cast<T>(GetMessagingManagerInternal(GetCachedDllName()));
 		}
 
 		/**
@@ -855,7 +855,7 @@ namespace AsaApi
 		void SetMessagingManager()
 		{
 			static_assert(std::is_base_of<MessagingManager, T>::value, "T must inherit from MessagingManager");
-			SetMessagingManagerInternal(GetDllName(), std::make_shared<T>());
+			SetMessagingManagerInternal(GetCachedDllName(), std::make_shared<T>());
 		}
 
 	private:

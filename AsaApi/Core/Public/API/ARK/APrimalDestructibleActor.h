@@ -13,15 +13,15 @@ public:
 	static UClass* StaticClass() { return AsaApi::ResolveClass("APrimalDestructibleActor"); }
 	static UClass* GetPrivateStaticClass() { return AsaApi::ResolveClass("APrimalDestructibleActor"); }
 
-	bool& bForceDisableClusteringField() { return *GetNativePointerField<bool*>(this, "APrimalDestructibleActor.bForceDisableClustering"); }
-	bool& bUseBPStartDestructionField() { return *GetNativePointerField<bool*>(this, "APrimalDestructibleActor.bUseBPStartDestruction"); }
-	bool& bInfiniteLifespanField() { return *GetNativePointerField<bool*>(this, "APrimalDestructibleActor.bInfiniteLifespan"); }
+	bool& bForceDisableClusteringField() { return *GetNativePointerField<bool*>(this, ASAAPI_CACHED_FIELD("APrimalDestructibleActor.bForceDisableClustering")); }
+	bool& bUseBPStartDestructionField() { return *GetNativePointerField<bool*>(this, ASAAPI_CACHED_FIELD("APrimalDestructibleActor.bUseBPStartDestruction")); }
+	bool& bInfiniteLifespanField() { return *GetNativePointerField<bool*>(this, ASAAPI_CACHED_FIELD("APrimalDestructibleActor.bInfiniteLifespan")); }
 
-	UMeshComponent* GetDestructibleMeshComponent() { return NativeCall<UMeshComponent*>(this, "APrimalDestructibleActor.GetDestructibleMeshComponent()"); }
-	void Tick(float DeltaTime) { NativeCall<void, float>(this, "APrimalDestructibleActor.Tick(float)", DeltaTime); }
-	void SetGeoCollection(UGeometryCollection* GeoCollection) { NativeCall<void, UGeometryCollection*>(this, "APrimalDestructibleActor.SetGeoCollection(UGeometryCollection*)", GeoCollection); }
-	void BeginPlay() { NativeCall<void>(this, "APrimalDestructibleActor.BeginPlay()"); }
+	UMeshComponent* GetDestructibleMeshComponent() { return NativeCall<UMeshComponent*>(this, ASAAPI_CACHED_FUNCTION("APrimalDestructibleActor.GetDestructibleMeshComponent()")); }
+	void Tick(float DeltaTime) { NativeCall<void, float>(this, ASAAPI_CACHED_FUNCTION("APrimalDestructibleActor.Tick(float)"), DeltaTime); }
+	void SetGeoCollection(UGeometryCollection* GeoCollection) { NativeCall<void, UGeometryCollection*>(this, ASAAPI_CACHED_FUNCTION("APrimalDestructibleActor.SetGeoCollection(UGeometryCollection*)"), GeoCollection); }
+	void BeginPlay() { NativeCall<void>(this, ASAAPI_CACHED_FUNCTION("APrimalDestructibleActor.BeginPlay()")); }
 
-	void StartDestruction(UGeometryCollection* DestructionAsset, const UE::Math::TVector<double>& HitDirection, float Damage, float TotalHealth) { NativeCall<void, UGeometryCollection*, const UE::Math::TVector<double>&, float, float>(this, "APrimalDestructibleActor.StartDestruction(UGeometryCollection*,UE::Math::TVector<double>&,float,float)", DestructionAsset, HitDirection, Damage, TotalHealth); }
-	void BPStartDestruction(UGeometryCollection* destructionAsset, const UE::Math::TVector<double>& HitDirection, float Damage, float TotalHealth) { NativeCall<void, UGeometryCollection*, const UE::Math::TVector<double>&, float, float>(this, "APrimalDestructibleActor.BPStartDestruction(UGeometryCollection*,UE::Math::TVector<double>&,float,float)", destructionAsset, HitDirection, Damage, TotalHealth); }
+	void StartDestruction(UGeometryCollection* DestructionAsset, const UE::Math::TVector<double>& HitDirection, float Damage, float TotalHealth) { NativeCall<void, UGeometryCollection*, const UE::Math::TVector<double>&, float, float>(this, ASAAPI_CACHED_FUNCTION("APrimalDestructibleActor.StartDestruction(UGeometryCollection*,UE::Math::TVector<double>&,float,float)"), DestructionAsset, HitDirection, Damage, TotalHealth); }
+	void BPStartDestruction(UGeometryCollection* destructionAsset, const UE::Math::TVector<double>& HitDirection, float Damage, float TotalHealth) { NativeCall<void, UGeometryCollection*, const UE::Math::TVector<double>&, float, float>(this, ASAAPI_CACHED_FUNCTION("APrimalDestructibleActor.BPStartDestruction(UGeometryCollection*,UE::Math::TVector<double>&,float,float)"), destructionAsset, HitDirection, Damage, TotalHealth); }
 };

@@ -16,10 +16,10 @@ public:
 		, SkipFrames(0)
 
 	{}
-    unsigned __int64& LastSyncronizedFrameField() { return *GetNativePointerField<unsigned __int64*>(this, "FGraphTraversalCounter.LastSyncronizedFrame"); }
-    short& CounterField() { return *GetNativePointerField<short*>(this, "FGraphTraversalCounter.Counter"); }
-    short& SkipFramesField() { return *GetNativePointerField<short*>(this, "FGraphTraversalCounter.SkipFrames"); }
-    bool WasSynchronizedCounter(const FGraphTraversalCounter& InOtherCounter) { return NativeCall<bool, const FGraphTraversalCounter&>(this, "FGraphTraversalCounter.WasSynchronizedCounter(FGraphTraversalCounter&)", InOtherCounter); }
+    unsigned __int64& LastSyncronizedFrameField() { return *GetNativePointerField<unsigned __int64*>(this, ASAAPI_CACHED_FIELD("FGraphTraversalCounter.LastSyncronizedFrame")); }
+    short& CounterField() { return *GetNativePointerField<short*>(this, ASAAPI_CACHED_FIELD("FGraphTraversalCounter.Counter")); }
+    short& SkipFramesField() { return *GetNativePointerField<short*>(this, ASAAPI_CACHED_FIELD("FGraphTraversalCounter.SkipFrames")); }
+    bool WasSynchronizedCounter(const FGraphTraversalCounter& InOtherCounter) { return NativeCall<bool, const FGraphTraversalCounter&>(this, ASAAPI_CACHED_FUNCTION("FGraphTraversalCounter.WasSynchronizedCounter(FGraphTraversalCounter&)"), InOtherCounter); }
 };
 static_assert(sizeof(FGraphTraversalCounter) == 16);
 static_assert(offsetof(FGraphTraversalCounter, LastSyncronizedFrame) == 0);

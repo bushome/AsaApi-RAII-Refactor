@@ -12,6 +12,6 @@ public:
 	static UClass* StaticClass() { return AsaApi::ResolveClass("AClassTest"); }
 	static UClass* GetPrivateStaticClass() { return AsaApi::ResolveClass("AClassTest"); }
 
-	void BeginPlay() { NativeCall<void>(this, "AClassTest.BeginPlay()"); }
-	void Tick(float DeltaTime) { NativeCall<void, float>(this, "AClassTest.Tick(float)", DeltaTime); }
+	void BeginPlay() { NativeCall<void>(this, ASAAPI_CACHED_FUNCTION("AClassTest.BeginPlay()")); }
+	void Tick(float DeltaTime) { NativeCall<void, float>(this, ASAAPI_CACHED_FUNCTION("AClassTest.Tick(float)"), DeltaTime); }
 };

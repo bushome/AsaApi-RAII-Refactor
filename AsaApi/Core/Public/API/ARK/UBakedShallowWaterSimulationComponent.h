@@ -12,5 +12,5 @@ public:
 	static UClass* StaticClass() { return AsaApi::ResolveClass("UBakedShallowWaterSimulationComponent"); }
 	static UClass* GetPrivateStaticClass() { return AsaApi::ResolveClass("UBakedShallowWaterSimulationComponent"); }
 
-	void PostLoad() { NativeCall<void>(this, "UBakedShallowWaterSimulationComponent.PostLoad()"); }
+	void PostLoad() { NativeCall<void>(this, ASAAPI_CACHED_FUNCTION("UBakedShallowWaterSimulationComponent.PostLoad()")); }
 };

@@ -12,7 +12,7 @@ public:
 	static UClass* StaticClass() { return AsaApi::ResolveClass("ARuntimeVirtualTextureVolume"); }
 	static UClass* GetPrivateStaticClass() { return AsaApi::ResolveClass("ARuntimeVirtualTextureVolume"); }
 
-	void Serialize(FArchive& Ar) { NativeCall<void, FArchive&>(this, "ARuntimeVirtualTextureVolume.Serialize(FArchive&)", Ar); }
-	bool IsLevelBoundsRelevant() { return NativeCall<bool>(this, "ARuntimeVirtualTextureVolume.IsLevelBoundsRelevant()"); }
-	bool NeedsLoadForServer() { return NativeCall<bool>(this, "ARuntimeVirtualTextureVolume.NeedsLoadForServer()"); }
+	void Serialize(FArchive& Ar) { NativeCall<void, FArchive&>(this, ASAAPI_CACHED_FUNCTION("ARuntimeVirtualTextureVolume.Serialize(FArchive&)"), Ar); }
+	bool IsLevelBoundsRelevant() { return NativeCall<bool>(this, ASAAPI_CACHED_FUNCTION("ARuntimeVirtualTextureVolume.IsLevelBoundsRelevant()")); }
+	bool NeedsLoadForServer() { return NativeCall<bool>(this, ASAAPI_CACHED_FUNCTION("ARuntimeVirtualTextureVolume.NeedsLoadForServer()")); }
 };

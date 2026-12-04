@@ -12,6 +12,6 @@ public:
 	UParticleSystemReplay& operator=(const UParticleSystemReplay&) = delete;
 	static UClass* StaticClass() { return AsaApi::ResolveClass("UParticleSystemReplay"); }
 	static UClass* GetPrivateStaticClass() { return AsaApi::ResolveClass("UParticleSystemReplay"); }
-	int& ClipIDNumberField() { return *GetNativePointerField<int*>(this, "UParticleSystemReplay.ClipIDNumber"); }
-	void Serialize(FArchive& Ar) { NativeCall<void, FArchive&>(this, "UParticleSystemReplay.Serialize(FArchive&)", Ar); }
+	int& ClipIDNumberField() { return *GetNativePointerField<int*>(this, ASAAPI_CACHED_FIELD("UParticleSystemReplay.ClipIDNumber")); }
+	void Serialize(FArchive& Ar) { NativeCall<void, FArchive&>(this, ASAAPI_CACHED_FUNCTION("UParticleSystemReplay.Serialize(FArchive&)"), Ar); }
 };

@@ -12,5 +12,5 @@ public:
 	static UClass* StaticClass() { return AsaApi::ResolveClass("UMinimapSubMenuUI"); }
 	static UClass* GetPrivateStaticClass() { return AsaApi::ResolveClass("UMinimapSubMenuUI"); }
 
-	void GameTick(const FGeometry& MyGeometry, float InDeltaTime) { NativeCall<void, const FGeometry&, float>(this, "UMinimapSubMenuUI.GameTick(FGeometry&,float)", MyGeometry, InDeltaTime); }
+	void GameTick(const FGeometry& MyGeometry, float InDeltaTime) { NativeCall<void, const FGeometry&, float>(this, ASAAPI_CACHED_FUNCTION("UMinimapSubMenuUI.GameTick(FGeometry&,float)"), MyGeometry, InDeltaTime); }
 };

@@ -10,11 +10,11 @@ public:
     unsigned short ServerID;
     unsigned short LocalID;
     float TimeStamp;
-    FRootMotionServerToLocalIDMapping() { NativeCall<void>(this, "FRootMotionServerToLocalIDMapping.FRootMotionServerToLocalIDMapping()"); }
-    unsigned short& ServerIDField() { return *GetNativePointerField<unsigned short*>(this, "FRootMotionServerToLocalIDMapping.ServerID"); }
-    unsigned short& LocalIDField() { return *GetNativePointerField<unsigned short*>(this, "FRootMotionServerToLocalIDMapping.LocalID"); }
-    float& TimeStampField() { return *GetNativePointerField<float*>(this, "FRootMotionServerToLocalIDMapping.TimeStamp"); }
-    bool IsStillValid(float CurrentTimeStamp) { return NativeCall<bool, float>(this, "FRootMotionServerToLocalIDMapping.IsStillValid(float)", CurrentTimeStamp); }
+    FRootMotionServerToLocalIDMapping() { NativeCall<void>(this, ASAAPI_CACHED_FUNCTION("FRootMotionServerToLocalIDMapping.FRootMotionServerToLocalIDMapping()")); }
+    unsigned short& ServerIDField() { return *GetNativePointerField<unsigned short*>(this, ASAAPI_CACHED_FIELD("FRootMotionServerToLocalIDMapping.ServerID")); }
+    unsigned short& LocalIDField() { return *GetNativePointerField<unsigned short*>(this, ASAAPI_CACHED_FIELD("FRootMotionServerToLocalIDMapping.LocalID")); }
+    float& TimeStampField() { return *GetNativePointerField<float*>(this, ASAAPI_CACHED_FIELD("FRootMotionServerToLocalIDMapping.TimeStamp")); }
+    bool IsStillValid(float CurrentTimeStamp) { return NativeCall<bool, float>(this, ASAAPI_CACHED_FUNCTION("FRootMotionServerToLocalIDMapping.IsStillValid(float)"), CurrentTimeStamp); }
 };
 static_assert(sizeof(FRootMotionServerToLocalIDMapping) == 8);
 static_assert(offsetof(FRootMotionServerToLocalIDMapping, ServerID) == 0);

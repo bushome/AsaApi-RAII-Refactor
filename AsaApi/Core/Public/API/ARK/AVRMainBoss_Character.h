@@ -12,6 +12,6 @@ public:
 	static UClass* StaticClass() { return AsaApi::ResolveClass("AVRMainBoss_Character"); }
 	static UClass* GetPrivateStaticClass() { return AsaApi::ResolveClass("AVRMainBoss_Character"); }
 
-	AMissionType*& CurrentMissionField() { return *GetNativePointerField<AMissionType**>(this, "AVRMainBoss_Character.CurrentMission"); }
-	bool IsNetRelevantFor(const AActor* RealViewer, const AActor* ViewTarget, const UE::Math::TVector<double>& SrcLocation) { return NativeCall<bool, const AActor*, const AActor*, const UE::Math::TVector<double>&>(this, "AVRMainBoss_Character.IsNetRelevantFor(AActor*,AActor*,UE::Math::TVector<double>&)", RealViewer, ViewTarget, SrcLocation); }
+	AMissionType*& CurrentMissionField() { return *GetNativePointerField<AMissionType**>(this, ASAAPI_CACHED_FIELD("AVRMainBoss_Character.CurrentMission")); }
+	bool IsNetRelevantFor(const AActor* RealViewer, const AActor* ViewTarget, const UE::Math::TVector<double>& SrcLocation) { return NativeCall<bool, const AActor*, const AActor*, const UE::Math::TVector<double>&>(this, ASAAPI_CACHED_FUNCTION("AVRMainBoss_Character.IsNetRelevantFor(AActor*,AActor*,UE::Math::TVector<double>&)"), RealViewer, ViewTarget, SrcLocation); }
 };

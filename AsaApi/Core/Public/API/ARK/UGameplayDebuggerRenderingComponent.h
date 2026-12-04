@@ -12,7 +12,7 @@ public:
 	static UClass* StaticClass() { return AsaApi::ResolveClass("UGameplayDebuggerRenderingComponent"); }
 	static UClass* GetPrivateStaticClass() { return AsaApi::ResolveClass("UGameplayDebuggerRenderingComponent"); }
 
-	FGameplayDebuggerDebugDrawDelegateHelper& GameplayDebuggerDebugDrawDelegateHelperField() { return *GetNativePointerField<FGameplayDebuggerDebugDrawDelegateHelper*>(this, "UGameplayDebuggerRenderingComponent.GameplayDebuggerDebugDrawDelegateHelper"); }
-	FDebugRenderSceneProxy* CreateDebugSceneProxy() { return NativeCall<FDebugRenderSceneProxy*>(this, "UGameplayDebuggerRenderingComponent.CreateDebugSceneProxy()"); }
-	FDebugDrawDelegateHelper& GetDebugDrawDelegateHelper() { return NativeCall<FDebugDrawDelegateHelper&>(this, "UGameplayDebuggerRenderingComponent.GetDebugDrawDelegateHelper()"); }
+	FGameplayDebuggerDebugDrawDelegateHelper& GameplayDebuggerDebugDrawDelegateHelperField() { return *GetNativePointerField<FGameplayDebuggerDebugDrawDelegateHelper*>(this, ASAAPI_CACHED_FIELD("UGameplayDebuggerRenderingComponent.GameplayDebuggerDebugDrawDelegateHelper")); }
+	FDebugRenderSceneProxy* CreateDebugSceneProxy() { return NativeCall<FDebugRenderSceneProxy*>(this, ASAAPI_CACHED_FUNCTION("UGameplayDebuggerRenderingComponent.CreateDebugSceneProxy()")); }
+	FDebugDrawDelegateHelper& GetDebugDrawDelegateHelper() { return NativeCall<FDebugDrawDelegateHelper&>(this, ASAAPI_CACHED_FUNCTION("UGameplayDebuggerRenderingComponent.GetDebugDrawDelegateHelper()")); }
 };
