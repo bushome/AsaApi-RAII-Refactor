@@ -15,6 +15,30 @@
 
 namespace Cache
 {
+	namespace
+	{
+		std::string FormatDigest(const unsigned char* digest, unsigned int length)
+		{
+			constexpr char hex[] = "0123456789abcdef";
+			std::string result(length * 2, '0');
+			for (unsigned int i = 0; i < length; ++i)
+			{
+				result[i * 2] = hex[digest[i] >> 4];
+				result[i * 2 + 1] = hex[digest[i] & 0xf];
+			}
+			return result;
+		}
+	}
+
+	std::string calculateSHA256Bytes(std::string_view bytes)
+	{
+		unsigned char digest[EVP_MAX_MD_SIZE];
+		unsigned int length = 0;
+		if (EVP_Digest(bytes.data(), bytes.size(), digest, &length, EVP_sha256(), nullptr) != 1)
+			return {};
+		return FormatDigest(digest, length);
+	}
+
 	std::string calculateSHA256(const std::filesystem::path& filename)
 	{
 		std::ifstream file(filename, std::ios::binary);
@@ -59,15 +83,7 @@ namespace Cache
 			return "";
 		}
 
-		std::string result;
-		result.reserve(digestLen * 2);
-		for (unsigned int i = 0; i < digestLen; i++) {
-			char hex[3];
-			snprintf(hex, sizeof(hex), "%02x", digest[i]);
-			result += hex;
-		}
-
-		return result;
+		return FormatDigest(digest, digestLen);
 	}
 
 	bool saveToFile(const std::filesystem::path& filename, const std::string& content)
@@ -112,9 +128,10 @@ namespace Cache
 			return false;
 		}
 
-		const bool flushSucceeded = FlushFileBuffers(temporaryFileHandle) != FALSE;
+		std::unique_ptr<void, decltype(&CloseHandle)> handle(temporaryFileHandle, CloseHandle);
+		const bool flushSucceeded = FlushFileBuffers(handle.get()) != FALSE;
 		const DWORD flushError = flushSucceeded ? ERROR_SUCCESS : GetLastError();
-		CloseHandle(temporaryFileHandle);
+		handle.reset();
 		if (!flushSucceeded)
 		{
 			Log::GetLog()->error(

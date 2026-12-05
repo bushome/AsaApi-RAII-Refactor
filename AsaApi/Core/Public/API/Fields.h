@@ -17,13 +17,20 @@
 namespace AsaApi::detail
 {
 	struct FieldOffset { DWORD64 value; };
-	struct FunctionAddress { LPVOID value; };
+	struct FunctionAddress { LPVOID value; const char* name = nullptr; };
 	struct DataAddress { LPVOID value; };
 	struct BitFieldKey
 	{
 		const BitField& (*resolve)();
 		const char* legacy_name;
 	};
+
+	inline LPVOID RequireNativeFunction(LPVOID address, std::string_view name)
+	{
+		if (address == nullptr)
+			throw std::runtime_error("Native function unavailable: " + std::string(name));
+		return address;
+	}
 
 	template <LPVOID (*Resolve)(const std::string&)>
 	inline LPVOID ResolveAddress(std::atomic<LPVOID>& cache, const char* name)
@@ -48,7 +55,7 @@ namespace AsaApi::detail
 
 #define ASAAPI_CACHED_FUNCTION(name) [] { \
 	static std::atomic<LPVOID> cache{nullptr}; \
-	return ::AsaApi::detail::FunctionAddress{::AsaApi::detail::ResolveAddress<&::GetAddress>(cache, name)}; \
+	return ::AsaApi::detail::FunctionAddress{::AsaApi::detail::ResolveAddress<&::GetAddress>(cache, name), name}; \
 }()
 
 #define ASAAPI_CACHED_DATA(name) [] { \
@@ -59,21 +66,21 @@ namespace AsaApi::detail
 template <typename RT, typename... ArgsTypes, typename... Args>
 RT NativeCall(const void* _this, const std::string& func_name, Args&&... args)
 {
-	return static_cast<RT(__fastcall*)(DWORD64, ArgsTypes ...)>(GetAddress(func_name))(
+	return static_cast<RT(__fastcall*)(DWORD64, ArgsTypes ...)>(AsaApi::detail::RequireNativeFunction(GetAddress(func_name), func_name))(
 		reinterpret_cast<DWORD64>(_this), std::forward<Args>(args)...);
 }
 
 template <typename RT, typename... ArgsTypes, typename... Args>
 RT NativeCall(void* _this, const std::string& func_name, Args&&... args)
 {
-	return static_cast<RT(__fastcall*)(DWORD64, ArgsTypes ...)>(GetAddress(func_name))(
+	return static_cast<RT(__fastcall*)(DWORD64, ArgsTypes ...)>(AsaApi::detail::RequireNativeFunction(GetAddress(func_name), func_name))(
 		reinterpret_cast<DWORD64>(_this), std::forward<Args>(args)...);
 }
 
 template <typename RT, typename... ArgsTypes, typename... Args>
 RT NativeCall(nullptr_t, const std::string& funcName, Args&&... args)
 {
-	return static_cast<RT(__fastcall*)(ArgsTypes ...)>(GetAddress(funcName))(std::forward<Args>(args)...);
+	return static_cast<RT(__fastcall*)(ArgsTypes ...)>(AsaApi::detail::RequireNativeFunction(GetAddress(funcName), funcName))(std::forward<Args>(args)...);
 }
 
 template <typename RT>
@@ -98,14 +105,14 @@ template <typename RT, typename... ArgsTypes, typename... Args>
 RT NativeCall(const void* object, AsaApi::detail::FunctionAddress address, Args&&... args)
 {
 	using Function = RT(__fastcall*)(DWORD64, ArgsTypes...);
-	return static_cast<Function>(address.value)(reinterpret_cast<DWORD64>(object), std::forward<Args>(args)...);
+	return static_cast<Function>(AsaApi::detail::RequireNativeFunction(address.value, address.name ? address.name : "<unknown>"))(reinterpret_cast<DWORD64>(object), std::forward<Args>(args)...);
 }
 
 template <typename RT, typename... ArgsTypes, typename... Args>
 RT NativeCall(nullptr_t, AsaApi::detail::FunctionAddress address, Args&&... args)
 {
 	using Function = RT(__fastcall*)(ArgsTypes...);
-	return static_cast<Function>(address.value)(std::forward<Args>(args)...);
+	return static_cast<Function>(AsaApi::detail::RequireNativeFunction(address.value, address.name ? address.name : "<unknown>"))(std::forward<Args>(args)...);
 }
 
 template <typename RT>

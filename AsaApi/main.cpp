@@ -1,3 +1,4 @@
+#include <mutex>
 #include "Logger/Logger.h"
 #include "..\Private\IBaseApi.h"
 #include "..\Private\Ark\ArkBaseApi.h"
@@ -114,12 +115,17 @@ void Init()
 	DeleteOldLogFiles();
 
 	API::game_api = std::make_unique<API::ArkBaseApi>();
-	API::game_api->Init();
+	if (!API::game_api->Init())
+	{
+		Log::GetLog()->critical("AsaApi initialization failed. Plugins will not be loaded.");
+		API::game_api.reset();
+	}
 }
 
 extern "C" ARK_API void InitApi()
 {
-	Init();
+	static std::once_flag initialization;
+	std::call_once(initialization, Init);
 }
 
 BOOL APIENTRY DllMain(HMODULE, DWORD ul_reason_for_call, LPVOID)

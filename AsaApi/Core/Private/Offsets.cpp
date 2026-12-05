@@ -156,8 +156,7 @@ namespace
 		}
 
 		Log::GetLog()->flush();
-		Sleep(10000);
-		throw;
+		throw std::runtime_error("Missing native " + std::string(API::EssentialPlugins::SymbolKindName(kind)) + ": " + name);
 	}
 } // namespace
 

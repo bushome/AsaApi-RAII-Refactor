@@ -2,10 +2,11 @@
 
 #include <IHooks.h>
 #include <memory>
+#include <mutex>
+#include <string>
 #include <unordered_map>
 #include <unordered_set>
 #include <vector>
-#include <windows.h>
 
 namespace API
 {
@@ -13,45 +14,31 @@ namespace API
 	{
 	public:
 		Hooks();
-
-		Hooks(const Hooks&) = delete;
-		Hooks(Hooks&&) = delete;
-		Hooks& operator=(const Hooks&) = delete;
-		Hooks& operator=(Hooks&&) = delete;
-
-		~Hooks() override = default;
-
 		bool SetHookInternal(const std::string& func_name, LPVOID detour, LPVOID* original) override;
-
 		bool DisableHook(const std::string& func_name, LPVOID detour) override;
 
-		void DisableAllHooksFromModule(HMODULE hModule);
+		// Closing a module blocks new registrations until its unload is finished or canceled.
+		bool BeginModuleUnload(HMODULE module, bool retain_on_failure = false);
+		void EndModuleUnload(HMODULE module);
+		bool IsModuleQuiescent(HMODULE module);
+		bool DisableAll();
 
 	private:
 		struct Hook
 		{
-			Hook(LPVOID target, LPVOID detour, LPVOID* original, HMODULE hOwner)
-				: target(target),
-				detour(detour),
-				original(original),
-				hOwnerModule(hOwner)
-			{}
-
-			LPVOID  target;
-			LPVOID  detour;
+			std::string name;
+			LPVOID detour;
 			LPVOID* original;
-			HMODULE hOwnerModule;
+			HMODULE owner;
+			LPVOID target;
 		};
 
-		bool SetHookInternalImpl(const std::string& func_name, LPVOID detour,
-			LPVOID* original, HMODULE hOwnerOverride);
+		using Chain = std::vector<std::unique_ptr<Hook>>;
+		bool Detach(const std::vector<Hook*>& hooks);
+		void EraseDetached();
 
-		// Called only during chain rebuild — skips the rebuilding_ guard
-		bool SetHookInternalImplNoWait(const std::string& func_name, LPVOID detour,
-			LPVOID* original, HMODULE hOwner);
-
-		std::unordered_map<std::string, std::vector<std::shared_ptr<Hook>>> all_hooks_;
-		std::unordered_set<std::string> rebuilding_;
-		bool extended_debug_ = false;
+		std::mutex mutex_;
+		std::unordered_map<LPVOID, Chain> targets_;
+		std::unordered_set<HMODULE> closing_modules_;
 	};
 } // namespace API

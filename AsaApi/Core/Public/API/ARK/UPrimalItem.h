@@ -834,6 +834,8 @@ struct UPrimalItem : UObject
 	void BPShieldBlockedDamage(AShooterCharacter* ForShooterCharacter, float BlockedDamage, const FDamageEvent& DamageEvent, AController* EventInstigator, AActor* DamageCauser, UE::Math::TVector<double>* HitPoint) { if (!HitPoint) throw std::invalid_argument("Null native value parameter"); return NativeCall<void, AShooterCharacter *, float, const FDamageEvent &, AController *, AActor *, UE :: Math :: TVector < double >>(this, ASAAPI_CACHED_FUNCTION("UPrimalItem.BPShieldBlockedDamage(AShooterCharacter*,float,FDamageEvent&,AController*,AActor*,UE::Math::TVector<double>)"), ForShooterCharacter, BlockedDamage, DamageEvent, EventInstigator, DamageCauser, *HitPoint); }
 	void BPTributeItemUploaded(UObject* ContextObject) { NativeCall<void, UObject*>(this, ASAAPI_CACHED_FUNCTION("UPrimalItem.BPTributeItemUploaded(UObject*)"), ContextObject); }
 	UPrimalItemTrait* GetItemTrait(FName TraitName) { return NativeCall<UPrimalItemTrait*, FName>(this, ASAAPI_CACHED_FUNCTION("UPrimalItem.GetItemTrait(FName)"), TraitName); }
+	// Steam build 27074209 has no matching method key. The sparse-data manager exposes a different signature.
+	[[deprecated("Unavailable on ASA Steam build 27074209")]]
 	bool GetInstanceOverrideByValue_IsCursedItem() { return NativeCall<bool>(this, ASAAPI_CACHED_FUNCTION("UPrimalItem.GetInstanceOverrideByValue_IsCursedItem()")); }
 	bool IsPreventUploadIncludingLiveTuning() { return NativeCall<bool>(this, ASAAPI_CACHED_FUNCTION("UPrimalItem.IsPreventUploadIncludingLiveTuning()")); }
 	void BPNotifyItemRefreshed() { NativeCall<void>(this, ASAAPI_CACHED_FUNCTION("UPrimalItem.BPNotifyItemRefreshed()")); }

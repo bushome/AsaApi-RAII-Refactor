@@ -22,9 +22,9 @@ namespace AsaApi::detail
 {
     ClassCacheState& GetClassCacheState()
     {
-        // No engine calls from a static destructor or from the DLL loader lock.
-        static auto* State = new ClassCacheState;
-        return *State;
+        // The state stores borrowed engine pointers and destroys only its own containers.
+        static ClassCacheState State;
+        return State;
     }
 
     std::string NativeCppClassName(UClass* Class)

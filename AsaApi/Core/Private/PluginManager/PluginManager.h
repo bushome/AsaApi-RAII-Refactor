@@ -2,7 +2,9 @@
 
 #define WIN32_LEAN_AND_MEAN
 
+#include <atomic>
 #include <memory>
+#include <mutex>
 #include <set>
 #include <string>
 #include <utility>
@@ -60,20 +62,13 @@ namespace API
 		 * \param plugin_name File name of the plugin
 		 * \return Loaded plugin
 		 */
-		std::shared_ptr<Plugin>& LoadPlugin(const std::string& plugin_name) noexcept(false);
+		std::shared_ptr<Plugin> LoadPlugin(const std::string& plugin_name) noexcept(false);
 
 		/**
 		 * \brief Unload plugin by it's name. Plugin must free all used resources.
 		 * \param plugin_name File name of the plugin
 		 */
 		void UnloadPlugin(const std::string& plugin_name) noexcept(false);
-
-		/**
-		 * \brief Find plugin by it's name
-		 * \param plugin_name File name of the plugin
-		 * \return An iterator to the loaded plugin
-		 */
-		std::vector<std::shared_ptr<Plugin>>::const_iterator FindPlugin(const std::string& plugin_name);
 
 		/**
 		* \brief Returns true if plugin was loaded, false otherwise
@@ -95,6 +90,8 @@ namespace API
 		void ReleaseDllDirectory(const std::string& plugin_name);
 		bool WaitForAsyncTimers(const std::string& plugin_name, const std::string& full_dll_path);
 
+		std::vector<std::shared_ptr<Plugin>>::const_iterator FindPlugin(const std::string& plugin_name);
+		void RequireGameThread() const;
 		void CheckPluginsDependencies();
 
 		void DetectPluginChanges();
@@ -108,10 +105,14 @@ namespace API
 		bool save_world_before_reload_{true};
 		time_t next_reload_check_{5};
 		std::set<std::string> prevent_unload_warned_plugins_;
-		// Unloaded, but their DLL was left in memory because an async timer callback hadn't finished
+		// Reserved during a transition and retained when the DLL could not safely unmap.
 		std::set<std::string> retained_plugins_;
 
-		std::unordered_map<std::string, DLL_DIRECTORY_COOKIE> dll_dir_cookies_{};
+		using DllDirectory = std::unique_ptr<void, decltype(&RemoveDllDirectory)>;
+		std::unordered_map<std::string, DllDirectory> dll_dir_cookies_;
+		std::mutex plugins_mutex_;
+		std::atomic<DWORD> game_thread_{ 0 };
+		bool transition_active_ = false;
 		bool dll_search_initialized_{ false };
 	};
 } // namespace API

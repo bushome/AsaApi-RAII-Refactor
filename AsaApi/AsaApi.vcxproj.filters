@@ -191,6 +191,9 @@
     <ClInclude Include="Core\Public\API\Base.h">
       <Filter>Source Files\Core\Public\API</Filter>
     </ClInclude>
+    <ClInclude Include="Core\Public\API\BuildIdentity.h">
+      <Filter>Source Files\Core\Public\API</Filter>
+    </ClInclude>
     <ClInclude Include="Core\Private\Helpers.h">
       <Filter>Source Files\Core\Private</Filter>
     </ClInclude>

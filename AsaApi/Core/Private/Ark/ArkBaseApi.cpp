@@ -1,4 +1,5 @@
 #include "ArkBaseApi.h"
+#include "API/BuildIdentity.h"
 #include "..\PluginManager\PluginManager.h"
 #include "..\Private\Offsets.h"
 #include "..\Private\Cache.h"
@@ -98,7 +99,7 @@ namespace API
 			functions->opaque = nullptr;
 		}
 
-		constexpr std::size_t cache_metadata_version = 1;
+		constexpr std::size_t cache_metadata_version = 2;
 		constexpr std::size_t usable_cache_retry_attempts = 3;
 
 		struct CacheMetadata
@@ -106,18 +107,15 @@ namespace API
 			std::string executableHash;
 			std::string lastModified;
 			std::string cacheDirectory;
+			std::string offsetsHash;
+			std::string bitfieldsHash;
 		};
 
 		struct LocalCacheState
 		{
 			std::optional<CacheMetadata> metadata;
 			std::filesystem::path cacheDirectory;
-			std::filesystem::path offsetsFile;
-			std::filesystem::path bitfieldsFile;
-			bool filesValid = false;
 			bool usable = false;
-			// Filled by InspectLocalCache while verifying the files, so a usable local cache is not
-			// read and parsed a second time when it is loaded. Empty for a freshly downloaded cache.
 			std::unordered_map<std::string, intptr_t> offsets;
 			std::unordered_map<std::string, BitField> bitfields;
 		};
@@ -193,32 +191,40 @@ namespace API
 		{
 			try
 			{
-				const nlohmann::json metadataJson = nlohmann::json::parse(content);
-				if (metadataJson.is_object()
-					&& metadataJson.value("version", 0U) == cache_metadata_version)
+				const auto data = nlohmann::json::parse(content);
+				if (data.is_object())
 				{
+					const auto version = data.value("version", 0U);
+					if (version != 1 && version != cache_metadata_version)
+						return std::nullopt;
 					CacheMetadata metadata{
-						metadataJson.value("executable_hash", std::string{}),
-						metadataJson.value("last_modified", std::string{}),
-						metadataJson.value("cache_directory", std::string{})
+						data.value("executable_hash", std::string{}),
+						data.value("last_modified", std::string{}),
+						data.value("cache_directory", std::string{}),
+						data.value("offsets_sha256", std::string{}),
+						data.value("bitfields_sha256", std::string{})
 					};
-
-					if (NormalizeSha256(metadata.executableHash)
-						&& (metadata.cacheDirectory.empty() || IsSafeGenerationDirectory(metadata.cacheDirectory)))
+					if (!NormalizeSha256(metadata.executableHash)
+						|| (!metadata.cacheDirectory.empty() && !IsSafeGenerationDirectory(metadata.cacheDirectory)))
+						return std::nullopt;
+					if (version == 1)
 					{
-						return metadata;
+						metadata.offsetsHash.clear();
+						metadata.bitfieldsHash.clear();
 					}
+					else if (!NormalizeSha256(metadata.offsetsHash) || !NormalizeSha256(metadata.bitfieldsHash))
+						return std::nullopt;
+					return metadata;
 				}
 			}
 			catch (const nlohmann::json::exception&)
 			{
-				// Raw hashes are accepted only when they match the current executable. Historical PDB hashes will not match.
+				// Historical installations may have a standalone executable hash.
 			}
 
 			std::string legacyHash = content;
 			if (NormalizeSha256(legacyHash))
-				return CacheMetadata{ std::move(legacyHash), {}, {} };
-
+				return CacheMetadata{ std::move(legacyHash), {}, {}, {}, {} };
 			return std::nullopt;
 		}
 
@@ -228,8 +234,43 @@ namespace API
 				{ "version", cache_metadata_version },
 				{ "executable_hash", metadata.executableHash },
 				{ "last_modified", metadata.lastModified },
-				{ "cache_directory", metadata.cacheDirectory }
+				{ "cache_directory", metadata.cacheDirectory },
+				{ "offsets_sha256", metadata.offsetsHash },
+				{ "bitfields_sha256", metadata.bitfieldsHash }
 			}.dump();
+		}
+
+		bool ReadCacheMaps(LocalCacheState& state, bool newlyDownloaded)
+		{
+			auto& metadata = *state.metadata;
+			std::string_view offsetsHash = metadata.offsetsHash;
+			std::string_view bitfieldsHash = metadata.bitfieldsHash;
+			// Independently verified payloads for the SDK's exact Test executable.
+			if (metadata.executableHash == ASAAPI_SDK_GAME_EXE_SHA256)
+			{
+				offsetsHash = "a2c34526a768b060ac68f075ea34af15948b805ebd0806190649811fee9c8af8";
+				bitfieldsHash = "a35c9501b99694da855154f223c073079f89c7f0b36d35dd308a20a93596195d";
+			}
+			if (!newlyDownloaded && (offsetsHash.empty() || bitfieldsHash.empty()))
+				return false;
+
+			std::string reason;
+			std::string actualOffsetsHash;
+			std::string actualBitfieldsHash;
+			state.offsets = Cache::readSerializedMap<intptr_t>(state.cacheDirectory / "cached_offsets.cache",
+				&reason, offsetsHash, &actualOffsetsHash);
+			if (!state.offsets.empty())
+				state.bitfields = Cache::readSerializedMap<BitField>(state.cacheDirectory / "cached_bitfields.cache",
+					&reason, bitfieldsHash, &actualBitfieldsHash);
+			if (state.offsets.empty() || state.bitfields.empty())
+			{
+				Log::GetLog()->warn("Rejected cache generation {} ({})", state.cacheDirectory.string(),
+					reason.empty() ? "invalid cache records" : reason);
+				return false;
+			}
+			metadata.offsetsHash = std::move(actualOffsetsHash);
+			metadata.bitfieldsHash = std::move(actualBitfieldsHash);
+			return true;
 		}
 
 		LocalCacheState InspectLocalCache(
@@ -246,20 +287,7 @@ namespace API
 			if (!state.metadata->cacheDirectory.empty())
 				state.cacheDirectory /= std::filesystem::path(state.metadata->cacheDirectory);
 
-			state.offsetsFile = state.cacheDirectory / "cached_offsets.cache";
-			state.bitfieldsFile = state.cacheDirectory / "cached_bitfields.cache";
-			// Verifying a cache file means parsing all of it, so keep the result for loading.
-			state.offsets = Cache::readSerializedMap<intptr_t>(state.offsetsFile);
-			if (!state.offsets.empty())
-				state.bitfields = Cache::readSerializedMap<BitField>(state.bitfieldsFile);
-
-			state.filesValid = !state.offsets.empty() && !state.bitfields.empty();
-			if (!state.filesValid)
-			{
-				state.offsets.clear();
-				state.bitfields.clear();
-			}
-			state.usable = state.filesValid;
+			state.usable = ReadCacheMaps(state, false);
 			return state;
 		}
 
@@ -275,6 +303,18 @@ namespace API
 			std::filesystem::remove_all(path, error);
 		}
 
+		struct StagingDirectory
+		{
+			const std::filesystem::path& path;
+			bool keep = false;
+
+			~StagingDirectory()
+			{
+				if (!keep && !path.empty())
+					RemoveDirectoryNoThrow(path);
+			}
+		};
+
 		bool FlushFileToDisk(const std::filesystem::path& path)
 		{
 			HANDLE fileHandle = CreateFileW(
@@ -288,8 +328,8 @@ namespace API
 			if (fileHandle == INVALID_HANDLE_VALUE)
 				return false;
 
-			const bool succeeded = FlushFileBuffers(fileHandle) != FALSE;
-			CloseHandle(fileHandle);
+			const std::unique_ptr<void, decltype(&CloseHandle)> handle(fileHandle, CloseHandle);
+			const bool succeeded = FlushFileBuffers(handle.get()) != FALSE;
 			return succeeded;
 		}
 
@@ -370,6 +410,10 @@ namespace API
 			if (fileHash.empty())
 				return false;
 
+			if (fileHash != ASAAPI_SDK_GAME_EXE_SHA256)
+				Log::GetLog()->warn("The current executable differs from the one verified for SDK Steam build {}",
+					ASAAPI_SDK_STEAM_BUILD_ID);
+
 			const std::string defaultCDNUrl = "https://cdn.pelayori.com/cache/";
 
 			const DWORD dllFlags = LOAD_LIBRARY_SEARCH_APPLICATION_DIR |
@@ -389,8 +433,8 @@ namespace API
 			}
 
 			const std::wstring w = arkApiDir.wstring();
-			DLL_DIRECTORY_COOKIE cookie = AddDllDirectory(w.c_str());
-			if (cookie == nullptr)
+			dll_directory_.reset(AddDllDirectory(w.c_str()));
+			if (!dll_directory_)
 			{
 				Log::GetLog()->warn("AddDllDirectory failed ({}) for path: {}", GetLastError(), std::filesystem::path(w).string());
 			}
@@ -496,11 +540,12 @@ namespace API
 							for (int i = firstDownloadUrlIndex; i < cacheDownloadUrls.size(); i++)
 							{
 								fs::path extractedCacheDirectory;
+								StagingDirectory staging{ extractedCacheDirectory };
 								std::string downloadedTimestamp;
 								try
 								{
 									if (!ArkBaseApi::DownloadCacheFiles(cacheDownloadUrls[i] + archiveName, localFile, extractedCacheDirectory, downloadedTimestamp))
-										break;
+										continue;
 								}
 								catch (const Poco::Exception& error)
 								{
@@ -513,30 +558,27 @@ namespace API
 								const fs::path relativeCacheDirectory = fs::relative(
 									extractedCacheDirectory, cacheRoot, relativePathError);
 								const std::string relativeCacheDirectoryString = relativeCacheDirectory.generic_string();
-								const CacheMetadata newMetadata{
+								LocalCacheState downloaded;
+								downloaded.metadata = CacheMetadata{
 									fileHash,
 									!downloadedTimestamp.empty()
 										? downloadedTimestamp
 										: (remoteTimestampAvailable ? remoteTimestamp : std::string{}),
-									relativeCacheDirectoryString
+									relativeCacheDirectoryString, {}, {}
 								};
-
-								if (!relativePathError && IsSafeGenerationDirectory(relativeCacheDirectoryString))
+								downloaded.cacheDirectory = extractedCacheDirectory;
+								if (relativePathError || !IsSafeGenerationDirectory(relativeCacheDirectoryString)
+									|| !ReadCacheMaps(downloaded, true))
 								{
-									selectedCache.metadata = newMetadata;
-									selectedCache.cacheDirectory = extractedCacheDirectory;
-									selectedCache.offsetsFile = extractedCacheDirectory / "cached_offsets.cache";
-									selectedCache.bitfieldsFile = extractedCacheDirectory / "cached_bitfields.cache";
-									selectedCache.filesValid = true;
-									selectedCache.usable = true;
-									pendingCacheMetadata = newMetadata;
-									pendingKeyCacheFile = keyCacheFile;
-									pendingCacheDirectory = extractedCacheDirectory;
-									cacheAcquired = true;
+									continue;
 								}
-
-								if (!cacheAcquired)
-									RemoveDirectoryNoThrow(extractedCacheDirectory);
+								downloaded.usable = true;
+								pendingCacheMetadata = downloaded.metadata;
+								pendingKeyCacheFile = keyCacheFile;
+								pendingCacheDirectory = extractedCacheDirectory;
+								selectedCache = std::move(downloaded);
+								cacheAcquired = true;
+								staging.keep = true;
 								break;
 							}
 						}
@@ -588,37 +630,13 @@ namespace API
 					}
 				}
 
-				if (!selectedCache.offsets.empty() && !selectedCache.bitfields.empty())
-				{
-					// Already parsed while the local cache was verified.
-					offsets_dump = std::move(selectedCache.offsets);
-					bitfields_dump = std::move(selectedCache.bitfields);
-				}
-				else
-				{
-					Log::GetLog()->info("Reading cached offsets");
-					offsets_dump = Cache::deserializeMap<intptr_t>(selectedCache.offsetsFile);
-
-					Log::GetLog()->info("Reading cached bitfields");
-					bitfields_dump = Cache::deserializeMap<BitField>(selectedCache.bitfieldsFile);
-				}
-
+				offsets_dump = std::move(selectedCache.offsets);
+				bitfields_dump = std::move(selectedCache.bitfields);
 				Log::GetLog()->info("Loaded {} cached offsets and {} cached bitfields",
 					offsets_dump.size(), bitfields_dump.size());
-
-				if (!offsets_dump.empty() && !bitfields_dump.empty())
-				{
-					activeCacheRoot = cacheRoot;
-					activeCacheDirectory = selectedCache.cacheDirectory;
-					break;
-				}
-
-				offsets_dump.clear();
-				bitfields_dump.clear();
-				const DWORD retryDelay = retryDelaySeconds(randomGenerator);
-				Log::GetLog()->critical(
-					"The selected cache became unreadable. Returning to cache acquisition in {} seconds.", retryDelay);
-				Sleep(retryDelay * 1000);
+				activeCacheRoot = cacheRoot;
+				activeCacheDirectory = selectedCache.cacheDirectory;
+				break;
 			}
 		}
 		catch (const std::exception& error)
@@ -631,7 +649,12 @@ namespace API
 
 		Offsets::Get().Init(move(offsets_dump), move(bitfields_dump));
 		Sleep(10);
-		AsaApi::InitHooks();
+		if (!AsaApi::InitHooks())
+		{
+			if (!pendingCacheDirectory.empty())
+				RemoveDirectoryNoThrow(pendingCacheDirectory);
+			return false;
+		}
 
 		bool cacheMetadataCommitted = true;
 		if (pendingCacheMetadata)
@@ -712,29 +735,20 @@ namespace API
 			return false;
 		}
 
+		StagingDirectory staging{ stagingDirectory };
+
 		zlib_filefunc64_def fileFunctions{};
 		FillWideFileFunctions(&fileFunctions);
-		unzFile archive = unzOpen2_64(localFile.c_str(), &fileFunctions);
-		bool currentFileOpen = false;
-		auto failExtraction = [&]()
-		{
-			if (currentFileOpen)
-				unzCloseCurrentFile(archive);
-			if (archive != nullptr)
-				unzClose(archive);
-			RemoveDirectoryNoThrow(stagingDirectory);
+		std::unique_ptr<void, decltype(&unzClose)> archive(unzOpen2_64(localFile.c_str(), &fileFunctions), unzClose);
+		if (!archive)
 			return false;
-		};
-
-		if (archive == nullptr)
-			return failExtraction();
 
 		unz_global_info64 globalInfo{};
-		if (unzGetGlobalInfo64(archive, &globalInfo) != UNZ_OK || globalInfo.number_entry < 2
+		if (unzGetGlobalInfo64(archive.get(), &globalInfo) != UNZ_OK || globalInfo.number_entry < 2
 			|| globalInfo.number_entry > 4
-			|| unzGoToFirstFile(archive) != UNZ_OK)
+			|| unzGoToFirstFile(archive.get()) != UNZ_OK)
 		{
-			return failExtraction();
+			return false;
 		}
 
 		bool offsetsSeen = false;
@@ -749,23 +763,23 @@ namespace API
 		for (ZPOS64_T index = 0; index < globalInfo.number_entry; ++index)
 		{
 			unz_file_info64 fileInfo{};
-			if (unzGetCurrentFileInfo64(archive, &fileInfo, nullptr, 0, nullptr, 0, nullptr, 0) != UNZ_OK
+			if (unzGetCurrentFileInfo64(archive.get(), &fileInfo, nullptr, 0, nullptr, 0, nullptr, 0) != UNZ_OK
 				|| fileInfo.size_filename == 0 || fileInfo.size_filename > 1024)
 			{
-				return failExtraction();
+				return false;
 			}
 
 			std::vector<char> filenameBuffer(static_cast<std::size_t>(fileInfo.size_filename) + 1, '\0');
 			if (unzGetCurrentFileInfo64(
-				archive, &fileInfo, filenameBuffer.data(), static_cast<uLong>(filenameBuffer.size()),
+				archive.get(), &fileInfo, filenameBuffer.data(), static_cast<uLong>(filenameBuffer.size()),
 				nullptr, 0, nullptr, 0) != UNZ_OK)
 			{
-				return failExtraction();
+				return false;
 			}
 
 			const std::string entryName(filenameBuffer.data(), static_cast<std::size_t>(fileInfo.size_filename));
 			if (entryName.find('\0') != std::string::npos)
-				return failExtraction();
+				return false;
 
 			fs::path outputFile;
 			bool* entrySeen = nullptr;
@@ -782,7 +796,7 @@ namespace API
 			else if (entryName == "cached_key.cache")
 			{
 				if (keySeen)
-					return failExtraction();
+					return false;
 				keySeen = true;
 			}
 			else if (entryName == "cached_offsets.txt")
@@ -793,7 +807,7 @@ namespace API
 			else
 			{
 				Log::GetLog()->error("Rejected unexpected cache archive entry: {}", entryName);
-				return failExtraction();
+				return false;
 			}
 
 			if (entrySeen != nullptr)
@@ -802,24 +816,24 @@ namespace API
 					|| fileInfo.uncompressed_size > maximumCacheEntrySize
 					|| totalCacheSize > maximumTotalCacheSize - fileInfo.uncompressed_size)
 				{
-					return failExtraction();
+					return false;
 				}
 				*entrySeen = true;
 				totalCacheSize += fileInfo.uncompressed_size;
 
-				if (unzOpenCurrentFile(archive) != UNZ_OK)
-					return failExtraction();
-				currentFileOpen = true;
+				if (unzOpenCurrentFile(archive.get()) != UNZ_OK)
+					return false;
+				std::unique_ptr<void, decltype(&unzCloseCurrentFile)> entry(archive.get(), unzCloseCurrentFile);
 
 				std::ofstream output(outputFile, std::ios::binary | std::ios::trunc);
 				if (!output.is_open())
-					return failExtraction();
+					return false;
 
 				ZPOS64_T bytesWritten = 0;
 				bool readSucceeded = true;
 				for (;;)
 				{
-					const int bytesRead = unzReadCurrentFile(archive, readBuffer, sizeof(readBuffer));
+					const int bytesRead = unzReadCurrentFile(archive.get(), readBuffer, sizeof(readBuffer));
 					if (bytesRead < 0)
 					{
 						readSucceeded = false;
@@ -840,30 +854,25 @@ namespace API
 				output.flush();
 				const bool outputSucceeded = output.good();
 				output.close();
-				const int closeResult = unzCloseCurrentFile(archive);
-				currentFileOpen = false;
+				const int closeResult = unzCloseCurrentFile(entry.release());
 				if (!readSucceeded || !outputSucceeded || !output || closeResult != UNZ_OK
 					|| bytesWritten != fileInfo.uncompressed_size || !FlushFileToDisk(outputFile))
 				{
-					return failExtraction();
+					return false;
 				}
 			}
 
-			if ((index + 1) < globalInfo.number_entry && unzGoToNextFile(archive) != UNZ_OK)
-				return failExtraction();
+			if ((index + 1) < globalInfo.number_entry && unzGoToNextFile(archive.get()) != UNZ_OK)
+				return false;
 		}
 
-		const int archiveCloseResult = unzClose(archive);
-		archive = nullptr;
-		if (archiveCloseResult != UNZ_OK || !offsetsSeen || !bitfieldsSeen
-			|| !Cache::validateSerializedMap<intptr_t>(stagingDirectory / "cached_offsets.cache")
-			|| !Cache::validateSerializedMap<BitField>(stagingDirectory / "cached_bitfields.cache"))
-		{
-			return failExtraction();
-		}
+		const int archiveCloseResult = unzClose(archive.release());
+		if (archiveCloseResult != UNZ_OK || !offsetsSeen || !bitfieldsSeen)
+			return false;
 
 		Log::GetLog()->info("Cache files downloaded and processed successfully");
 		extractedCacheDirectory = stagingDirectory;
+		staging.keep = true;
 		return true;
 	}
 
