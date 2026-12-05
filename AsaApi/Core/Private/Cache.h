@@ -10,10 +10,12 @@
 #include <algorithm>
 #include <cstring>
 #include <string>
+#include <string_view>
 
 namespace Cache
 {
 	std::string calculateSHA256(const std::filesystem::path& filename);
+	std::string calculateSHA256Bytes(std::string_view bytes);
 
 	bool saveToFile(const std::filesystem::path& filename, const std::string& content);
 
@@ -27,7 +29,8 @@ namespace Cache
 	// The file is read into memory in one call and parsed from there: reading it a few bytes at a
 	// time through the stream was the slow part for a cache of several hundred thousand entries.
 	template <typename T>
-	std::unordered_map<std::string, T> readSerializedMap(const std::filesystem::path& filename, std::string* problem = nullptr)
+	std::unordered_map<std::string, T> readSerializedMap(const std::filesystem::path& filename,
+		std::string* problem = nullptr, std::string_view expectedHash = {}, std::string* actualHash = nullptr)
 	{
 		std::unordered_map<std::string, T> data;
 		std::error_code error;
@@ -65,6 +68,19 @@ namespace Cache
 		if (!file.read(buffer.data(), static_cast<std::streamsize>(buffer.size())))
 			return {};
 		file.close();
+
+		if (actualHash || !expectedHash.empty())
+		{
+			auto hash = calculateSHA256Bytes(buffer);
+			if (hash.empty() || (!expectedHash.empty() && hash != expectedHash))
+			{
+				if (problem)
+					*problem = "SHA-256 mismatch in " + filename.string();
+				return {};
+			}
+			if (actualHash)
+				*actualHash = std::move(hash);
+		}
 
 		// Real keys average about 80 bytes; guessing shorter reserves slightly more than needed,
 		// which avoids rehashing the table while it fills.
@@ -106,12 +122,6 @@ namespace Cache
 	}
 
 	template <typename T>
-	bool validateSerializedMap(const std::filesystem::path& filename)
-	{
-		return !readSerializedMap<T>(filename).empty();
-	}
-
-	template <typename T>
 	void serializeMap(const std::unordered_map<std::string, T>& data, const std::filesystem::path& filename)
 	{
 		std::ofstream file(filename, std::ios::binary | std::ios::trunc);
@@ -130,16 +140,6 @@ namespace Cache
 		}
 
 		file.close();
-	}
-
-	template <typename T>
-	std::unordered_map<std::string, T> deserializeMap(const std::filesystem::path& filename)
-	{
-		std::string problem;
-		std::unordered_map<std::string, T> data = readSerializedMap<T>(filename, &problem);
-		if (!problem.empty())
-			Log::GetLog()->error(problem);
-		return data;
 	}
 
 	void saveToFilePlain(const std::filesystem::path& filename, const std::unordered_map<std::string, intptr_t>& map);

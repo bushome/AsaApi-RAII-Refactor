@@ -1,393 +1,224 @@
-﻿#include "Hooks.h"
-#include <string>
-#include <Logger/Logger.h>
-#include "Offsets.h"
-#include "IBaseApi.h"
-#include "detours/detours.h"
-#include <windows.h>
+#include "Hooks.h"
+
+#include <algorithm>
+#include <cstdint>
+#include <optional>
 #include <tlhelp32.h>
-#include <mutex>
-#include <condition_variable>
-#include <chrono>
-#include <Tools.h>
+
+#include <detours/detours.h>
+#include <Logger/Logger.h>
+
 #include "ApiConfig.h"
+#include "IBaseApi.h"
+#include "Offsets.h"
 
 namespace
 {
-	std::mutex g_hookInstallMutex;
-	std::condition_variable g_rebuildDone;
+	using Handle = std::unique_ptr<void, decltype(&CloseHandle)>;
 
-	enum class TransactionFailureKind
+	struct Thread
 	{
-		None,
-		Snapshot,
-		Enumeration,
-		OpenThread,
-		UpdateThread,
-		Operation,
-		Commit
+		DWORD id;
+		Handle handle;
 	};
 
-	struct TransactionContext
+	class DetourTransaction
 	{
-		void Reset()
-		{
-			for (HANDLE hThread : handles)
-			{
-				if (hThread && hThread != INVALID_HANDLE_VALUE)
-					CloseHandle(hThread);
-			}
+	public:
+		DetourTransaction() : status_(DetourTransactionBegin()), pending_(status_ == NO_ERROR) {}
+		DetourTransaction(const DetourTransaction&) = delete;
+		DetourTransaction& operator=(const DetourTransaction&) = delete;
 
-			handles.clear();
-			skipped_threads = 0;
-			retried_threads = 0;
-			attempts = 0;
-			open_invalid_parameter_skips = 0;
-			open_invalid_handle_skips = 0;
-			open_access_denied_skips = 0;
-			update_invalid_parameter_skips = 0;
-			update_invalid_handle_skips = 0;
-			update_access_denied_skips = 0;
-			terminating_thread_skips = 0;
-			failure_kind = TransactionFailureKind::None;
-			failure_thread_id = 0;
-			failure_error = NO_ERROR;
+		~DetourTransaction()
+		{
+			if (pending_)
+				DetourTransactionAbort();
 		}
 
-		~TransactionContext()
+		LONG Status() const { return status_; }
+
+		LONG Commit()
 		{
-			Reset();
+			const LONG result = DetourTransactionCommit();
+			pending_ = false;
+			return result;
 		}
 
-		std::vector<HANDLE> handles;
-		std::size_t skipped_threads = 0;
-		std::size_t retried_threads = 0;
-		std::size_t attempts = 0;
-		std::size_t open_invalid_parameter_skips = 0;
-		std::size_t open_invalid_handle_skips = 0;
-		std::size_t open_access_denied_skips = 0;
-		std::size_t update_invalid_parameter_skips = 0;
-		std::size_t update_invalid_handle_skips = 0;
-		std::size_t update_access_denied_skips = 0;
-		std::size_t terminating_thread_skips = 0;
-		TransactionFailureKind failure_kind = TransactionFailureKind::None;
-		DWORD failure_thread_id = 0;
-		LONG failure_error = NO_ERROR;
+	private:
+		LONG status_;
+		bool pending_;
 	};
 
-	constexpr int kMaxRetries = 5;
-	constexpr auto kRetryTimeout = std::chrono::milliseconds(500);
-	constexpr int kThreadUpdateRetryCount = 3;
-	constexpr DWORD kThreadUpdateRetryDelayMs = 1;
-	constexpr int kTransactionRetryCount = 4;
-	constexpr DWORD kTransactionRetryDelayMs = 15;
-
-	std::string DescribeTransactionFailure(const TransactionContext& transaction)
+	// Snapshot and open handles before the transaction suspends any server thread.
+	bool VisitOtherThreads(auto&& visit)
 	{
-		auto suffix = [&]() -> std::string
-		{
-			std::string details;
-			if (transaction.attempts > 1)
-				details += ", attempts=" + std::to_string(transaction.attempts);
-
-			if (transaction.retried_threads != 0)
-				details += ", retried threads=" + std::to_string(transaction.retried_threads);
-
-			if (transaction.skipped_threads != 0)
-				details += ", skipped threads=" + std::to_string(transaction.skipped_threads);
-
-			if (transaction.open_invalid_parameter_skips != 0)
-				details += ", open err=87=" + std::to_string(transaction.open_invalid_parameter_skips);
-
-			if (transaction.open_invalid_handle_skips != 0)
-				details += ", open invalid handle=" + std::to_string(transaction.open_invalid_handle_skips);
-
-			if (transaction.open_access_denied_skips != 0)
-				details += ", open err=5=" + std::to_string(transaction.open_access_denied_skips);
-
-			if (transaction.update_invalid_parameter_skips != 0)
-				details += ", update err=87=" + std::to_string(transaction.update_invalid_parameter_skips);
-
-			if (transaction.update_invalid_handle_skips != 0)
-				details += ", update invalid handle=" + std::to_string(transaction.update_invalid_handle_skips);
-
-			if (transaction.update_access_denied_skips != 0)
-				details += ", update err=5=" + std::to_string(transaction.update_access_denied_skips);
-
-			if (transaction.terminating_thread_skips != 0)
-				details += ", terminating threads=" + std::to_string(transaction.terminating_thread_skips);
-
-			return details;
-		};
-
-		switch (transaction.failure_kind)
-		{
-			case TransactionFailureKind::None:
-				return "transaction failed" + suffix();
-			case TransactionFailureKind::Snapshot:
-				return "thread snapshot failed (err=" + std::to_string(transaction.failure_error) + ')' + suffix();
-			case TransactionFailureKind::Enumeration:
-				return "thread enumeration failed (err=" + std::to_string(transaction.failure_error) + ')' + suffix();
-			case TransactionFailureKind::OpenThread:
-				return "OpenThread failed for thread " + std::to_string(transaction.failure_thread_id) +
-					" (err=" + std::to_string(transaction.failure_error) + ')' + suffix();
-			case TransactionFailureKind::UpdateThread:
-				return "DetourUpdateThread failed for thread " + std::to_string(transaction.failure_thread_id) +
-					" (err=" + std::to_string(transaction.failure_error) + ')' + suffix();
-			case TransactionFailureKind::Operation:
-				return "detour operation failed" + suffix();
-			case TransactionFailureKind::Commit:
-				return "transaction commit failed (err=" + std::to_string(transaction.failure_error) + ')' + suffix();
-		}
-
-		return "transaction failed" + suffix();
-	}
-
-	bool IsIgnorableThreadError(const DWORD error)
-	{
-		return error == ERROR_INVALID_PARAMETER || error == ERROR_INVALID_HANDLE;
-	}
-
-	bool TryOpenThreadForTransaction(const DWORD threadId, HANDLE& hThread, TransactionContext& transaction)
-	{
-		for (int attempt = 0; attempt < kThreadUpdateRetryCount; ++attempt)
-		{
-			hThread = OpenThread(THREAD_SUSPEND_RESUME | THREAD_GET_CONTEXT | THREAD_SET_CONTEXT |
-				THREAD_QUERY_INFORMATION | THREAD_QUERY_LIMITED_INFORMATION,
-				FALSE, threadId);
-			if (hThread)
-			{
-				if (attempt != 0)
-					++transaction.retried_threads;
-
-				return true;
-			}
-
-			const DWORD openErr = GetLastError();
-			if (IsIgnorableThreadError(openErr))
-			{
-				++transaction.skipped_threads;
-				if (attempt != 0)
-					++transaction.retried_threads;
-
-				if (openErr == ERROR_INVALID_PARAMETER)
-					++transaction.open_invalid_parameter_skips;
-				else
-					++transaction.open_invalid_handle_skips;
-
-				return false;
-			}
-
-			if (openErr == ERROR_ACCESS_DENIED)
-			{
-				if (attempt + 1 < kThreadUpdateRetryCount)
-				{
-					Sleep(kThreadUpdateRetryDelayMs);
-					continue;
-				}
-
-				++transaction.retried_threads;
-				++transaction.skipped_threads;
-				++transaction.open_access_denied_skips;
-				return false;
-			}
-
-			transaction.failure_kind = TransactionFailureKind::OpenThread;
-			transaction.failure_thread_id = threadId;
-			transaction.failure_error = static_cast<LONG>(openErr);
+		const HANDLE raw_snapshot = CreateToolhelp32Snapshot(TH32CS_SNAPTHREAD, 0);
+		if (raw_snapshot == INVALID_HANDLE_VALUE)
 			return false;
-		}
+		const Handle snapshot(raw_snapshot, CloseHandle);
 
-		return false;
+		const auto process = GetCurrentProcessId();
+		const auto self = GetCurrentThreadId();
+		THREADENTRY32 entry{ sizeof(entry) };
+		if (!Thread32First(snapshot.get(), &entry))
+			return false;
+		do
+		{
+			if (entry.th32OwnerProcessID == process && entry.th32ThreadID != self && !visit(entry.th32ThreadID))
+				return false;
+		}
+		while (Thread32Next(snapshot.get(), &entry));
+		return GetLastError() == ERROR_NO_MORE_FILES;
 	}
 
-	bool TryUpdateThreadForTransaction(const DWORD threadId, HANDLE hThread, TransactionContext& transaction)
+	std::optional<std::vector<Thread>> OpenThreads()
 	{
-		for (int attempt = 0; attempt < kThreadUpdateRetryCount; ++attempt)
+		std::vector<Thread> threads;
+		if (!VisitOtherThreads([&](DWORD id)
 		{
-			const LONG updateErr = DetourUpdateThread(hThread);
-			if (updateErr == NO_ERROR)
-			{
-				if (attempt != 0)
-					++transaction.retried_threads;
-
-				return true;
-			}
-
-			if (IsIgnorableThreadError(static_cast<DWORD>(updateErr)))
-			{
-				++transaction.skipped_threads;
-				if (attempt != 0)
-					++transaction.retried_threads;
-
-				if (updateErr == ERROR_INVALID_PARAMETER)
-					++transaction.update_invalid_parameter_skips;
-				else
-					++transaction.update_invalid_handle_skips;
-
+			Handle handle(OpenThread(THREAD_SUSPEND_RESUME | THREAD_GET_CONTEXT | THREAD_SET_CONTEXT |
+				THREAD_QUERY_LIMITED_INFORMATION | SYNCHRONIZE, FALSE, id), CloseHandle);
+			if (!handle)
+				return GetLastError() == ERROR_INVALID_PARAMETER;
+			if (GetProcessIdOfThread(handle.get()) != GetCurrentProcessId())
 				return false;
-			}
+			threads.push_back({ id, std::move(handle) });
+			return true;
+		}))
+			return std::nullopt;
+		return threads;
+	}
 
-			if (updateErr == ERROR_ACCESS_DENIED)
+	bool EnlistThreads(const std::vector<Thread>& threads)
+	{
+		for (const auto& thread : threads)
+		{
+			if (WaitForSingleObject(thread.handle.get(), 0) == WAIT_OBJECT_0)
+				continue;
+			if (DetourUpdateThread(thread.handle.get()) != NO_ERROR)
+				return false;
+		}
+
+		// A still-running thread may have started another one before being suspended.
+		return VisitOtherThreads([&](DWORD id)
+		{
+			return std::any_of(threads.begin(), threads.end(), [&](const Thread& thread)
 			{
-				DWORD exitCode = STILL_ACTIVE;
-				if (GetExitCodeThread(hThread, &exitCode) && exitCode != STILL_ACTIVE)
-				{
-					++transaction.skipped_threads;
+				return thread.id == id && WaitForSingleObject(thread.handle.get(), 0) == WAIT_TIMEOUT;
+			});
+		});
+	}
 
-					if (attempt != 0)
-						++transaction.retried_threads;
+	struct AddressRange
+	{
+		std::uintptr_t begin;
+		std::size_t size;
 
-					++transaction.terminating_thread_skips;
+		bool Contains(std::uintptr_t address) const
+		{
+			return address >= begin && address - begin < size;
+		}
+	};
 
+	AddressRange ModuleRange(HMODULE module)
+	{
+		const auto base = reinterpret_cast<std::uintptr_t>(module);
+		const auto* dos = reinterpret_cast<const IMAGE_DOS_HEADER*>(base);
+		const auto* pe = reinterpret_cast<const IMAGE_NT_HEADERS*>(base + dos->e_lfanew);
+		return { base, pe->OptionalHeader.SizeOfImage };
+	}
+
+	AddressRange FunctionRange(LPVOID address)
+	{
+		const auto pc = reinterpret_cast<std::uintptr_t>(address);
+		DWORD64 image_base = 0;
+		const auto* entry = RtlLookupFunctionEntry(pc, &image_base, nullptr);
+		if (entry)
+			return { image_base + entry->BeginAddress, entry->EndAddress - entry->BeginAddress };
+		// A leaf may have no unwind record. Its containing region is a conservative bound.
+		MEMORY_BASIC_INFORMATION region{};
+		if (!VirtualQuery(address, &region, sizeof(region)))
+			return {};
+		return { reinterpret_cast<std::uintptr_t>(region.BaseAddress), region.RegionSize };
+	}
+
+	bool IsWatched(std::uintptr_t address, const std::vector<AddressRange>& ranges)
+	{
+		return std::any_of(ranges.begin(), ranges.end(), [&](const AddressRange& range) { return range.Contains(address); });
+	}
+
+	bool CurrentStackIsClear(const std::vector<AddressRange>& ranges)
+	{
+		void* frames[62];
+		for (ULONG skip = 0; skip < 4096;)
+		{
+			const auto count = RtlCaptureStackBackTrace(skip, static_cast<DWORD>(std::size(frames)), frames, nullptr);
+			for (USHORT i = 0; i < count; ++i)
+				if (IsWatched(reinterpret_cast<std::uintptr_t>(frames[i]), ranges))
 					return false;
-				}
+			if (count < std::size(frames))
+				return true;
+			skip += count;
+		}
+		return false;
+	}
 
-				if (attempt + 1 < kThreadUpdateRetryCount)
-				{
-					Sleep(kThreadUpdateRetryDelayMs);
-					continue;
-				}
+	bool SuspendedStacksAreClear(const std::vector<Thread>& threads, const std::vector<AddressRange>& ranges)
+	{
+		for (const auto& thread : threads)
+		{
+			if (WaitForSingleObject(thread.handle.get(), 0) == WAIT_OBJECT_0)
+				continue;
 
-				++transaction.retried_threads;
-				++transaction.skipped_threads;
-				++transaction.update_access_denied_skips;
+			CONTEXT context{};
+			context.ContextFlags = CONTEXT_CONTROL;
+			if (!GetThreadContext(thread.handle.get(), &context) || IsWatched(context.Rip, ranges))
 				return false;
-			}
 
-			transaction.failure_kind = TransactionFailureKind::UpdateThread;
-			transaction.failure_thread_id = threadId;
-			transaction.failure_error = updateErr;
-			return false;
-		}
+			// Include live return addresses even when a frame has no unwind metadata.
+			// A stale address can defer removal, which leaves the chain and DLL intact.
+			MEMORY_BASIC_INFORMATION stack{};
+			auto cursor = static_cast<std::uintptr_t>(context.Rsp);
+			if (!VirtualQuery(reinterpret_cast<void*>(cursor), &stack, sizeof(stack))
+				|| stack.State != MEM_COMMIT || (stack.Protect & (PAGE_GUARD | PAGE_NOACCESS)))
+				return false;
 
-		return false;
-	}
-
-	bool ShouldRetryTransaction(const TransactionContext& transaction, const LONG operationError)
-	{
-		if (transaction.failure_kind == TransactionFailureKind::Operation)
-			return operationError == ERROR_ACCESS_DENIED;
-
-		if (transaction.failure_kind == TransactionFailureKind::Commit)
-			return transaction.failure_error == ERROR_ACCESS_DENIED;
-
-		return false;
-	}
-
-	bool UpdateAllThreads(TransactionContext& transaction)
-	{
-		const DWORD selfId = GetCurrentThreadId();
-		HANDLE hSnap = CreateToolhelp32Snapshot(TH32CS_SNAPTHREAD, 0);
-		if (hSnap == INVALID_HANDLE_VALUE)
-		{
-			transaction.failure_kind = TransactionFailureKind::Snapshot;
-			transaction.failure_error = static_cast<LONG>(GetLastError());
-			Log::GetLog()->error("CreateToolhelp32Snapshot failed (err={})", transaction.failure_error);
-			return false;
-		}
-
-		THREADENTRY32 te{ sizeof(te) };
-		if (Thread32First(hSnap, &te))
-		{
+			const auto allocation = stack.AllocationBase;
 			do
 			{
-				if (te.th32OwnerProcessID != GetCurrentProcessId() || te.th32ThreadID == selfId)
-					continue;
-
-				HANDLE hThread = nullptr;
-				if (!TryOpenThreadForTransaction(te.th32ThreadID, hThread, transaction))
+				const auto end = reinterpret_cast<std::uintptr_t>(stack.BaseAddress) + stack.RegionSize;
+				while (cursor < end)
 				{
-					if (transaction.failure_kind != TransactionFailureKind::None)
-					{
-						CloseHandle(hSnap);
+					std::uintptr_t words[256];
+					const auto length = (std::min)(end - cursor, sizeof(words));
+					if (!ReadProcessMemory(GetCurrentProcess(), reinterpret_cast<void*>(cursor), words, length, nullptr))
 						return false;
-					}
-
-					continue;
+					for (std::size_t i = 0; i < length / sizeof(words[0]); ++i)
+						if (IsWatched(words[i], ranges))
+							return false;
+					cursor += length;
 				}
+				if (!VirtualQuery(reinterpret_cast<void*>(cursor), &stack, sizeof(stack)))
+					return false;
+			}
+			while (stack.AllocationBase == allocation && stack.State == MEM_COMMIT
+				&& !(stack.Protect & (PAGE_GUARD | PAGE_NOACCESS)));
 
-				transaction.handles.push_back(hThread);
-
-				if (!TryUpdateThreadForTransaction(te.th32ThreadID, hThread, transaction))
-				{
-					if (transaction.failure_kind != TransactionFailureKind::None)
-					{
-						CloseHandle(hSnap);
-						return false;
-					}
-
-					continue;
-				}
-			} while (Thread32Next(hSnap, &te));
+			if (stack.AllocationBase == allocation)
+				return false;
 		}
-		else
-		{
-			transaction.failure_kind = TransactionFailureKind::Enumeration;
-			transaction.failure_error = static_cast<LONG>(GetLastError());
-			Log::GetLog()->error("Thread32First failed (err={})", transaction.failure_error);
-			CloseHandle(hSnap);
-			return false;
-		}
-
-		CloseHandle(hSnap);
 		return true;
 	}
 
-	std::string ModuleName(HMODULE hModule)
+	bool CheckQuiescence(const std::vector<AddressRange>& ranges)
 	{
-		if (!hModule)
-			return "<unknown>";
-
-		char path[MAX_PATH]{};
-		if (!GetModuleFileNameA(hModule, path, MAX_PATH))
-			return "<unknown>";
-
-		const std::string full(path);
-		const auto slash = full.find_last_of("\\/");
-		std::string name = (slash != std::string::npos) ? full.substr(slash + 1) : full;
-
-		const auto dot = name.rfind('.');
-		if (dot != std::string::npos)
-			name.erase(dot);
-
-		return name;
-	}
-
-	bool RunTransaction(auto fn, TransactionContext& transaction, const bool* operationSucceeded = nullptr)
-	{
-		if (DetourTransactionBegin() != NO_ERROR)
-		{
-			Log::GetLog()->error("DetourTransactionBegin failed");
+		if (!CurrentStackIsClear(ranges))
 			return false;
-		}
-
-		if (!UpdateAllThreads(transaction))
-		{
-			DetourTransactionAbort();
+		const auto threads = OpenThreads();
+		if (!threads)
 			return false;
-		}
-
-		fn();
-
-		if (operationSucceeded && !*operationSucceeded)
-		{
-			transaction.failure_kind = TransactionFailureKind::Operation;
-			DetourTransactionAbort();
-			return false;
-		}
-
-		const LONG err = DetourTransactionCommit();
-		if (err != NO_ERROR)
-		{
-			transaction.failure_kind = TransactionFailureKind::Commit;
-			transaction.failure_error = err;
-			Log::GetLog()->error("DetourTransactionCommit failed (err={})", err);
-			DetourTransactionAbort();
-			return false;
-		}
-
-		return true;
+		const DetourTransaction transaction;
+		return transaction.Status() == NO_ERROR && EnlistThreads(*threads) && SuspendedStacksAreClear(*threads, ranges);
 	}
 }
 
@@ -396,306 +227,246 @@ namespace API
 	Hooks::Hooks()
 	{
 		DetourSetRetainRegions(TRUE);
-
-		extended_debug_ = AsaApi::Config::Value(AsaApi::Config::Settings(), "ExtendedDebug", false);
 	}
 
 	bool Hooks::SetHookInternal(const std::string& func_name, LPVOID detour, LPVOID* original)
 	{
-		HMODULE hOwner = nullptr;
-		GetModuleHandleExW(
-			GET_MODULE_HANDLE_EX_FLAG_FROM_ADDRESS |
-			GET_MODULE_HANDLE_EX_FLAG_UNCHANGED_REFCOUNT,
-			reinterpret_cast<LPCWSTR>(detour),
-			&hOwner);
+		HMODULE owner = nullptr;
+		if (!detour || !original || !GetModuleHandleExW(
+			GET_MODULE_HANDLE_EX_FLAG_FROM_ADDRESS | GET_MODULE_HANDLE_EX_FLAG_UNCHANGED_REFCOUNT,
+			reinterpret_cast<LPCWSTR>(detour), &owner))
+			return false;
 
-		return SetHookInternalImpl(func_name, detour, original, hOwner);
-	}
-
-	bool Hooks::SetHookInternalImpl(const std::string& func_name, LPVOID detour,
-		LPVOID* original, HMODULE hOwner)
-	{
-		LPVOID target = Offsets::Get().GetAddress(func_name);
-		if (target == nullptr)
+		HMODULE slot_owner = nullptr;
+		if (!GetModuleHandleExW(GET_MODULE_HANDLE_EX_FLAG_FROM_ADDRESS | GET_MODULE_HANDLE_EX_FLAG_UNCHANGED_REFCOUNT,
+			reinterpret_cast<LPCWSTR>(original), &slot_owner) || slot_owner != owner)
 		{
-			Log::GetLog()->error("[{}] {} does not exist", ModuleName(hOwner), func_name);
+			Log::GetLog()->error("The original hook slot for {} must belong to the detour's module", func_name);
 			return false;
 		}
 
-		std::unique_lock installLock(g_hookInstallMutex);
-		g_rebuildDone.wait(installLock, [&]
+		// Preserve the offset resolver's plugin-init diagnostics and configured missing-key policy.
+		const auto target = Offsets::Get().GetAddress(func_name);
+		if (!target)
+			return false;
+
+		MEMORY_BASIC_INFORMATION code{};
+		constexpr DWORD executable = PAGE_EXECUTE | PAGE_EXECUTE_READ | PAGE_EXECUTE_READWRITE | PAGE_EXECUTE_WRITECOPY;
+		if (!ModuleRange(GetModuleHandleW(nullptr)).Contains(reinterpret_cast<std::uintptr_t>(target))
+			|| !VirtualQuery(target, &code, sizeof(code)) || code.State != MEM_COMMIT
+			|| !(code.Protect & executable) || (code.Protect & PAGE_GUARD))
+		{
+			Log::GetLog()->error("Hook target {} is outside executable server code", func_name);
+			return false;
+		}
+
+		std::lock_guard lock(mutex_);
+		if (closing_modules_.contains(owner))
+			return false;
+		for (const auto& [address, chain] : targets_)
+		{
+			for (const auto& existing : chain)
 			{
-				return !rebuilding_.count(func_name);
-			});
-
-		return SetHookInternalImplNoWait(func_name, detour, original, hOwner);
-	}
-
-	bool Hooks::SetHookInternalImplNoWait(const std::string& func_name, LPVOID detour,
-		LPVOID* original, HMODULE hOwner)
-	{
-		auto& hook_vector = all_hooks_[func_name];
-		TransactionContext transaction;
-		LONG attachErr = NO_ERROR;
-		bool ok = false;
-
-		for (int attempt = 0; attempt < kTransactionRetryCount; ++attempt)
-		{
-			transaction.Reset();
-			transaction.attempts = static_cast<std::size_t>(attempt + 1);
-			*original = Offsets::Get().GetAddress(func_name);
-
-			bool attachSucceeded = true;
-			attachErr = NO_ERROR;
-
-			ok = RunTransaction([&]()
+				const bool same_detour = address == target && existing->detour == detour;
+				if (same_detour && existing->original == original)
+					return true;
+				if (same_detour || existing->original == original)
 				{
-					attachErr = DetourAttach(original, detour);
-					if (attachErr != NO_ERROR)
-						attachSucceeded = false;
-				}, transaction, &attachSucceeded);
-
-			if (ok || attempt + 1 >= kTransactionRetryCount || !ShouldRetryTransaction(transaction, attachErr))
-				break;
-
-			Sleep(kTransactionRetryDelayMs);
+					Log::GetLog()->error("Conflicting hook registration for {} (already registered for {})",
+						func_name, existing->name);
+					return false;
+				}
+			}
 		}
 
-		if (!ok)
+		auto hook = std::make_unique<Hook>(Hook{ func_name, detour, original, owner, target });
+		auto& chain = targets_[target];
+		chain.reserve(chain.size() + 1);
+		const auto threads = OpenThreads();
+		if (!threads)
 		{
-			if (attachErr != NO_ERROR)
-				Log::GetLog()->error("[{}] Hook failed for {} (chain depth: {}, DetourAttach err={}, {})", ModuleName(hOwner), func_name, hook_vector.size(), attachErr, DescribeTransactionFailure(transaction));
-			else
-				Log::GetLog()->error("[{}] Hook failed for {} (chain depth: {}, {})", ModuleName(hOwner), func_name, hook_vector.size(), DescribeTransactionFailure(transaction));
-
-			*original = nullptr;
+			if (chain.empty())
+				targets_.erase(target);
+			Log::GetLog()->error("Could not enumerate server threads for {}", func_name);
 			return false;
 		}
 
-		if (extended_debug_)
-			Log::GetLog()->info("[{}] Hook installed for {} (trampoline=0x{:X})", ModuleName(hOwner), func_name, reinterpret_cast<ULONG_PTR>(*original));
+		const auto install = [&]()
+		{
+			DetourTransaction transaction;
+			if (transaction.Status() != NO_ERROR)
+				return transaction.Status();
+			PDETOUR_TRAMPOLINE trampoline = nullptr;
+			const LONG result = DetourAttachEx(&hook->target, detour, &trampoline, nullptr, nullptr);
+			if (result != NO_ERROR)
+				return result;
+			if (!trampoline || !EnlistThreads(*threads))
+				return static_cast<LONG>(ERROR_BUSY);
 
-		hook_vector.push_back(std::make_shared<Hook>(Offsets::Get().GetAddress(func_name), detour, original, hOwner));
+			const LPVOID previous = *original;
+			// Detours' x64 trampoline code starts at the address returned by DetourAttachEx.
+			// Publish it before Detours resumes the threads that can reach the detour.
+			*original = trampoline;
+			const LONG committed = transaction.Commit();
+			if (committed != NO_ERROR)
+				*original = previous;
+			return committed;
+		};
+
+		const LONG result = install();
+		if (result != NO_ERROR)
+		{
+			if (chain.empty())
+				targets_.erase(target);
+			Log::GetLog()->error("Could not attach hook for {} (error {})", func_name, result);
+			return false;
+		}
+		chain.push_back(std::move(hook));
+		if (AsaApi::Config::Value(AsaApi::Config::Settings(), "ExtendedDebug", false))
+			Log::GetLog()->info("Installed hook for {} (chain depth {})", func_name, chain.size());
 		return true;
+	}
+
+	bool Hooks::Detach(const std::vector<Hook*>& hooks)
+	{
+		std::vector<AddressRange> watched;
+		for (const auto* hook : hooks)
+		{
+			watched.push_back(FunctionRange(hook->detour));
+			watched.push_back(FunctionRange(hook->target));
+		}
+		if (watched.empty())
+			return true;
+		if (std::any_of(watched.begin(), watched.end(), [](const AddressRange& range) { return range.size == 0; })
+			|| !CurrentStackIsClear(watched))
+			return false;
+
+		const auto threads = OpenThreads();
+		if (!threads)
+			return false;
+
+		DetourTransaction transaction;
+		if (transaction.Status() != NO_ERROR)
+			return false;
+
+		// Detours commits in reverse order. For each chain we queue older hooks first.
+		for (auto* hook : hooks)
+			if (DetourDetach(&hook->target, hook->detour) != NO_ERROR)
+				return false;
+		if (!EnlistThreads(*threads) || !SuspendedStacksAreClear(*threads, watched))
+			return false;
+		if (transaction.Commit() != NO_ERROR)
+			return false;
+
+		for (auto* hook : hooks)
+		{
+			*hook->original = nullptr;
+			hook->original = nullptr;
+		}
+		return true;
+	}
+
+	void Hooks::EraseDetached()
+	{
+		for (auto it = targets_.begin(); it != targets_.end();)
+		{
+			auto& chain = it->second;
+			while (!chain.empty() && !chain.back()->original)
+				chain.pop_back();
+			if (chain.empty())
+				it = targets_.erase(it);
+			else
+				++it;
+		}
 	}
 
 	bool Hooks::DisableHook(const std::string& func_name, LPVOID detour)
 	{
-		const LPVOID target = Offsets::Get().GetAddress(func_name);
-		if (target == nullptr)
-		{
-			Log::GetLog()->error("{} does not exist", func_name);
+		if (!Offsets::Get().HasOffset(func_name))
 			return false;
-		}
+		const auto target = Offsets::Get().GetAddress(func_name);
+		std::lock_guard lock(mutex_);
+		const auto it = targets_.find(target);
+		if (it == targets_.end() || it->second.empty() || it->second.back()->detour != detour)
+			return false;
 
-		const auto makeChainSnapshot = [](const std::vector<std::shared_ptr<Hook>>& vec) -> std::string
-			{
-				if (vec.empty())
-					return "0 hooks: <empty>";
-
-				std::string chain = std::to_string(vec.size()) + " hooks: ";
-				for (std::size_t i = 0; i < vec.size(); ++i)
-				{
-					char detour_address[24];
-					std::snprintf(detour_address, sizeof(detour_address), "0x%llX",
-						static_cast<unsigned long long>(reinterpret_cast<ULONG_PTR>(vec[i]->detour)));
-					chain += '[';
-					chain += ModuleName(vec[i]->hOwnerModule);
-					chain += '(';
-					chain += detour_address;
-					chain += ")]";
-					if (i + 1 < vec.size())
-						chain += " -> ";
-				}
-
-				return chain;
-			};
-
-		std::shared_ptr<Hook> removedHook;
-		std::vector<std::shared_ptr<Hook>> survivors;
-
-		{
-			std::unique_lock installLock(g_hookInstallMutex);
-
-			if (rebuilding_.count(func_name))
-			{
-				if (extended_debug_)
-					Log::GetLog()->warn("DisableHook called for {} while a rebuild is already in progress - ignoring to prevent chain corruption", func_name);
-
-				return false;
-			}
-
-			auto& hook_vector = all_hooks_[func_name];
-
-			const auto iter = std::find_if(hook_vector.begin(), hook_vector.end(),
-				[detour](const std::shared_ptr<Hook>& h) { return h->detour == detour; });
-
-			if (iter == hook_vector.end())
-				return false;
-
-			removedHook = *iter;
-
-			if (extended_debug_)
-				Log::GetLog()->info("[{}] DisableHook: removing hook for {} | chain before: {}", ModuleName(removedHook->hOwnerModule), func_name, makeChainSnapshot(hook_vector));
-
-			rebuilding_.insert(func_name);
-			TransactionContext transaction;
-			LONG detachErr = NO_ERROR;
-			bool ok = false;
-
-			for (int attempt = 0; attempt < kTransactionRetryCount; ++attempt)
-			{
-				transaction.Reset();
-				transaction.attempts = static_cast<std::size_t>(attempt + 1);
-
-				bool detachSucceeded = true;
-				detachErr = NO_ERROR;
-
-				ok = RunTransaction([&]()
-					{
-						for (const auto& h : hook_vector)
-						{
-							detachErr = DetourDetach(h->original, h->detour);
-							if (detachErr != NO_ERROR)
-							{
-								if (extended_debug_)
-									Log::GetLog()->warn("[{}] DetourDetach failed for {} (err={})", ModuleName(removedHook->hOwnerModule), func_name, detachErr);
-
-								detachSucceeded = false;
-								break;
-							}
-						}
-					}, transaction, &detachSucceeded);
-
-				if (ok || attempt + 1 >= kTransactionRetryCount || !ShouldRetryTransaction(transaction, detachErr))
-					break;
-
-				Sleep(kTransactionRetryDelayMs);
-			}
-
-			if (!ok)
-			{
-				Log::GetLog()->error("[{}] DisableHook transaction failed for {} ({})", ModuleName(removedHook->hOwnerModule), func_name, DescribeTransactionFailure(transaction));
-				rebuilding_.erase(func_name);
-				g_rebuildDone.notify_all();
-				return false;
-			}
-
-			for (const auto& h : hook_vector)
-			{
-				if (h != removedHook)
-					survivors.push_back(h);
-			}
-
-			hook_vector.clear();
-
-			if (removedHook->original)
-				*removedHook->original = nullptr;
-		}
-
-		std::size_t reinstalled = 0;
-		for (const auto& h : survivors)
-		{
-			if (SetHookInternalImplNoWait(func_name, h->detour, h->original, h->hOwnerModule))
-				++reinstalled;
-			else
-				Log::GetLog()->error("[{}] Failed to reinstall hook for {} during chain rebuild", ModuleName(h->hOwnerModule), func_name);
-		}
-
-		{
-			std::unique_lock installLock(g_hookInstallMutex);
-
-			if (reinstalled != survivors.size())
-				Log::GetLog()->error("DisableHook chain rebuild for {} is incomplete: expected {} survivors, reinstalled {}", func_name, survivors.size(), reinstalled);
-
-			if (extended_debug_)
-				Log::GetLog()->info("[{}] DisableHook: rebuild complete for {} | chain after: {}", ModuleName(removedHook->hOwnerModule), func_name, makeChainSnapshot(all_hooks_[func_name]));
-
-			rebuilding_.erase(func_name);
-		}
-
-		g_rebuildDone.notify_all();
-
+		const std::vector<Hook*> removal{ it->second.back().get() };
+		if (!Detach(removal))
+			return false;
+		EraseDetached();
+		if (AsaApi::Config::Value(AsaApi::Config::Settings(), "ExtendedDebug", false))
+			Log::GetLog()->info("Detached hook for {}", func_name);
 		return true;
 	}
 
-	void Hooks::DisableAllHooksFromModule(HMODULE hModule)
+	bool Hooks::BeginModuleUnload(HMODULE module, bool retain_on_failure)
 	{
-		if (!hModule) return;
+		std::lock_guard lock(mutex_);
+		const auto [closing, inserted] = closing_modules_.insert(module);
+		if (!inserted)
+			return false;
 
-		std::vector<std::pair<std::string, LPVOID>> toDisable;
+		try
 		{
-			std::lock_guard snapLock(g_hookInstallMutex);
-			for (const auto& [func_name, hook_vec] : all_hooks_)
+			std::vector<Hook*> removal;
+			bool blocked = false;
+			for (const auto& [address, chain] : targets_)
 			{
-				for (const auto& h : hook_vec)
+				bool found_owner = false;
+				for (const auto& hook : chain)
 				{
-					if (h->hOwnerModule == hModule)
-						toDisable.emplace_back(func_name, h->detour);
+					if (hook->owner == module)
+					{
+						found_owner = true;
+						removal.push_back(hook.get());
+					}
+					else if (found_owner)
+						blocked = true;
 				}
+			}
+			if (!blocked && CurrentStackIsClear({ ModuleRange(module) }) && Detach(removal))
+			{
+				EraseDetached();
+				return true;
 			}
 		}
-
-		const std::string modName = ModuleName(hModule);
-
-		for (const auto& [func_name, det] : toDisable)
+		catch (...)
 		{
-			if (extended_debug_)
-				Log::GetLog()->info("[{}] Auto-disabling hook for {} (module unloading)", modName, func_name);
-
-			for (int attempt = 0; attempt < kMaxRetries; ++attempt)
-			{
-				if (DisableHook(func_name, det))
-					break;
-
-				bool stillPresent = false;
-				{
-					std::unique_lock checkLock(g_hookInstallMutex);
-
-					const auto it = all_hooks_.find(func_name);
-					if (it != all_hooks_.end())
-					{
-						for (const auto& h : it->second)
-						{
-							if (h->detour == det)
-							{
-								stillPresent = true;
-								break;
-							}
-						}
-					}
-
-					if (!stillPresent)
-						break;
-
-					if (extended_debug_)
-						Log::GetLog()->warn("[{}] DisableAllHooksFromModule: hook for {} is mid-rebuild, waiting (attempt {}/{})", modName, func_name, attempt + 1, kMaxRetries);
-
-					g_rebuildDone.wait_for(checkLock, kRetryTimeout);
-				}
-			}
-
-			{
-				std::lock_guard checkLock(g_hookInstallMutex);
-				const auto it = all_hooks_.find(func_name);
-				if (it != all_hooks_.end())
-				{
-					for (const auto& h : it->second)
-					{
-						if (h->detour == det)
-						{
-							Log::GetLog()->error("[{}] FATAL: hook for {} could not be removed after {} retries ({}ms each). FreeLibrary will proceed with a dangling hook — expect a crash.",
-								modName, func_name, kMaxRetries, std::chrono::duration_cast<std::chrono::milliseconds>(kRetryTimeout).count());
-							break;
-						}
-					}
-				}
-			}
+			if (!retain_on_failure)
+				closing_modules_.erase(closing);
+			throw;
 		}
+		if (!retain_on_failure)
+			closing_modules_.erase(closing);
+		return false;
+	}
+
+	void Hooks::EndModuleUnload(HMODULE module)
+	{
+		std::lock_guard lock(mutex_);
+		closing_modules_.erase(module);
+	}
+
+	bool Hooks::IsModuleQuiescent(HMODULE module)
+	{
+		return CheckQuiescence({ ModuleRange(module) });
+	}
+
+	bool Hooks::DisableAll()
+	{
+		std::lock_guard lock(mutex_);
+		std::vector<Hook*> removal;
+		for (const auto& [address, chain] : targets_)
+			for (const auto& hook : chain)
+				removal.push_back(hook.get());
+		if (!Detach(removal))
+			return false;
+		targets_.clear();
+		return true;
 	}
 } // namespace API
 
 AsaApi::IHooks& AsaApi::GetHooks()
 {
-	return reinterpret_cast<IHooks&>(*API::game_api->GetHooks());
+	return *API::game_api->GetHooks();
 }

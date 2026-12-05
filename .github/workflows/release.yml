@@ -19,6 +19,7 @@ env:
   LOADER_TAG: v1.1.0
   PLUGINS_REPO: bushome/ASA-Plugins
   PLUGINS_REF: release
+  ASA_SDK_STEAM_BUILD_ID: "27074209"
   VCPKG_DEFAULT_BINARY_CACHE: ${{ github.workspace }}\vcpkg-cache
 
 jobs:
@@ -67,7 +68,11 @@ jobs:
       - uses: microsoft/setup-msbuild@v3
 
       - name: Build AsaApi
-        run: msbuild AsaApi/AsaApi.sln /m /p:Configuration=Release /p:Platform=x64
+        run: msbuild AsaApi/AsaApi.sln /m /p:Configuration=Release /p:Platform=x64 /p:AsaApiExpectedSteamBuildId=$env:ASA_SDK_STEAM_BUILD_ID
+
+      - name: Verify AsaApi exports
+        run: |
+          & AsaApi/packaging/Verify-AsaApiExports.ps1 -Dll AsaApi/x64/Release/AsaApi.dll
 
       - name: Build Permissions
         run: msbuild plugins/Permissions/Permissions.sln /m /p:Configuration=Ark /p:Platform=x64

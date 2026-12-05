@@ -46,6 +46,7 @@ namespace API
 		static void SetServerID(RCONClientConnection* /*rcon_connection*/, RCONPacket* /*rcon_packet*/,
 			UWorld* /*unused*/);
 
+		std::unique_ptr<void, decltype(&RemoveDllDirectory)> dll_directory_{ nullptr, RemoveDllDirectory };
 		std::unique_ptr<AsaApi::ICommands> commands_;
 		std::unique_ptr<AsaApi::IHooks> hooks_;
 		std::unique_ptr<AsaApi::IApiUtils> api_utils_;

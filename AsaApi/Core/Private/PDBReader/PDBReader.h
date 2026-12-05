@@ -24,7 +24,7 @@ namespace API
 			const std::unordered_set<std::string> filter_set);
 
 	private:
-		static void LoadDataFromPdb(const std::wstring& path,
+		static void LoadDataFromPdb(HMODULE h_module, const std::wstring& path,
 			IDiaDataSource** dia_source,
 			IDiaSession** session,
 			IDiaSymbol** symbol);
@@ -38,7 +38,6 @@ namespace API
 		bool FilterSymbols(const std::string input);
 		static std::string GetSymbolNameString(IDiaSymbol* symbol);
 		static uint32_t GetSymbolId(IDiaSymbol* symbol);
-		static void Cleanup(IDiaSymbol* symbol, IDiaSession* session, IDiaDataSource* source);
 
 		static std::string GetFunctionSymbolParams(IDiaSymbol* symbol);
 

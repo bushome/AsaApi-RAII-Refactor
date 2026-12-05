@@ -14,7 +14,7 @@ namespace AsaApi
 		* \brief Hooks a function. Hooks are called in the reverse order.
 		* \param func_name Function full name
 		* \param detour A pointer to the detour function, which will override the target function
-		* \param original A pointer to the trampoline function, which will be used to call the original target function
+		* \param original A pointer to the trampoline function, which will be used to call the original target function. Keep this slot in writable module storage and do not cache copies past removal
 		* \return true if success, false otherwise
 		*/
 		template <typename T>
@@ -27,7 +27,7 @@ namespace AsaApi
 		 * \brief Removes a hook from a function
 		 * \param func_name Function full name
 		 * \param detour A pointer to the detour function
-		 * \return true if success, false otherwise
+		 * \return true if success, false if the hook is missing, active, or covered by another detour
 		 */
 		virtual bool DisableHook(const std::string& func_name, LPVOID detour) = 0;
 

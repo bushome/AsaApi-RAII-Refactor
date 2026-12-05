@@ -1,5 +1,7 @@
 #pragma once
 
+#include "BuildIdentity.h"
+
 struct UWaveWorksComponent;
 struct UWeaponAttackData;
 struct UWidget;

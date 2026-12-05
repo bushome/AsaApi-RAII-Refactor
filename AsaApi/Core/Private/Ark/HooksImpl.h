@@ -9,7 +9,7 @@
 
 namespace AsaApi
 {
-	void InitHooks();
+	bool InitHooks();
 
 	std::uint32_t GenerateServerId();
 } // namespace AsaApi

@@ -1,6 +1,8 @@
 #include "PDBReader.h"
 
 #include <fstream>
+#include <memory>
+#include <type_traits>
 
 #include <Logger/Logger.h>
 #include <Tools.h>
@@ -22,6 +24,9 @@ namespace API
 		{
 		}
 
+		ScopedDiaType(const ScopedDiaType&) = delete;
+		ScopedDiaType& operator=(const ScopedDiaType&) = delete;
+
 		~ScopedDiaType()
 		{
 			if (_sym != nullptr)
@@ -32,7 +37,6 @@ namespace API
 		T** operator&() { return ref(); }
 		T* operator->() { return _sym; }
 		operator T* () { return _sym; }
-		void Attach(T* sym) { _sym = sym; }
 
 	private:
 		T* _sym;
@@ -57,13 +61,28 @@ namespace API
 		if (!f.good())
 			throw std::runtime_error("Failed to open pdb file");
 
-		IDiaDataSource* data_source;
-		IDiaSession* dia_session;
-		IDiaSymbol* symbol;
+		const HRESULT apartment = CoInitializeEx(nullptr, COINIT_MULTITHREADED);
+		if (FAILED(apartment) && apartment != RPC_E_CHANGED_MODE)
+			throw std::runtime_error("Could not initialize COM for the DIA reader");
+		struct ComScope
+		{
+			bool initialized;
+			~ComScope() { if (initialized) CoUninitialize(); }
+		} com{ SUCCEEDED(apartment) };
+
+		const std::string lib_path = Tools::GetCurrentDir() + "\\msdia140.dll";
+		const std::unique_ptr<std::remove_pointer_t<HMODULE>, decltype(&FreeLibrary)>
+			module(LoadLibraryA(lib_path.c_str()), FreeLibrary);
+		if (!module)
+			throw std::runtime_error("Failed to load msdia140.dll. Error code - " + std::to_string(GetLastError()));
+
+		CComPtr<IDiaDataSource> data_source;
+		CComPtr<IDiaSession> dia_session;
+		CComPtr<IDiaSymbol> symbol;
 
 		try
 		{
-			LoadDataFromPdb(path, &data_source, &dia_session, &symbol);
+			LoadDataFromPdb(module.get(), path, data_source.ref(), dia_session.ref(), symbol.ref());
 		}
 		catch (const std::runtime_error&)
 		{
@@ -80,25 +99,14 @@ namespace API
 		Log::GetLog()->info("Dumping globals..");
 		DumpGlobalVariables(symbol);
 
-		Cleanup(symbol, dia_session, data_source);
-
 		Log::GetLog()->info("Successfully read information from PDB\n");
 	}
 
-	void PdbReader::LoadDataFromPdb(const std::wstring& path,
+	void PdbReader::LoadDataFromPdb(HMODULE h_module, const std::wstring& path,
 		IDiaDataSource** dia_source,
 		IDiaSession** session,
 		IDiaSymbol** symbol)
 	{
-		const std::string current_dir = Tools::GetCurrentDir();
-
-		const std::string lib_path = current_dir + "\\msdia140.dll";
-		const HMODULE h_module = LoadLibraryA(lib_path.c_str());
-		if (h_module == nullptr)
-		{
-			throw std::runtime_error("Failed to load msdia140.dll. Error code - " + std::to_string(GetLastError()));
-		}
-
 		const auto dll_get_class_object =
 			reinterpret_cast<HRESULT(WINAPI*)(REFCLSID, REFIID, LPVOID)>(
 				reinterpret_cast<void*>(GetProcAddress(h_module, "DllGetClassObject")));
@@ -107,8 +115,8 @@ namespace API
 			throw std::runtime_error("Can't find DllGetClassObject. Error code - " + std::to_string(GetLastError()));
 		}
 
-		IClassFactory* class_factory;
-		HRESULT hr = dll_get_class_object(__uuidof(DiaSource), IID_IClassFactory, &class_factory);
+		CComPtr<IClassFactory> class_factory;
+		HRESULT hr = dll_get_class_object(__uuidof(DiaSource), IID_IClassFactory, class_factory.ref());
 		if (FAILED(hr))
 		{
 			throw std::runtime_error("DllGetClassObject has failed. Error code - " + std::to_string(GetLastError()));
@@ -118,14 +126,12 @@ namespace API
 			reinterpret_cast<void**>(dia_source));
 		if (FAILED(hr))
 		{
-			class_factory->Release();
 			throw std::runtime_error("CreateInstance has failed. Error code - " + std::to_string(GetLastError()));
 		}
 
 		hr = (*dia_source)->loadDataFromPdb(path.c_str());
 		if (FAILED(hr))
 		{
-			class_factory->Release();
 			throw std::runtime_error("loadDataFromPdb has failed. HRESULT - " + std::to_string(hr));
 		}
 
@@ -134,7 +140,6 @@ namespace API
 		hr = (*dia_source)->openSession(session);
 		if (FAILED(hr))
 		{
-			class_factory->Release();
 			throw std::runtime_error("openSession has failed. HRESULT - " + std::to_string(hr));
 		}
 
@@ -143,11 +148,9 @@ namespace API
 		hr = (*session)->get_globalScope(symbol);
 		if (hr != S_OK)
 		{
-			class_factory->Release();
 			throw std::runtime_error("get_globalScope has failed. HRESULT - " + std::to_string(hr));
 		}
 
-		class_factory->Release();
 	}
 
 	void PdbReader::DumpStructs(IDiaSymbol* g_symbol)
@@ -393,17 +396,6 @@ namespace API
 		return id;
 	}
 
-	void PdbReader::Cleanup(IDiaSymbol* symbol, IDiaSession* session, IDiaDataSource* source)
-	{
-		if (symbol != nullptr)
-			symbol->Release();
-		if (session != nullptr)
-			session->Release();
-		if (source != nullptr)
-			source->Release();
-
-		CoUninitialize();
-	}
 
 	std::string PdbReader::GetSymbolName(IDiaSymbol* symbol)
 	{

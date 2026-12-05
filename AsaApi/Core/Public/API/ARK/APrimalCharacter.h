@@ -581,6 +581,7 @@ struct APrimalCharacter : ACharacter
 	// Functions
 
 	bool IsBeingDestroyed() { return NativeCall<bool>(this, ASAAPI_CACHED_FUNCTION("APrimalCharacter.IsBeingDestroyed()")); }
+	// The native entry returns USkeletalMeshComponent*; the SDK declares a single inheritance chain through USkinnedMeshComponent to UMeshComponent.
 	UMeshComponent* GetSkeletalMeshComponent() { return reinterpret_cast<UMeshComponent*>(NativeCall<USkeletalMeshComponent*>(this, ASAAPI_CACHED_FUNCTION("APrimalCharacter.GetSkeletalMeshComponent()"))); }
 	ENetRole GetRole() { return NativeCall<ENetRole>(this, ASAAPI_CACHED_FUNCTION("APrimalCharacter.GetRole()")); }
 	bool IsReadyForDynamicBasing() { return NativeCall<bool>(this, ASAAPI_CACHED_FUNCTION("APrimalCharacter.IsReadyForDynamicBasing()")); }

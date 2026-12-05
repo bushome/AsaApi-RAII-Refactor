@@ -1,4 +1,5 @@
 #include "PluginManager.h"
+#include "API/BuildIdentity.h"
 
 #include <filesystem>
 #include <fstream>
@@ -16,6 +17,38 @@
 #include "Requests.h"
 #include "../ApiConfig.h"
 
+namespace
+{
+	bool UnmapPlugin(HMODULE module)
+	{
+		API::EssentialPlugins::LibraryLoadGuard library_guard;
+		if (!FreeLibrary(module))
+			return false;
+
+		HMODULE remaining = nullptr;
+		return !GetModuleHandleExW(GET_MODULE_HANDLE_EX_FLAG_FROM_ADDRESS | GET_MODULE_HANDLE_EX_FLAG_UNCHANGED_REFCOUNT,
+			reinterpret_cast<LPCWSTR>(module), &remaining);
+	}
+
+	class PluginTransition
+	{
+	public:
+		explicit PluginTransition(bool& active) : active_(active)
+		{
+			if (active_)
+				throw std::runtime_error("A plugin load or unload is already in progress");
+			active_ = true;
+		}
+
+		~PluginTransition() { active_ = false; }
+		PluginTransition(const PluginTransition&) = delete;
+		PluginTransition& operator=(const PluginTransition&) = delete;
+
+	private:
+		bool& active_;
+	};
+}
+
 namespace API
 {
 	PluginManager& PluginManager::Get()
@@ -26,6 +59,7 @@ namespace API
 
 	void PluginManager::LoadAllPlugins()
 	{
+		game_thread_.store(GetCurrentThreadId());
 		namespace fs = std::filesystem;
 
 		const std::string dir_path = Tools::GetCurrentDir() + "/" + game_api->GetApiName() + "/Plugins";
@@ -61,7 +95,7 @@ namespace API
 
 				std::stringstream stream;
 
-				std::shared_ptr<Plugin>& plugin = LoadPlugin(filename);
+				auto plugin = LoadPlugin(filename);
 
 				stream << "Loaded plugin " << (plugin->full_name.empty() ? plugin->name : plugin->full_name) << " V" <<
 					plugin->version << " (" << plugin->description << ")";
@@ -91,37 +125,36 @@ namespace API
 		Log::GetLog()->info("Loaded all plugins\n");
 	}
 
-	std::shared_ptr<Plugin>& PluginManager::LoadPlugin(const std::string& plugin_name) noexcept(false)
+	std::shared_ptr<Plugin> PluginManager::LoadPlugin(const std::string& plugin_name)
 	{
-		namespace fs = std::filesystem;
+		RequireGameThread();
+		const PluginTransition transition(transition_active_);
 
+		namespace fs = std::filesystem;
 		const std::string dir_path = Tools::GetCurrentDir() + "/" + game_api->GetApiName() + "/Plugins/" + plugin_name;
 		const std::string full_dll_path = dir_path + "/" + plugin_name + ".dll";
-
 		if (!fs::exists(full_dll_path))
-		{
 			throw std::runtime_error("Plugin " + plugin_name + " does not exist");
-		}
-
 		if (IsPluginLoaded(plugin_name))
-		{
 			throw std::runtime_error("Plugin " + plugin_name + " was already loaded");
-		}
+		if (retained_plugins_.contains(plugin_name))
+			throw std::runtime_error("Plugin " + plugin_name + " is still mapped. Restart the server to load it again.");
 
-		// LoadLibrary would hand back the copy still in memory without running it again
-		if (retained_plugins_.count(plugin_name) != 0)
-		{
-			throw std::runtime_error("Plugin " + plugin_name + " is still in memory from an earlier unload (an async timer "
-				"callback hadn't finished). Restart the server to load it again.");
-		}
-
-		auto plugin_info = ReadPluginInfo(plugin_name);
-
-		// Check version
+		const auto plugin_info = ReadPluginInfo(plugin_name);
+		const auto required_abi = plugin_info["ApiAbiGeneration"].get<unsigned int>();
+		if (required_abi != 0 && required_abi != ASAAPI_PLUGIN_ABI_GENERATION)
+			throw std::runtime_error("Plugin " + plugin_name + " requires AsaApi ABI generation " + std::to_string(required_abi)
+				+ "; this API provides " + std::to_string(ASAAPI_PLUGIN_ABI_GENERATION));
 		const auto required_version = static_cast<float>(plugin_info["MinApiVersion"]);
-		if (required_version != .0f && game_api->GetVersion() < required_version)
+		if (required_version != 0.0f && game_api->GetVersion() < required_version)
+			throw std::runtime_error("Plugin " + plugin_name + " requires a newer API version");
+
+		auto plugin = std::make_shared<Plugin>(nullptr, plugin_name, plugin_info["FullName"],
+			plugin_info["Description"], plugin_info["Version"], plugin_info["MinApiVersion"],
+			plugin_info["Dependencies"], plugin_info["PreventUnloading"]);
 		{
-			throw std::runtime_error("Plugin " + plugin_name + " requires newer API version!");
+			std::lock_guard lock(plugins_mutex_);
+			loaded_plugins_.reserve(loaded_plugins_.size() + 1);
 		}
 
 		if (!dll_search_initialized_)
@@ -130,139 +163,186 @@ namespace API
 			dll_search_initialized_ = true;
 		}
 
+		const std::wstring wfull(full_dll_path.begin(), full_dll_path.end());
+		const std::wstring wdir(dir_path.begin(), dir_path.end());
+		DllDirectory directory(AddDllDirectory(wdir.c_str()), RemoveDllDirectory);
+		if (!directory)
+			Log::GetLog()->warn("AddDllDirectory failed for '{}' (error {})", dir_path, GetLastError());
+		dll_dir_cookies_.try_emplace(plugin_name, std::move(directory));
+
+		try
 		{
-			std::wstring wdir(dir_path.begin(), dir_path.end());
-			DLL_DIRECTORY_COOKIE cookie = AddDllDirectory(wdir.c_str());
-			if (cookie)
+			// Allocate the retention record before running any plugin code.
+			retained_plugins_.insert(plugin_name);
 			{
-				dll_dir_cookies_[plugin_name] = cookie;
+				EssentialPlugins::LibraryLoadGuard library_guard;
+				plugin->h_module = LoadLibraryExW(wfull.c_str(), nullptr,
+					LOAD_LIBRARY_SEARCH_DEFAULT_DIRS | LOAD_LIBRARY_SEARCH_USER_DIRS);
 			}
-			else
+			if (!plugin->h_module)
 			{
-				Log::GetLog()->warn("AddDllDirectory failed for '{}' (error {})", dir_path, GetLastError());
-			}
-		}
-
-		std::wstring wfull(full_dll_path.begin(), full_dll_path.end());
-		HINSTANCE h_module = nullptr;
-		{
-			EssentialPlugins::LibraryLoadGuard library_guard;
-			h_module = LoadLibraryExW(wfull.c_str(), nullptr, LOAD_LIBRARY_SEARCH_DEFAULT_DIRS | LOAD_LIBRARY_SEARCH_USER_DIRS);
-		}
-		if (h_module == nullptr)
-		{
-			const DWORD error_code = GetLastError();
-			ReleaseDllDirectory(plugin_name);
-			throw std::runtime_error(
-				"Failed to load plugin - " + plugin_name + "\nError code: " + std::to_string(error_code));
-		}
-
-		// Calls Plugin_Init (if found) after loading DLL
-		// Note: DllMain callbacks during LoadLibrary is load-locked so we cannot do things like WaitForMultipleObjects on threads
-		// Note: the pointer type must keep C++ linkage, an extern "C" type would let /EHc assume it cannot throw and elide the catch below
-		using pfnPluginInit = void(__fastcall*)();
-		// Through void* to say the conversion from FARPROC is intended (C4191)
-		const auto pfn_init = reinterpret_cast<pfnPluginInit>(reinterpret_cast<void*>(GetProcAddress(h_module, "Plugin_Init")));
-		if (pfn_init != nullptr)
-		{
-			EssentialPlugins::PluginLoadGuard load_guard(plugin_name);
-
-			bool init_threw = false;
-			std::string init_error;
-
-			try
-			{
-				pfn_init();
-			}
-			catch (const std::exception& error)
-			{
-				// error.what() can point into the plugin image, copy it before FreeLibrary
-				init_threw = true;
-				init_error = error.what();
-			}
-			catch (...)
-			{
-				init_threw = true;
+				const DWORD error = GetLastError();
+				throw std::runtime_error("Failed to load plugin - " + plugin_name + " (Windows error " + std::to_string(error) + ")");
 			}
 
-			const auto failure = load_guard.TakeFailure();
-			if (init_threw || !failure.symbol.empty())
+			// Keep C++ linkage so MSVC preserves the exception handlers around Plugin_Init.
+			using EntryPoint = void(__fastcall*)();
+			auto init = reinterpret_cast<EntryPoint>(reinterpret_cast<void*>(GetProcAddress(plugin->h_module, "Plugin_Init")));
+			if (init)
 			{
-				EvictFailedPlugin(h_module, plugin_name, full_dll_path);
+				EssentialPlugins::PluginLoadGuard load_guard(plugin_name);
+				bool init_threw = false;
+				std::string init_error;
+				try
+				{
+					init();
+				}
+				catch (const std::exception& error)
+				{
+					init_threw = true;
+					init_error = error.what();
+				}
+				catch (...)
+				{
+					init_threw = true;
+				}
 
+				const auto failure = load_guard.TakeFailure();
 				if (!failure.symbol.empty())
 				{
 					const std::string message = "Skipped plugin " + plugin_name + " - missing "
 						+ EssentialPlugins::SymbolKindName(failure.kind) + " '" + failure.symbol + "' (not in EssentialPlugins)";
 					EssentialPlugins::SendWebhookMessage(message);
-
 					throw std::runtime_error(message);
 				}
-
-				if (!init_error.empty())
-					throw std::runtime_error("Plugin " + plugin_name + " failed in Plugin_Init - " + init_error);
-
-				throw std::runtime_error("Plugin " + plugin_name + " failed in Plugin_Init");
+				if (init_threw)
+					throw std::runtime_error("Plugin " + plugin_name + " failed in Plugin_Init"
+						+ (init_error.empty() ? std::string{} : " - " + init_error));
 			}
+
+			EssentialPlugins::ClearCrashMarker(dir_path);
+			{
+				std::lock_guard lock(plugins_mutex_);
+				loaded_plugins_.push_back(plugin);
+			}
+			retained_plugins_.erase(plugin_name);
+			return plugin;
 		}
-
-		EssentialPlugins::ClearCrashMarker(dir_path);
-
-		return loaded_plugins_.emplace_back(std::make_shared<Plugin>(h_module, plugin_name, plugin_info["FullName"],
-			plugin_info["Description"], plugin_info["Version"],
-			plugin_info["MinApiVersion"],
-			plugin_info["Dependencies"],
-			plugin_info.value("PreventUnloading", false)));
+		catch (...)
+		{
+			if (plugin->h_module)
+			{
+				try
+				{
+					EvictFailedPlugin(plugin->h_module, plugin_name, full_dll_path);
+				}
+				catch (...)
+				{
+					Log::GetLog()->error("Failed to clean up '{}'; its DLL will stay mapped until restart", plugin_name);
+				}
+			}
+			else
+			{
+				retained_plugins_.erase(plugin_name);
+				ReleaseDllDirectory(plugin_name);
+			}
+			throw;
+		}
 	}
 
-	void PluginManager::UnloadPlugin(const std::string& plugin_name) noexcept(false)
+	void PluginManager::UnloadPlugin(const std::string& plugin_name)
 	{
-		namespace fs = std::filesystem;
-
+		RequireGameThread();
+		const PluginTransition transition(transition_active_);
 		const auto iter = FindPlugin(plugin_name);
 		if (iter == loaded_plugins_.end())
-		{
 			throw std::runtime_error("Plugin " + plugin_name + " is not loaded");
-		}
 
-		if ((*iter)->prevent_unloading)
-		{
+		const auto plugin = *iter;
+		if (plugin->prevent_unloading)
 			throw std::runtime_error("unloading is disabled (PreventUnloading=true)");
-		}
-
-		const std::string dir_path = Tools::GetCurrentDir() + "/" + game_api->GetApiName() + "/Plugins/" + plugin_name;
-		const std::string full_dll_path = dir_path + "/" + plugin_name + ".dll";
-
-		if (!fs::exists(full_dll_path.c_str()))
-		{
+		const std::string path = Tools::GetCurrentDir() + "/" + game_api->GetApiName()
+			+ "/Plugins/" + plugin_name + "/" + plugin_name + ".dll";
+		if (!std::filesystem::exists(path))
 			throw std::runtime_error("Plugin " + plugin_name + " does not exist");
+
+		auto& hooks = static_cast<Hooks&>(*game_api->GetHooks());
+		retained_plugins_.insert(plugin_name);
+		bool hooks_removed = false;
+		try
+		{
+			hooks_removed = hooks.BeginModuleUnload(plugin->h_module);
+		}
+		catch (...)
+		{
+			retained_plugins_.erase(plugin_name);
+			throw;
+		}
+		if (!hooks_removed)
+		{
+			retained_plugins_.erase(plugin_name);
+			throw std::runtime_error("Plugin " + plugin_name
+				+ " is still active or its hooks are covered by another plugin. Retry when idle or restart the server.");
 		}
 
-		// Calls Plugin_Unload (if found) just before unloading DLL to let DLL gracefully clean up
-		// Note: DllMain callbacks during FreeLibrary is load-locked so we cannot do things like WaitForMultipleObjects on threads
-		using pfnPluginUnload = void(__fastcall*)();
-		const auto pfn_unload = reinterpret_cast<pfnPluginUnload>(reinterpret_cast<void*>(GetProcAddress((*iter)->h_module, "Plugin_Unload")));
-		if (pfn_unload != nullptr)
+		try
 		{
-			pfn_unload();
-		}
-
-		CleanupModuleArtifacts((*iter)->h_module, full_dll_path);
-
-		if (WaitForAsyncTimers(plugin_name, full_dll_path))
-		{
-			EssentialPlugins::LibraryLoadGuard library_guard;
-			if (!FreeLibrary((*iter)->h_module))
+			using EntryPoint = void(__fastcall*)();
+			const auto unload = reinterpret_cast<EntryPoint>(reinterpret_cast<void*>(GetProcAddress(plugin->h_module, "Plugin_Unload")));
+			try
 			{
-				throw std::runtime_error(
-					"Failed to unload plugin - " + plugin_name + "\nError code: " + std::to_string(GetLastError()));
+				if (unload)
+					unload();
 			}
+			catch (const std::exception& error)
+			{
+				// Keep the module mapped and preserve only the host-owned error text.
+				throw std::runtime_error(std::string("Plugin_Unload failed: ") + error.what());
+			}
+			catch (...)
+			{
+				throw std::runtime_error("Plugin_Unload failed");
+			}
+
+			CleanupModuleArtifacts(plugin->h_module, path);
+			if (!WaitForAsyncTimers(plugin_name, path) || !hooks.IsModuleQuiescent(plugin->h_module))
+				throw std::runtime_error("Plugin " + plugin_name + " still has executing code");
+			if (!UnmapPlugin(plugin->h_module))
+				throw std::runtime_error("Failed to unmap plugin " + plugin_name);
+			hooks.EndModuleUnload(plugin->h_module);
+			retained_plugins_.erase(plugin_name);
+			ReleaseDllDirectory(plugin_name);
+		}
+		catch (...)
+		{
+			// Cleanup is idempotent and must still be attempted if Plugin_Unload threw.
+			try
+			{
+				CleanupModuleArtifacts(plugin->h_module, path);
+			}
+			catch (...)
+			{
+				Log::GetLog()->error("Could not finish callback cleanup for '{}'", plugin_name);
+			}
+			{
+				std::lock_guard lock(plugins_mutex_);
+				loaded_plugins_.erase(iter);
+			}
+			prevent_unload_warned_plugins_.erase(plugin_name);
+			throw std::runtime_error("Plugin " + plugin_name + " was taken out of service but its DLL stays mapped until restart");
 		}
 
-		ReleaseDllDirectory(plugin_name);
-
-		loaded_plugins_.erase(remove(loaded_plugins_.begin(), loaded_plugins_.end(), *iter), loaded_plugins_.end());
+		{
+			std::lock_guard lock(plugins_mutex_);
+			loaded_plugins_.erase(iter);
+		}
 		prevent_unload_warned_plugins_.erase(plugin_name);
+	}
+
+	void PluginManager::RequireGameThread() const
+	{
+		if (game_thread_.load() != GetCurrentThreadId())
+			throw std::runtime_error("Plugin load and unload must run on the game thread");
 	}
 
 	void PluginManager::CleanupModuleArtifacts(HINSTANCE h_module, const std::string& full_dll_path)
@@ -276,22 +356,27 @@ namespace API
 
 		dynamic_cast<AsaApi::Commands&>(*API::game_api->GetCommands()).RemoveAllCommandsFromModule(h_module);
 
-		// Remove all hooks registered by this plugin before freeing its memory,
-		// so no live hook target points into the unloaded DLL image.
-		dynamic_cast<API::Hooks&>(*API::game_api->GetHooks()).DisableAllHooksFromModule(h_module);
 	}
 
 	void PluginManager::EvictFailedPlugin(HINSTANCE h_module, const std::string& plugin_name, const std::string& full_dll_path)
 	{
+		auto& hooks = static_cast<Hooks&>(*game_api->GetHooks());
+		const bool hooks_removed = hooks.BeginModuleUnload(h_module, true);
 		CleanupModuleArtifacts(h_module, full_dll_path);
 
-		if (WaitForAsyncTimers(plugin_name, full_dll_path))
+		if (!hooks_removed || !WaitForAsyncTimers(plugin_name, full_dll_path) || !hooks.IsModuleQuiescent(h_module))
 		{
-			EssentialPlugins::LibraryLoadGuard library_guard;
-			if (!FreeLibrary(h_module))
-				Log::GetLog()->warn("Failed to unload plugin - {}\nError code: {}", plugin_name, GetLastError());
+			Log::GetLog()->error("Failed plugin '{}' could not be safely unmapped; restart to clear it", plugin_name);
+			return;
 		}
 
+		if (!UnmapPlugin(h_module))
+		{
+			Log::GetLog()->error("Could not unmap failed plugin '{}'; restart to clear it", plugin_name);
+			return;
+		}
+		hooks.EndModuleUnload(h_module);
+		retained_plugins_.erase(plugin_name);
 		ReleaseDllDirectory(plugin_name);
 	}
 
@@ -309,24 +394,18 @@ namespace API
 		Log::GetLog()->warn("Plugin {}: an async timer callback was still running {} seconds after unload. The plugin "
 			"is unloaded but its DLL stays in memory until the server restarts, so it can't be loaded or updated until then.",
 			plugin_name, async_timer_unload_wait.count());
-		retained_plugins_.insert(plugin_name);
 		return false;
 	}
 
 	void PluginManager::ReleaseDllDirectory(const std::string& plugin_name)
 	{
-		const auto cookieIt = dll_dir_cookies_.find(plugin_name);
-		if (cookieIt != dll_dir_cookies_.end())
-		{
-			RemoveDllDirectory(cookieIt->second);
-			dll_dir_cookies_.erase(cookieIt);
-		}
+		dll_dir_cookies_.erase(plugin_name);
 	}
 
 	nlohmann::json PluginManager::ReadPluginInfo(const std::string& plugin_name)
 	{
-		nlohmann::json plugin_info_result({});
-		nlohmann::json plugin_info({});
+		nlohmann::json plugin_info_result = nlohmann::json::object();
+		nlohmann::json plugin_info = nlohmann::json::object();
 
 		const std::string dir_path = Tools::GetCurrentDir() + "/" + game_api->GetApiName() + "/Plugins/" + plugin_name;
 		const std::string config_path = dir_path + "/PluginInfo.json";
@@ -344,6 +423,7 @@ namespace API
 			plugin_info_result["Description"] = plugin_info.value("Description", "No description");
 			plugin_info_result["Version"] = plugin_info.value("Version", 1.00f);
 			plugin_info_result["MinApiVersion"] = plugin_info.value("MinApiVersion", .0f);
+			plugin_info_result["ApiAbiGeneration"] = plugin_info.value("ApiAbiGeneration", 0U);
 			plugin_info_result["Dependencies"] = plugin_info.value("Dependencies", std::vector<std::string>{});
 			plugin_info_result["PreventUnloading"] = plugin_info.value("PreventUnloading", false);
 		}
@@ -387,12 +467,15 @@ namespace API
 
 	bool PluginManager::IsPluginLoaded(const std::string& plugin_name)
 	{
+		std::lock_guard lock(plugins_mutex_);
 		return FindPlugin(plugin_name) != loaded_plugins_.end();
 	}
 
 	void PluginManager::DetectPluginChangesTimerCallback()
 	{
 		auto& pluginManager = Get();
+		if (pluginManager.game_thread_.load() != GetCurrentThreadId())
+			return;
 
 		const time_t now = time(nullptr);
 		if (now < pluginManager.next_reload_check_
